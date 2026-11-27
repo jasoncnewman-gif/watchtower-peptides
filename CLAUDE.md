@@ -246,7 +246,7 @@ Data sources per product page, in order of reliability:
 
 **Next.js 16 renamed `middleware.ts` → `proxy.ts`** (exports `proxy`, not `middleware`; `v16.0.0` deprecation). `ip` and `geo` were also removed from `NextRequest` in v15 — read `x-forwarded-for` and `x-vercel-ip-country`/`x-vercel-ip-city` headers instead. Confirmed against `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/proxy.md` before writing; training data will get this wrong.
 
-**⚠️ `supabase/migration_026.sql` was never applied** — verified 2026-11-27, the `traffic_log` table does not exist. `proxy.ts` has therefore been deployed and silently no-opping (insert fails, swallowed by design) since 2026-11-08, collecting **zero** data. Apply the migration in the Supabase SQL Editor before expecting `report:traffic` to return anything. This is itself a live example of the standing "no silent failure" rule — the instrumentation had no alarm on its own write path.
+**`supabase/migration_026.sql` applied 2026-11-27** (not 2026-11-08 when `proxy.ts` shipped) — so `traffic_log` only has data from 2026-11-27 onward; the 19 days before that were silently lost (insert failed, swallowed by design). Verified end-to-end after applying: a live page request wrote a row within seconds. Lesson stands: this instrumentation had no alarm on its own write path, which is the "no silent failure" rule in action. Review with `npm run report:traffic` after a few days of data, then drop or keep the table.
 
 ## Known Constraints
 
