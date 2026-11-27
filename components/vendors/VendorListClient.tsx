@@ -17,6 +17,11 @@ const FILTER_OPTIONS = [
   { value: 'avoid',      label: 'Avoid (below 45)'   },
 ]
 
+// Closed vendors whose brand relaunched as a separate, newly-listed company.
+const SUCCESSORS: Record<string, { slug: string; name: string }> = {
+  'chameleon-peptides': { slug: 'chameleon-sciences', name: 'Chameleon Sciences' },
+}
+
 function scoreTier(score: number): string {
   if (score >= 85) return 'elite'
   if (score >= 70) return 'trusted'
@@ -208,25 +213,36 @@ export default function VendorListClient({ vendors }: { vendors: Vendor[] }) {
             No longer operating. Not ranked. Each record shows what we found while they were open.
           </p>
           <div className="rounded-2xl divide-y" style={{ backgroundColor: '#FFFFFF', borderColor: '#E5E5E7' }}>
-            {closed.map(vendor => (
-              <Link
-                key={vendor.slug}
-                href={`/vendors/${vendor.slug}`}
-                className="flex items-center justify-between gap-4 px-6 py-4 hover:bg-[#FAFAFA]"
-                style={{ borderColor: '#E5E5E7' }}
-              >
-                <div className="min-w-0">
-                  <p className="font-medium text-sm" style={{ color: '#1D1D1F' }}>{vendor.name}</p>
-                  <p className="text-xs mt-0.5 truncate" style={{ color: '#6E6E73' }}>{vendor.website}</p>
+            {closed.map(vendor => {
+              const successor = SUCCESSORS[vendor.slug]
+              return (
+                <div
+                  key={vendor.slug}
+                  className="flex items-center justify-between gap-4 px-6 py-4"
+                  style={{ borderColor: '#E5E5E7' }}
+                >
+                  <div className="min-w-0">
+                    <Link href={`/vendors/${vendor.slug}`} className="font-medium text-sm hover:underline" style={{ color: '#1D1D1F' }}>
+                      {vendor.name}
+                    </Link>
+                    <p className="text-xs mt-0.5 truncate" style={{ color: '#6E6E73' }}>{vendor.website}</p>
+                    {successor && (
+                      <Link href={`/vendors/${successor.slug}`} className="inline-block text-xs font-semibold mt-1 hover:underline" style={{ color: '#186784' }}>
+                        Relaunched as {successor.name} →
+                      </Link>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="text-xs font-medium px-2.5 py-1 rounded-full" style={{ backgroundColor: '#F3F4F6', color: '#6B7280' }}>
+                      Closed
+                    </span>
+                    <Link href={`/vendors/${vendor.slug}`} className="text-xs font-semibold hover:underline" style={{ color: '#186784' }}>
+                      View record →
+                    </Link>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3 shrink-0">
-                  <span className="text-xs font-medium px-2.5 py-1 rounded-full" style={{ backgroundColor: '#F3F4F6', color: '#6B7280' }}>
-                    Closed
-                  </span>
-                  <span className="text-xs font-semibold" style={{ color: '#186784' }}>View record →</span>
-                </div>
-              </Link>
-            ))}
+              )
+            })}
           </div>
         </div>
       )}
