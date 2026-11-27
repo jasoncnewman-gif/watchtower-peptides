@@ -275,6 +275,24 @@ function customerExperienceScore(
 
 // ── Main ───────────────────────────────────────────────────────────────────
 
+// PostgREST caps a single response at 1000 rows. lab_tests and vendor_peptides
+// are both past that (found 2026-11-27: 1363 / 1353 rows), so an unpaginated
+// select silently scored every vendor on an arbitrary subset. Same bug as
+// compute-prices.ts (fixed 2026-11-03).
+async function fetchAllPages(
+  query: (from: number, to: number) => PromiseLike<{ data: any[] | null; error: any }>
+): Promise<{ data: any[]; error: any }> {
+  const PAGE_SIZE = 1000;
+  const all: any[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await query(from, from + PAGE_SIZE - 1);
+    if (error) return { data: all, error };
+    all.push(...(data ?? []));
+    if (!data || data.length < PAGE_SIZE) break;
+  }
+  return { data: all, error: null };
+}
+
 async function main() {
   log(SCRIPT, "Loading data…");
 
@@ -289,15 +307,21 @@ async function main() {
       .select("id, slug, name, has_coa, finnrick_tests_count, finnrick_pass_count, finnrick_fail_count, status, shipping_free_threshold, shipping_flat_fee")
       .in("status", ["active", "flagged"]),
 
-    db.from("lab_tests")
-      .select("vendor_id, test_type, purity_result, endotoxin_result, test_date, test_source"),
+    fetchAllPages((from, to) =>
+      db.from("lab_tests")
+        .select("vendor_id, test_type, purity_result, endotoxin_result, test_date, test_source")
+        .order("id")
+        .range(from, to)),
 
     db.from("vendor_transparency")
       .select("vendor_id, has_contact_info, has_business_address, has_ownership_disclosure, has_lab_disclosure, has_testing_methodology, has_batch_numbers, domain_years, fda_warning, fraud_flags"),
 
-    db.from("vendor_peptides")
-      .select("vendor_id, peptide_name, price_per_mg")
-      .not("price_per_mg", "is", null),
+    fetchAllPages((from, to) =>
+      db.from("vendor_peptides")
+        .select("vendor_id, peptide_name, price_per_mg")
+        .not("price_per_mg", "is", null)
+        .order("id")
+        .range(from, to)),
 
     db.from("peptide_market_prices")
       .select("peptide_key, avg_price_per_mg"),
