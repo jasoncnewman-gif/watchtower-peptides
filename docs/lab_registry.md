@@ -196,6 +196,21 @@
 
 ---
 
+## Accumark Labs (DBA of Valence Analytical LLC)
+**Added:** 2026-11-27  
+**Status:** VERIFIED (report-level, unaccredited) — real operating lab with a working portal; corporate registration seen via aggregators only, not the CA SOS record directly  
+**Physical address:** 1045 N Armando St, Ste D, Anaheim, CA 92806 (from its own site footer; one aggregator gives 1060 N Armando St)  
+**Website:** accumarklabs.com (domain registered 2025-06-30, Porkbun). Parent valenceanalytical.com (registered 2023-11-20) currently returns HTTP 401 (password-protected).  
+**Legal entity:** Valence Analytical LLC — CA LLC formed 2023-12-29, doc no. 202360311404, listed active (bizprofile.net / cacompanyregistry.com, not confirmed on bizfileonline). One aggregator names Val Management LLC (Albuquerque NM) as manager.  
+**Accreditation:** None. Own site says "ISO 17025 Pending"; no A2LA record reported by third-party reviews. A blog post on its own site called it "ISO-accredited" (PeptideCritic, 2026-08) — an overclaim to watch.  
+**Batch lookup:** YES — accumarklabs.com/accuverify/?accuverify_code=XXXX-XXXX. Directly tested 2026-11-27: all 13 V8 Peptides codes + Peptide Hackers' VCSG-286G returned "Authenticity Confirmed" records matching the PDFs (client, lot, dates, purity); a fabricated code (ZZ9Q-K7XW) was rejected "Invalid verification code." Real lookup, not a static page.  
+**Signers:** Dr. Levi Fried MD (Lab Director; LinkedIn lists him as Accumark co-founder) and Anthony Burke PhD (Lab Manager; credentials not independently confirmed).  
+**Vendor appearances:** v8-peptides (not onboarded), peptide-hackers (not onboarded); also seen on Ascend Amino, Palmetto Peptides, PureOne per third-party sites.  
+**Fraud incidents:** None known. No customer complaints or regulatory actions found.  
+**Notes:** Advertises 48–72h turnaround, and Peptide Hackers' report matched (received 9/24, completed 9/28). **V8 Peptides' 13 reports do not:** received Apr 30–Sep 9, all "completed" on just two dates (9/10, 10/18), and 8 were received before v8peptides.com was registered (2026-07-20) despite printing V8's email/website. The anomaly sits in Accumark's own LIMS records, so either the lab re-assigned client names after the fact or V8 operated under another identity first — unresolved, asked of V8 directly. Third-party reviews (PeptideCritic, PeptidePrices — both commercial, not neutral) flag inconsistent method timelines (LC-MS shown on a 2024 example report, announced as "coming online" April 2026, still "in development"), and policy pages with "[Insert Date]" placeholders. Treat like Horizon/MZ: T3-eligible for portal-verified, client-named, batch-specific reports; not equivalent to Vanguard (accredited).
+
+---
+
 ## [NEW LABS — TO BE ADDED ON ENCOUNTER]
 When a new lab appears on any vendor COA, add it here before scoring the COA.
 Template:
