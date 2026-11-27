@@ -50,16 +50,20 @@ export default function VendorListClient({ vendors }: { vendors: Vendor[] }) {
   const [query, setQuery]       = useState('')
   const [tierFilter, setTier]   = useState('')
 
-  const filtered = useMemo(() => {
+  const { filtered, closed } = useMemo(() => {
     const q = query.toLowerCase()
-    return vendors.filter(v => {
-      const matchesQuery = !q ||
-        v.name.toLowerCase().includes(q) ||
-        v.website.toLowerCase().includes(q) ||
-        v.verdict.toLowerCase().includes(q)
-      const matchesTier = !tierFilter || scoreTier(v.overall_score) === tierFilter
-      return matchesQuery && matchesTier
-    })
+    const matchesQuery = (v: Vendor) => !q ||
+      v.name.toLowerCase().includes(q) ||
+      v.website.toLowerCase().includes(q) ||
+      v.verdict.toLowerCase().includes(q)
+    return {
+      // Closed vendors are a historical record, not a recommendation: they never
+      // appear in the ranked grid or under a tier filter.
+      filtered: vendors.filter(v =>
+        v.status !== 'closed' && matchesQuery(v) &&
+        (!tierFilter || scoreTier(v.overall_score) === tierFilter)),
+      closed: tierFilter ? [] : vendors.filter(v => v.status === 'closed' && matchesQuery(v)),
+    }
   }, [vendors, query, tierFilter])
 
   return (
@@ -124,20 +128,12 @@ export default function VendorListClient({ vendors }: { vendors: Vendor[] }) {
 
                 {/* Badges */}
                 <div className="flex flex-wrap gap-2">
-                  {vendor.status === 'closed' ? (
-                    // A closed vendor's score tier ("Trusted", etc.) isn't a live
-                    // recommendation anymore -- show only the Closed badge, not the tier.
-                    <span className="text-xs font-medium px-2.5 py-1 rounded-full" style={{ backgroundColor: '#F3F4F6', color: '#6B7280' }}>
-                      Closed
-                    </span>
-                  ) : (
-                    <span
-                      className="text-xs font-medium px-2.5 py-1 rounded-full"
-                      style={{ backgroundColor: rating.bg, color: rating.text }}
-                    >
-                      {rating.label}
-                    </span>
-                  )}
+                  <span
+                    className="text-xs font-medium px-2.5 py-1 rounded-full"
+                    style={{ backgroundColor: rating.bg, color: rating.text }}
+                  >
+                    {rating.label}
+                  </span>
                   {vendor.has_coa && (
                     <span className="text-xs font-medium px-2.5 py-1 rounded-full" style={{ backgroundColor: '#DCFCE7', color: '#16A34A' }}>
                       ✓ COA Verified
@@ -197,10 +193,41 @@ export default function VendorListClient({ vendors }: { vendors: Vendor[] }) {
             )
           })}
         </div>
-      ) : (
+      ) : closed.length === 0 ? (
         <div className="text-center py-24">
           <p className="text-lg font-semibold mb-2" style={{ color: '#1D1D1F' }}>No vendors found</p>
           <p className="text-sm" style={{ color: '#6E6E73' }}>Try adjusting your search or filter.</p>
+        </div>
+      ) : null}
+
+      {/* Closed vendors: unranked, no score, kept so buyers can look them up */}
+      {closed.length > 0 && (
+        <div className="mt-16">
+          <h2 className="text-lg font-semibold" style={{ color: '#1D1D1F' }}>Closed vendors</h2>
+          <p className="text-sm mt-1 mb-4" style={{ color: '#6E6E73' }}>
+            No longer operating. Not ranked. Each record shows what we found while they were open.
+          </p>
+          <div className="rounded-2xl divide-y" style={{ backgroundColor: '#FFFFFF', borderColor: '#E5E5E7' }}>
+            {closed.map(vendor => (
+              <Link
+                key={vendor.slug}
+                href={`/vendors/${vendor.slug}`}
+                className="flex items-center justify-between gap-4 px-6 py-4 hover:bg-[#FAFAFA]"
+                style={{ borderColor: '#E5E5E7' }}
+              >
+                <div className="min-w-0">
+                  <p className="font-medium text-sm" style={{ color: '#1D1D1F' }}>{vendor.name}</p>
+                  <p className="text-xs mt-0.5 truncate" style={{ color: '#6E6E73' }}>{vendor.website}</p>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="text-xs font-medium px-2.5 py-1 rounded-full" style={{ backgroundColor: '#F3F4F6', color: '#6B7280' }}>
+                    Closed
+                  </span>
+                  <span className="text-xs font-semibold" style={{ color: '#186784' }}>View record →</span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       )}
     </>

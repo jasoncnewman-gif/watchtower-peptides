@@ -27,14 +27,16 @@ export default async function VendorsPage() {
 
   if (error) console.error("vendors query error:", error.message);
   const vendors = (data ?? []).map((v) => dbVendorToVendor(v as DbVendor));
+  // The ItemList is a ranking — closed vendors aren't part of it.
+  const ranked = vendors.filter((v) => v.status !== "closed");
 
   const itemListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: title,
     description,
-    numberOfItems: vendors.length,
-    itemListElement: vendors.map((v, i) => ({
+    numberOfItems: ranked.length,
+    itemListElement: ranked.map((v, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: v.name,
