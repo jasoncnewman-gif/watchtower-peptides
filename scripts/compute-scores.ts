@@ -48,6 +48,7 @@ type LabTestRow = {
   endotoxin_result: string | null;
   test_date: string | null;
   test_source: string | null;
+  lab_name: string | null;
 };
 
 type TransparencyRow = {
@@ -76,9 +77,16 @@ type MarketPriceRow = {
 
 // ── 1. Lab Verification (max 40) ───────────────────────────────────────────
 
+// "Labs" that issue reports but send samples to undisclosed testing labs.
+// A buyer can match the lot but can't know who tested it, so a vendor whose
+// only reports come from one of these is capped at T2 (Jason, 2026-11-30).
+const UNDISCLOSED_TESTING_LABS = new Set(["Axiom Analytics Laboratories"]);
+const brokerOnlyVendors = new Set<string>();
+
 function lvTier(vendor: VendorRow, trans: TransparencyRow | undefined): number {
   if ((vendor.finnrick_tests_count ?? 0) > 0) return 4;
   if (!vendor.has_coa) return 0;
+  if (brokerOnlyVendors.has(vendor.id) && trans?.has_lab_disclosure) return 2;
   // batch-specific 3rd-party COA
   if (trans?.has_lab_disclosure && trans?.has_batch_numbers) return 3;
   // 3rd-party COA (lab named, no batch IDs)
@@ -309,7 +317,7 @@ async function main() {
 
     fetchAllPages((from, to) =>
       db.from("lab_tests")
-        .select("vendor_id, test_type, purity_result, endotoxin_result, test_date, test_source")
+        .select("vendor_id, test_type, purity_result, endotoxin_result, test_date, test_source, lab_name")
         .order("id")
         .range(from, to)),
 
@@ -336,6 +344,16 @@ async function main() {
   const transRows     = (transparency ?? []) as TransparencyRow[];
   const priceRows     = (peptidePrices ?? []) as PeptidePriceRow[];
   const marketRows    = (marketPrices  ?? []) as MarketPriceRow[];
+
+  // Vendors whose every report comes from an undisclosed-testing lab
+  const labsByVendor = new Map<string, Set<string>>();
+  for (const r of testRows) {
+    if (!labsByVendor.has(r.vendor_id)) labsByVendor.set(r.vendor_id, new Set());
+    labsByVendor.get(r.vendor_id)!.add(r.lab_name ?? "");
+  }
+  for (const [vid, labs] of labsByVendor) {
+    if ([...labs].every((l) => UNDISCLOSED_TESTING_LABS.has(l))) brokerOnlyVendors.add(vid);
+  }
 
   // Index lookups
   const transById = new Map(transRows.map((t) => [t.vendor_id, t]));
