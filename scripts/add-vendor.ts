@@ -66,6 +66,13 @@ async function main() {
     process.exit(1);
   }
 
+  // audit:vendors and coa:update UPDATE this row; without it they silently write nothing.
+  const { error: tErr } = await db.from("vendor_transparency").insert({ vendor_id: data.id });
+  if (tErr) {
+    log(SCRIPT, `✗ vendor_transparency insert failed: ${tErr.message} — run npm run seed:transparency`);
+    process.exit(1);
+  }
+
   log(SCRIPT, `✓ Added: ${name} (${data.id})`);
   log(SCRIPT, `  Slug:    /vendors/${data.slug}`);
   log(SCRIPT, `  Website: ${origin}`);
