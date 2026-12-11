@@ -47,6 +47,7 @@ const RULES: [string, string][] = [
   ["AMH", "^Anti-Müllerian Hormone"],
   ["Adiponectin", "^Adiponectin$"],
   ["Leptin", "^Leptin$"],
+  ["Vitamin D (25-OH)", "^25-Hydroxy Vitamin D \\(Total\\)$"],
 ];
 
 function matchBiomarkerName(raw: string): string | null {
@@ -77,27 +78,30 @@ async function main() {
       .eq("vendor_id", vendor.id)
       .eq("vendor_slug", p.slug)
       .maybeSingle();
-    if (existing) {
-      console.log(`skip (already seeded): ${p.title}`);
+    const fields = {
+      vendor_id: vendor.id,
+      vendor_slug: p.slug,
+      name: p.title,
+      product_type: p.product_type,
+      price_cents: p.price_cents,
+      raw_marker_count: p.markers.length,
+      source_url: `https://mitohealth.com/products/${p.slug}`,
+    };
+
+    // Existing product: refresh price/name and replace its marker list from the catalog.
+    const { data: product, error: insertError } = existing
+      ? await db.from("vendor_test_products").update({ ...fields, updated_at: new Date().toISOString() }).eq("id", existing.id).select("id").single()
+      : await db.from("vendor_test_products").insert(fields).select("id").single();
+    if (insertError || !product) {
+      console.error(`FAILED to upsert ${p.title}:`, insertError);
       continue;
     }
-
-    const { data: product, error: insertError } = await db
-      .from("vendor_test_products")
-      .insert({
-        vendor_id: vendor.id,
-        vendor_slug: p.slug,
-        name: p.title,
-        product_type: p.product_type,
-        price_cents: p.price_cents,
-        raw_marker_count: p.markers.length,
-        source_url: `https://mitohealth.com/products/${p.slug}`,
-      })
-      .select("id")
-      .single();
-    if (insertError || !product) {
-      console.error(`FAILED to insert ${p.title}:`, insertError);
-      continue;
+    if (existing) {
+      const { error: delError } = await db.from("vendor_test_product_markers").delete().eq("product_id", product.id);
+      if (delError) {
+        console.error(`FAILED to clear old markers for ${p.title}:`, delError);
+        continue;
+      }
     }
 
     const markerRows = p.markers.map((raw) => {
