@@ -40,8 +40,23 @@ function Section({ heading, children }: { heading: string; children: React.React
       <h2 className="text-sm font-semibold tracking-widest uppercase mb-3" style={{ color: "#5BA4C4" }}>
         {heading}
       </h2>
-      <p className="text-base leading-relaxed" style={{ color: "#1D1D1F" }}>{children}</p>
+      <p className="text-base leading-relaxed" style={{ color: "#1D1D1F" }}>
+        {typeof children === "string" ? linkify(children) : children}
+      </p>
     </div>
+  );
+}
+
+// Turns bare https URLs in narrative text into source links (shown as host + path).
+function linkify(text: string): React.ReactNode[] {
+  return text.split(/(https:\/\/[^\s)]+[^\s).,;:])/g).map((part, i) =>
+    part.startsWith("https://") ? (
+      <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "#5BA4C4" }}>
+        {part.replace(/^https:\/\/(www\.)?/, "")}
+      </a>
+    ) : (
+      part
+    )
   );
 }
 
