@@ -640,6 +640,6 @@ async function main() {
 // Guard so other scripts can import fetchRedditPosts/summarizeSentiment
 // (e.g. a targeted sentiment-only regeneration) without triggering a full
 // 5-vendor audit batch as a side effect of the import.
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (/audit-vendors\.ts$/.test(process.argv[1] ?? "")) {
   main();
 }
