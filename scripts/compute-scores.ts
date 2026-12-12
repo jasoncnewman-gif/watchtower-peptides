@@ -80,7 +80,7 @@ type MarketPriceRow = {
 // "Labs" that issue reports but send samples to undisclosed testing labs.
 // A buyer can match the lot but can't know who tested it, so a vendor whose
 // only reports come from one of these is capped at T2 (Jason, 2026-11-30).
-const UNDISCLOSED_TESTING_LABS = new Set(["Axiom Analytics Laboratories"]);
+const UNDISCLOSED_TESTING_LABS = new Set(["Axiom Analytics Laboratories", "Axiom Analytics"]);
 const brokerOnlyVendors = new Set<string>();
 
 function lvTier(vendor: VendorRow, trans: TransparencyRow | undefined): number {

@@ -287,6 +287,10 @@ async function scrapeProductsHtml(page: Page, url: string): Promise<ProductData[
   } catch { return []; }
 }
 
+// Vendors whose per-size prices come from a dedicated scrape this generic sweep
+// can't reproduce (sizes are behind login). Sweeping them overwrites good rows.
+const BESPOKE_PRICING = new Set(["la-peptides"]);
+
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -316,6 +320,9 @@ async function main() {
   try {
     for (const vendor of vendors as VendorRow[]) {
       if (!vendor.website) { log(SCRIPT, `${vendor.name} — no website, skipping`); skipped++; continue; }
+      if (BESPOKE_PRICING.has(vendor.slug) && !slugFilter.includes(vendor.slug)) {
+        log(SCRIPT, `${vendor.name} — bespoke pricing source, skipping (pass its slug to force)`); skipped++; continue;
+      }
 
       log(SCRIPT, `── ${vendor.name}`);
       const origin   = new URL(vendor.website).origin;

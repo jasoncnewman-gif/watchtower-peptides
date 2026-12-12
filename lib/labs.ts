@@ -39,3 +39,22 @@ export const TRUST_TIER_LABEL: Record<TrustTier, { label: string; bg: string; te
   verified_unaccredited:  { label: "Verified, Unaccredited", bg: "#FEF3C7", text: "#D97706" },
   unverified:             { label: "Unverified",            bg: "#FEE2E2", text: "#DC2626" },
 };
+
+// lab_tests.lab_name spellings that refer to a labs-table lab. Scrapers write
+// short names (e.g. "Janoshik"), so match on these instead of renaming rows.
+export const LAB_NAME_ALIASES: Record<string, string[]> = {
+  "Janoshik Analytical": ["Janoshik"],
+  "Chromate": ["Chromate Analytical", "Chromate Analytics"],
+  "Axiom Analytics": ["Axiom Analytics Laboratories"],
+};
+
+export function labTestNames(labName: string): string[] {
+  return [labName, ...(LAB_NAME_ALIASES[labName] ?? [])];
+}
+
+export function canonicalLabName(testLabName: string): string {
+  for (const [canon, aliases] of Object.entries(LAB_NAME_ALIASES)) {
+    if (aliases.includes(testLabName)) return canon;
+  }
+  return testLabName;
+}

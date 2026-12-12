@@ -6,6 +6,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { supabase, dbVendorToVendor, type DbVendor, type DbVendorPeptide, type VendorStatus } from "@/lib/supabase";
 import { truncateDescription } from "@/lib/utils";
+import { canonicalLabName } from "@/lib/labs";
 
 // Photo assigned per vendor based on dominant product category.
 // Replace any value with a vendor-specific image path when available.
@@ -170,7 +171,7 @@ export default async function VendorDetailPage({
     .maybeSingle();
 
   const { data: labRow } = latestTestRow?.lab_name
-    ? await supabase.from("labs").select("slug").eq("name", latestTestRow.lab_name).maybeSingle()
+    ? await supabase.from("labs").select("slug").eq("name", canonicalLabName(latestTestRow.lab_name)).maybeSingle()
     : { data: null };
 
   // Only the latest entry — older ones were re-generated every audit cycle on

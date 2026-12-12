@@ -281,7 +281,7 @@ async function checkTransparency(website: string) {
 
 // Must match compute-scores.ts (approving a proposal writes these sub-scores live).
 // Drifted until 2026-12-12: was missing the Finnrick pass-rate weighting and this cap.
-const UNDISCLOSED_TESTING_LABS = new Set(["Axiom Analytics Laboratories"]);
+const UNDISCLOSED_TESTING_LABS = new Set(["Axiom Analytics Laboratories", "Axiom Analytics"]);
 
 function lvTier(v: VendorRow, trans: TransparencyRow | undefined, brokerOnly = false): number {
   if ((v.finnrick_tests_count ?? 0) > 0) return 4;
@@ -481,7 +481,7 @@ async function main() {
     .select("id, name, slug, website, has_coa, finnrick_tests_count, finnrick_pass_count, finnrick_fail_count, status, overall_score, shipping_free_threshold, shipping_flat_fee, login_email, login_password, login_username, login_path, login_platform")
     .in("status", ["active", "flagged"])
     .order("last_reviewed", { ascending: true, nullsFirst: true })
-    .limit(BATCH_SIZE * 4);
+    .limit(200); // pending vendors are filtered out below; a small window stalls once ~20 are pending
 
   if (e1 || !vendors?.length) { log(SCRIPT, `No vendors: ${e1?.message ?? "empty"}`); process.exit(1); }
 

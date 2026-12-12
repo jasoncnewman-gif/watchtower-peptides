@@ -85,7 +85,8 @@ function parseSummary(pageText: string): VendorSummary {
   if (!location) {
     const afterVendors = pageText.split(/←\s*Vendors\n/)[1] ?? "";
     const secondLine = afterVendors.split("\n")[1]?.trim();
-    if (secondLine && !/^\d+\s+tests?$/i.test(secondLine)) location = secondLine || null;
+    // Premium vendors show a "PREMIUM" badge in this slot instead of a location.
+    if (secondLine && !/^\d+\s+tests?$/i.test(secondLine) && secondLine !== "PREMIUM") location = secondLine || null;
   }
 
   const m = pageText.match(
@@ -213,8 +214,10 @@ async function saveRows(slug: string, vendorId: string, rows: TestRow[], summary
         finnrick_rank_of: summary.rankOf,
         finnrick_pass_count: summary.passCount,
         finnrick_fail_count: summary.failCount,
-        finnrick_location: summary.location,
-        finnrick_ownership_status: summary.ownershipStatus,
+        // Finnrick dropped these widgets (ownership moved to a paid report) —
+        // never blank a stored value just because the page no longer shows it.
+        ...(summary.location ? { finnrick_location: summary.location } : {}),
+        ...(summary.ownershipStatus ? { finnrick_ownership_status: summary.ownershipStatus } : {}),
         finnrick_last_scraped: new Date().toISOString(),
         ...((summary.passCount ?? null) !== null && (summary.failCount ?? null) !== null
           ? { finnrick_tests_count: summary.passCount! + summary.failCount! }

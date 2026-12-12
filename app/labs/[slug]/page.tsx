@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
-import { TRUST_TIER_LABEL, type Lab } from "@/lib/labs";
+import { TRUST_TIER_LABEL, labTestNames, type Lab } from "@/lib/labs";
 import { truncateDescription } from "@/lib/utils";
 
 export async function generateMetadata({
@@ -77,7 +77,7 @@ export default async function LabDetailPage({
   const { data: vendorTests } = await supabase
     .from("lab_tests")
     .select("vendor_id, vendors(name, slug)")
-    .eq("lab_name", lab.name);
+    .in("lab_name", labTestNames(lab.name));
 
   const vendorsUsingLab = Array.from(
     new Map(
