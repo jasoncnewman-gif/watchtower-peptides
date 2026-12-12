@@ -10,6 +10,7 @@
 import { execSync } from "child_process";
 import { db } from "./lib/client.js";
 import { log, sleep, parseMg, clean, parsePrice } from "./lib/scraper.js";
+import { isPeptideProduct } from "./lib/peptide-classifier.js";
 import type { Browser, Page } from "puppeteer";
 import * as cheerio from "cheerio";
 
@@ -41,19 +42,43 @@ type ProductData = {
 
 // ── Peptide filter ─────────────────────────────────────────────────────────────
 
-const KNOWN_PEPTIDES = [
-  "bpc", "tb-500", "thymosin", "sermorelin", "cjc", "ipamorelin",
-  "semaglutide", "tirzepatide", "pt-141", "bremelanotide", "kisspeptin",
-  "ghrp", "igf", "selank", "semax", "epitalon", "epithalon", "melanotan",
-  "gh frag", "aod", "ss-31", "mots-c", "humanin", "fgl",
-  "retatrutide", "triptorelin", "hexarelin", "tesamorelin",
-  "peptide yy", "gip", "glp", "oxytocin", "ll-37", "ghk",
-  "dihexa", "pinealon", "dsip", "thymulin", "mk-677", "nad+", "nad ", "vip", "kpv",
-];
-
+// Shared classifier (scripts/lib/peptide-classifier.ts). This file used to keep its
+// own stale keyword list — a third drifted copy — which dropped most of some
+// catalogs (Pure Rawz 25 → 1 on the 2026-12-12 sweep).
 function isPeptide(name: string): boolean {
-  const lower = (name ?? "").toLowerCase();
-  return KNOWN_PEPTIDES.some((kw) => lower.includes(kw));
+  return isPeptideProduct(name ?? "");
+}
+
+function decodeEntities(s: string): string {
+  return (s ?? "")
+    .replace(/&#0*38;|&amp;/g, "&").replace(/&#8211;|&ndash;/g, "–").replace(/&#8212;|&mdash;/g, "—")
+    .replace(/&#8217;|&#039;|&rsquo;/g, "'").replace(/&quot;|&#8220;|&#8221;/g, '"').replace(/&nbsp;/g, " ")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+}
+
+// One row per purchasable size. Products sold in several strengths were
+// collapsed to a single sizeless row (first variant's price), so they never
+// got a price_per_mg and dropped out of CX pricing entirely.
+function withVariant(base: string, variant: string | null | undefined): string {
+  const v = (variant ?? "").trim();
+  if (!v || /^default title$/i.test(v) || base.toLowerCase().includes(v.toLowerCase())) return base;
+  return `${base} ${v}`;
+}
+
+function mapShopifyProducts(products: any[]): ProductData[] {
+  const out: ProductData[] = [];
+  for (const p of products) {
+    const title = decodeEntities(p.title);
+    if (!isPeptide(title)) continue;
+    for (const v of (p.variants?.length ? p.variants : [null])) {
+      const name  = withVariant(title, v?.title);
+      const price = v?.price ? parseFloat(v.price) : null;
+      const cmp   = v?.compare_at_price ? parseFloat(v.compare_at_price) : null;
+      const sale  = cmp !== null && price !== null && cmp > price;
+      out.push({ peptide_name: name, size_mg: parseMg(name), list_price: sale ? cmp : price, sale_price: sale ? price : null, in_stock: v ? !!v.available : !!p.available });
+    }
+  }
+  return out;
 }
 
 // ── Plain fetch ────────────────────────────────────────────────────────────────
@@ -65,44 +90,80 @@ async function tryShopifyApiPlain(website: string): Promise<ProductData[] | null
     if (!res.ok || !(res.headers.get("content-type") ?? "").includes("json")) return null;
     const json = await res.json() as { products?: any[] };
     if (!json.products?.length) return null;
-    return json.products.filter((p: any) => isPeptide(p.title)).map((p: any) => {
-      const v = p.variants?.[0];
-      const price = v?.price ? parseFloat(v.price) : null;
-      const cmp   = v?.compare_at_price ? parseFloat(v.compare_at_price) : null;
-      const sale  = cmp !== null && price !== null && cmp > price;
-      return { peptide_name: p.title, size_mg: parseMg(p.title), list_price: sale ? cmp : price, sale_price: sale ? price : null, in_stock: p.available ?? p.variants?.some((vv: any) => vv.available) };
-    });
+    return mapShopifyProducts(json.products);
   } catch { return null; }
 }
 
-function mapWooProducts(json: any[]): ProductData[] {
-  return json.filter((p: any) => isPeptide(p.name)).map((p: any) => {
-    const rp = p.prices?.regular_price ? parseInt(p.prices.regular_price) / 100 : null;
-    const sp = p.prices?.sale_price    ? parseInt(p.prices.sale_price)    / 100 : null;
-    const pr = p.prices?.price         ? parseInt(p.prices.price)         / 100 : null;
-    const sale = sp !== null && rp !== null && sp < rp;
-    return { peptide_name: p.name, size_mg: parseMg(p.name), list_price: sale ? rp : pr, sale_price: sale ? sp : null, in_stock: p.is_in_stock ?? true };
-  });
+type GetJson = (url: string) => Promise<any>;
+
+function wooPrices(p: any) {
+  const rp = p?.prices?.regular_price ? parseInt(p.prices.regular_price) / 100 : null;
+  const sp = p?.prices?.sale_price    ? parseInt(p.prices.sale_price)    / 100 : null;
+  const pr = p?.prices?.price         ? parseInt(p.prices.price)         / 100 : null;
+  const sale = sp !== null && rp !== null && sp < rp;
+  return { list_price: sale ? rp : pr, sale_price: sale ? sp : null };
+}
+
+// Variable products: the listing carries only the parent's lowest price, so
+// fetch each variation (one request each) for its own size and price.
+async function mapWooProducts(json: any[], base: string, getJson: GetJson): Promise<ProductData[]> {
+  const out: ProductData[] = [];
+  for (const p of json) {
+    const name = decodeEntities(p.name);
+    if (!isPeptide(name)) continue;
+    const vars: any[] = p.type === "variable" ? (p.variations ?? []) : [];
+    if (!vars.length) {
+      // $0 + not purchasable = discontinued listing, not a free product.
+      if (p.is_purchasable === false && !parseInt(p.prices?.price ?? "0")) continue;
+      // Single-size products often keep the strength in an attribute ("Net Content: 5MG").
+      const attrMg = (p.attributes ?? []).flatMap((a: any) => (a.terms ?? []).map((t: any) => t.name)).map(parseMg).find((x: number | null) => x != null) ?? null;
+      out.push({ peptide_name: name, size_mg: parseMg(name) ?? attrMg, ...wooPrices(p), in_stock: p.is_in_stock ?? true });
+      continue;
+    }
+    for (const v of vars) {
+      const label = (v.attributes ?? []).map((a: any) => decodeEntities(a.value)).join(" ");
+      const vname = withVariant(name, label);
+      let vp: any = null;
+      try { vp = await getJson(`${base}/${v.id}`); } catch { /* fall back to parent price */ }
+      out.push({ peptide_name: vname, size_mg: parseMg(vname), ...wooPrices(vp ?? p), in_stock: vp?.is_in_stock ?? p.is_in_stock ?? true });
+      await sleep(150);
+    }
+  }
+  return out;
 }
 
 // Store API namespace is un-versioned on older WooCommerce Blocks, /v1/ on newer;
 // some installs also 401 the /v1/ route while leaving the legacy one public. Try both.
 const WOO_STORE_PATHS = ["/wp-json/wc/store/products", "/wp-json/wc/store/v1/products"];
 
-async function tryWooApiPlain(website: string): Promise<ProductData[] | null> {
-  const { origin } = new URL(website);
+async function fetchWooAll(origin: string, getJson: GetJson): Promise<ProductData[] | null> {
   for (const path of WOO_STORE_PATHS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const res = await fetch(`${origin}${path}?per_page=100`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(12000) });
-        if (!res.ok) break;                          // 401/404 — try the other path, don't retry
-        const json = await res.json();
-        if (Array.isArray(json) && json.length) return mapWooProducts(json);
-        break;
-      } catch { await sleep(800); }                  // transient (abort / network) — retry once
-    }
+    let all: any[] = [];
+    try {
+      for (let page = 1; page <= 10; page++) {
+        const json = await getJson(`${origin}${path}?per_page=100&page=${page}`);
+        if (!Array.isArray(json) || !json.length) break;
+        all = all.concat(json);
+        if (json.length < 100) break;
+      }
+    } catch { /* try the other path */ }
+    if (all.length) return mapWooProducts(all, `${origin}${path}`, getJson);
   }
   return null;
+}
+
+const plainGetJson: GetJson = async (url) => {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(12000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (e) { if (attempt) throw e; await sleep(800); }
+  }
+};
+
+async function tryWooApiPlain(website: string): Promise<ProductData[] | null> {
+  return fetchWooAll(new URL(website).origin, plainGetJson);
 }
 
 // ── Browser ────────────────────────────────────────────────────────────────────
@@ -186,26 +247,19 @@ async function tryShopifyApiBrowser(page: Page, origin: string): Promise<Product
     const body = await page.evaluate(() => document.body?.innerText ?? "");
     const json = JSON.parse(body) as { products?: any[] };
     if (!json.products?.length) return null;
-    return json.products.filter((p: any) => isPeptide(p.title)).map((p: any) => {
-      const v = p.variants?.[0];
-      const price = v?.price ? parseFloat(v.price) : null;
-      const cmp   = v?.compare_at_price ? parseFloat(v.compare_at_price) : null;
-      const sale  = cmp !== null && price !== null && cmp > price;
-      return { peptide_name: p.title, size_mg: parseMg(p.title), list_price: sale ? cmp : price, sale_price: sale ? price : null, in_stock: p.available ?? p.variants?.some((vv: any) => vv.available) };
-    });
+    return mapShopifyProducts(json.products);
   } catch { return null; }
 }
 
 async function tryWooApiBrowser(page: Page, origin: string): Promise<ProductData[] | null> {
-  for (const path of WOO_STORE_PATHS) {
-    try {
-      await page.goto(`${origin}${path}?per_page=100`, { waitUntil: "domcontentloaded", timeout: 12000 });
-      const body = await page.evaluate(() => document.body?.innerText ?? "");
-      const json = JSON.parse(body) as any[];
-      if (Array.isArray(json) && json.length) return mapWooProducts(json);
-    } catch { /* try next path */ }
-  }
-  return null;
+  // Land on the site first so in-page fetches carry its cookies / pass its WAF.
+  try { await page.goto(origin, { waitUntil: "domcontentloaded", timeout: 20000 }); } catch { /* still try */ }
+  const getJson: GetJson = (url) => page.evaluate(async (u: string) => {
+    const r = await fetch(u, { credentials: "include" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  }, url);
+  return fetchWooAll(origin, getJson);
 }
 
 async function scrapeProductsHtml(page: Page, url: string): Promise<ProductData[]> {
@@ -329,6 +383,17 @@ async function main() {
           const oldPriced = (oldRows ?? []).filter((r) => r.list_price != null).length;
           if (newPriced === 0 && oldPriced > 0) {
             log(SCRIPT, `  ⚠ ${products.length} names, no prices — keeping ${oldPriced} existing priced rows`);
+            skipped++;
+            if (browserPage) await browserPage.close().catch(() => {});
+            await sleep(1000);
+            continue;
+          }
+
+          // A scrape that comes back far smaller than what we have is more likely a
+          // partial/blocked read than a real catalog cut (Pure Rawz 25 → 1 on
+          // 2026-12-12). Keep the existing rows; re-check that vendor by hand.
+          if (oldPriced >= 10 && newPriced < oldPriced * 0.5) {
+            log(SCRIPT, `  ⚠ SHRINK: ${newPriced} priced vs ${oldPriced} existing — keeping existing rows, check manually`);
             skipped++;
             if (browserPage) await browserPage.close().catch(() => {});
             await sleep(1000);

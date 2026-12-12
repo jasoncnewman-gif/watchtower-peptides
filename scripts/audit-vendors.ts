@@ -33,6 +33,8 @@ type VendorRow = {
   website: string | null;
   has_coa: boolean;
   finnrick_tests_count: number | null;
+  finnrick_pass_count: number | null;
+  finnrick_fail_count: number | null;
   status: string;
   overall_score: number | null;
   shipping_free_threshold: number | null;
@@ -277,9 +279,14 @@ async function checkTransparency(website: string) {
 
 // ── Score computation (mirrors compute-scores.ts) ─────────────────────────────
 
-function lvTier(v: VendorRow, trans: TransparencyRow | undefined): number {
+// Must match compute-scores.ts (approving a proposal writes these sub-scores live).
+// Drifted until 2026-12-12: was missing the Finnrick pass-rate weighting and this cap.
+const UNDISCLOSED_TESTING_LABS = new Set(["Axiom Analytics Laboratories"]);
+
+function lvTier(v: VendorRow, trans: TransparencyRow | undefined, brokerOnly = false): number {
   if ((v.finnrick_tests_count ?? 0) > 0) return 4;
   if (!v.has_coa) return 0;
+  if (brokerOnly && trans?.has_lab_disclosure) return 2;
   if (trans?.has_lab_disclosure && trans?.has_batch_numbers) return 3;
   if (trans?.has_lab_disclosure) return 2;
   return 1;
@@ -287,13 +294,14 @@ function lvTier(v: VendorRow, trans: TransparencyRow | undefined): number {
 
 const TIER_BASE: Record<number, number> = { 0: 0, 1: 5, 2: 15, 3: 25, 4: 40 };
 
-function labVerificationScore(v: VendorRow, trans: TransparencyRow | undefined): number {
-  const tier = lvTier(v, trans);
+function labVerificationScore(v: VendorRow, trans: TransparencyRow | undefined, brokerOnly = false): number {
+  const tier = lvTier(v, trans, brokerOnly);
   if (tier < 4) return TIER_BASE[tier];
   const n = v.finnrick_tests_count ?? 0;
-  if (n >= 10) return 40;
-  if (n >= 4)  return 30 + Math.round((n - 4) * 1.5);
-  return 25 + Math.round((n - 1) * 2);
+  const base = n >= 10 ? 40 : n >= 4 ? 30 + Math.round((n - 4) * 1.5) : 25 + Math.round((n - 1) * 2);
+  const total = (v.finnrick_pass_count ?? 0) + (v.finnrick_fail_count ?? 0);
+  if (total === 0) return base;
+  return Math.round(base * ((v.finnrick_pass_count ?? 0) / total));
 }
 
 const PQ_TABLE: Record<number, [number, number, number, number]> = {
@@ -360,7 +368,7 @@ function shippingScore(v: VendorRow): number {
 
 async function recomputeScore(v: VendorRow): Promise<{ score: number; lv: number; pq: number; tr: number; cx: number }> {
   const [{ data: tests }, { data: trans }, { data: prices }, { data: market }] = await Promise.all([
-    db.from("lab_tests").select("vendor_id, test_type, purity_result, endotoxin_result, test_date").eq("vendor_id", v.id),
+    db.from("lab_tests").select("vendor_id, test_type, purity_result, endotoxin_result, test_date, lab_name").eq("vendor_id", v.id),
     db.from("vendor_transparency").select("vendor_id, has_contact_info, has_business_address, has_ownership_disclosure, has_lab_disclosure, has_testing_methodology, has_batch_numbers, domain_years, fda_warning, fraud_flags").eq("vendor_id", v.id).maybeSingle(),
     db.from("vendor_peptides").select("vendor_id, peptide_name, price_per_mg").eq("vendor_id", v.id).not("price_per_mg", "is", null),
     db.from("peptide_market_prices").select("peptide_key, avg_price_per_mg"),
@@ -368,8 +376,10 @@ async function recomputeScore(v: VendorRow): Promise<{ score: number; lv: number
   const transRow  = trans as TransparencyRow | null;
   const priceRows = (prices ?? []) as PeptidePriceRow[];
   const marketMap = new Map((market ?? []).map((m: any) => [m.peptide_key as string, m.avg_price_per_mg as number]));
-  const tier = lvTier(v, transRow ?? undefined);
-  const lv = labVerificationScore(v, transRow ?? undefined);
+  const labs = new Set((tests ?? []).map((t: any) => t.lab_name).filter(Boolean));
+  const brokerOnly = labs.size > 0 && [...labs].every((l) => UNDISCLOSED_TESTING_LABS.has(l as string));
+  const tier = lvTier(v, transRow ?? undefined, brokerOnly);
+  const lv = labVerificationScore(v, transRow ?? undefined, brokerOnly);
   const { score: pq } = productQualityScore(v.id, tier, (tests ?? []) as LabTestRow[]);
   const tr = transparencyScore(transRow ?? undefined);
   const cx = pricingScore(v.id, priceRows, marketMap) + shippingScore(v);
@@ -468,7 +478,7 @@ async function main() {
 
   const { data: vendors, error: e1 } = await db
     .from("vendors")
-    .select("id, name, slug, website, has_coa, finnrick_tests_count, status, overall_score, shipping_free_threshold, shipping_flat_fee, login_email, login_password, login_username, login_path, login_platform")
+    .select("id, name, slug, website, has_coa, finnrick_tests_count, finnrick_pass_count, finnrick_fail_count, status, overall_score, shipping_free_threshold, shipping_flat_fee, login_email, login_password, login_username, login_path, login_platform")
     .in("status", ["active", "flagged"])
     .order("last_reviewed", { ascending: true, nullsFirst: true })
     .limit(BATCH_SIZE * 4);
