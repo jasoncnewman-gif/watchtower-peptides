@@ -182,32 +182,28 @@ export async function loginWooCommerce(page: Page, v: VendorRow): Promise<boolea
     for (const sel of ["#zc-manage", ".zcb-button-primary", "button[class*='accept']", "button[class*='age']"]) {
       try { const el = await page.$(sel); if (el) { await el.click(); await sleep(600); break; } } catch { /* continue */ }
     }
-    // Pick by priority, not one comma-list: querySelector returns the first match in
-    // DOM order, which on some stores is a newsletter/register email box above the form.
-    const firstPresent = async (sels: string[]) => { for (const s of sels) if (await page.$(s)) return s; return null; };
-    const userSel = await firstPresent(["input[name='username']", "input[name='log']", "input[name='xoo-el-username']", "input[type='email']"]);
-    if (!userSel) return false;
-    const loginVal = v.login_username ?? v.login_email!;
-    await page.evaluate((sel: string, val: string) => {
-      const el = document.querySelector(sel) as HTMLInputElement | null;
-      if (el) { el.value = val; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
-    }, userSel, loginVal);
-    const passSel = await firstPresent(["input[name='password']", "input[name='pwd']", "input[name='xoo-el-password']", "input[type='password']"]);
-    if (!passSel) return false;
-    await page.evaluate((sel: string, val: string) => {
-      const el = document.querySelector(sel) as HTMLInputElement | null;
-      if (el) { el.value = val; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
-    }, passSel, v.login_password!);
-    const clicked = await page.evaluate((sel: string) => {
-      const f = (document.querySelector(sel) as HTMLInputElement)?.closest("form");
-      const btn = f?.querySelector("input[type='submit'], button[type='submit']") as HTMLElement | null;
-      if (btn) { btn.click(); return true; }
-      return false;
-    }, userSel);
-    if (!clicked) await page.evaluate(() => {
-      const btn = document.querySelector("input[name='wp-submit'], button[type='submit'], input[type='submit']") as HTMLElement | null;
-      if (btn) btn.click();
-    }).catch(() => {});
+    // Find the username field by name priority (not one comma-list: querySelector
+    // returns the first DOM match, which on some stores is a newsletter or register
+    // email box), then take the password field and submit button from THAT SAME
+    // form — stores often carry a hidden register form with its own password field.
+    // No visibility filter: some stores keep the real login form hidden until a
+    // script reveals it, and a JS submit works either way.
+    const filled = await page.evaluate((user: string, pass: string) => {
+      let el: HTMLInputElement | null = null;
+      for (const sel of ["input[name='username']", "input[name='log']", "input[name='user_login']", "input[name='xoo-el-username']", "input[type='email']"]) {
+        el = Array.from(document.querySelectorAll(sel)).find((e) => !!(e as HTMLInputElement).form?.querySelector("input[type='password']")) as HTMLInputElement | null ?? null;
+        if (el) break;
+      }
+      const form = el?.form;
+      const pw = form?.querySelector("input[type='password']") as HTMLInputElement | null;
+      if (!el || !form || !pw) return false;
+      el.value = user; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+      pw.value = pass; pw.dispatchEvent(new Event("input", { bubbles: true })); pw.dispatchEvent(new Event("change", { bubbles: true }));
+      const btn = form.querySelector("input[type='submit'], button[type='submit'], button[name='login'], input[name='wp-submit']") as HTMLElement | null;
+      if (btn) btn.click(); else form.submit();
+      return true;
+    }, v.login_username ?? v.login_email!, v.login_password!);
+    if (!filled) return false;
     await Promise.race([page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 15000 }), sleep(6000)]).catch(() => {});
     await sleep(1500);
     const text = (await page.evaluate(() => document.body?.innerText ?? "")).toLowerCase();
