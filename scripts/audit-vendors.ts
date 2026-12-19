@@ -173,7 +173,7 @@ async function launchBrowser(): Promise<Browser> {
   }) as Promise<Browser>;
 }
 
-async function loginWooCommerce(page: Page, v: VendorRow): Promise<boolean> {
+export async function loginWooCommerce(page: Page, v: VendorRow): Promise<boolean> {
   const baseUrl   = new URL(v.website!).origin;
   const loginUrl  = `${baseUrl}${v.login_path ?? "/my-account/"}`;
   try {
@@ -182,25 +182,28 @@ async function loginWooCommerce(page: Page, v: VendorRow): Promise<boolean> {
     for (const sel of ["#zc-manage", ".zcb-button-primary", "button[class*='accept']", "button[class*='age']"]) {
       try { const el = await page.$(sel); if (el) { await el.click(); await sleep(600); break; } } catch { /* continue */ }
     }
-    const userSel = "input[name='log'], input[name='username'], input[name='xoo-el-username'], input[type='email']";
-    const loginVal = (await page.$(userSel)) && v.login_username ? v.login_username : v.login_email!;
-    await page.waitForSelector(userSel, { timeout: 8000 });
+    // Pick by priority, not one comma-list: querySelector returns the first match in
+    // DOM order, which on some stores is a newsletter/register email box above the form.
+    const firstPresent = async (sels: string[]) => { for (const s of sels) if (await page.$(s)) return s; return null; };
+    const userSel = await firstPresent(["input[name='username']", "input[name='log']", "input[name='xoo-el-username']", "input[type='email']"]);
+    if (!userSel) return false;
+    const loginVal = v.login_username ?? v.login_email!;
     await page.evaluate((sel: string, val: string) => {
       const el = document.querySelector(sel) as HTMLInputElement | null;
       if (el) { el.value = val; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
     }, userSel, loginVal);
-    const passSel = "input[name='pwd'], input[name='password'], input[name='xoo-el-password'], input[type='password']";
-    await page.waitForSelector(passSel, { timeout: 8000 });
+    const passSel = await firstPresent(["input[name='password']", "input[name='pwd']", "input[name='xoo-el-password']", "input[type='password']"]);
+    if (!passSel) return false;
     await page.evaluate((sel: string, val: string) => {
       const el = document.querySelector(sel) as HTMLInputElement | null;
       if (el) { el.value = val; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
     }, passSel, v.login_password!);
-    const clicked = await page.evaluate(() => {
-      const f = (document.querySelector("input[name='log'], input[name='username'], input[name='xoo-el-username'], input[type='email']") as HTMLInputElement)?.closest("form");
+    const clicked = await page.evaluate((sel: string) => {
+      const f = (document.querySelector(sel) as HTMLInputElement)?.closest("form");
       const btn = f?.querySelector("input[type='submit'], button[type='submit']") as HTMLElement | null;
       if (btn) { btn.click(); return true; }
       return false;
-    });
+    }, userSel);
     if (!clicked) await page.evaluate(() => {
       const btn = document.querySelector("input[name='wp-submit'], button[type='submit'], input[type='submit']") as HTMLElement | null;
       if (btn) btn.click();
@@ -209,7 +212,13 @@ async function loginWooCommerce(page: Page, v: VendorRow): Promise<boolean> {
     await sleep(1500);
     const text = (await page.evaluate(() => document.body?.innerText ?? "")).toLowerCase();
     if (text.includes("incorrect") || text.includes("invalid username") || text.includes("wrong password")) return false;
-    return text.includes("log out") || text.includes("logout") || text.includes("my account") || text.includes("dashboard") || text.includes("orders");
+    // WooCommerce usually redirects to the shop after login, where none of the
+    // account words appear — confirm on the account page itself.
+    await page.goto(loginUrl, { waitUntil: "domcontentloaded", timeout: 25000 });
+    await sleep(1500);
+    return page.evaluate(() =>
+      !!document.querySelector("a[href*='customer-logout'], a[href*='action=logout'], .woocommerce-MyAccount-navigation")
+    );
   } catch { return false; }
 }
 
@@ -256,11 +265,39 @@ async function scrapeShippingBrowser(page: Page, origin: string): Promise<Shippi
 
 // ── Transparency (always plain fetch — contact/about usually public) ───────────
 
-const MAILTO_RE    = /href=["']mailto:[^"'@]+@[^"']+["']/i;
-const EMAIL_RE     = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
-const STREET_RE    = /\b\d{1,5}\s+(?:[NSEW]\.?\s+)?[A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?\s+(?:Street|St|Avenue|Ave|Boulevard|Blvd|Drive|Dr|Road|Rd|Lane|Ln|Way|Court|Ct|Circle|Cir|Place|Pl)\b/i;
-const ZIP_RE       = /\b\d{5}(?:-\d{4})?\b/;
-const OWNERSHIP_RE = /\b(?:founded|owned|operated|created|started)\s+by\s+[A-Z][a-z]+|(?:CEO|owner|president|founder|director|managing partner)[:\s"']+[A-Z][a-z]+\s+[A-Z][a-z]+|Hi,?\s+I'?m\s+[A-Z][a-z]+|my name is\s+[A-Z][a-z]+/i;
+// Matched against VISIBLE text (scripts, styles, comments and tags stripped) —
+// raw HTML produced false positives: a CSS comment "owned by their existing
+// templates" read as ownership, form placeholders "you@email.com" as contact
+// info, and any street name + unrelated 5-digit number as an address.
+const MAILTO_RE    = /href=["']mailto:([^"'?]+)/gi;
+const EMAIL_RE     = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+const PLACEHOLDER_EMAIL_RE = /@(?:example\.(?:com|org|net)|email\.com|domain\.com|yourdomain\.\w+|company\.com|test\.com|sentry\.io)$|\.(?:png|jpe?g|webp|gif|svg)$/i;
+// Street line followed within 80 chars (addresses often span lines: street /
+// suite / "City, ST 12345") by a 2-letter state + ZIP.
+const ADDRESS_RE   = /\b\d{1,5}\s+(?:[NSEW]\.?\s+)?[A-Za-z]+(?:\s+[A-Za-z]+)?\s+(?:Street|St|Avenue|Ave|Boulevard|Blvd|Drive|Dr|Road|Rd|Lane|Ln|Way|Court|Ct|Circle|Cir|Place|Pl|Parkway|Pkwy|Highway|Hwy)\b\.?[\s\S]{0,80}?\b[A-Z]{2}\s*,?\s+\d{5}(?:-\d{4})?\b/;
+// Case-sensitive on purpose: names must be capitalised ("Founded by Max"), so
+// lowercase prose ("owned by their") no longer matches.
+const OWNERSHIP_RE = /\b(?:[Ff]ounded|[Oo]wned|[Oo]perated|[Cc]reated|[Ss]tarted)\s+by\s+[A-Z][a-z]+|(?:CEO|[Oo]wner|[Pp]resident|[Ff]ounder|[Dd]irector|[Mm]anaging [Pp]artner)[:,\s"']+[A-Z][a-z]+\s+[A-Z][a-z]+|[A-Z][a-z]+\s+[A-Z][a-z]+,\s+(?:CEO|[Ff]ounder|[Oo]wner|[Pp]resident)\b|\bHi,?\s+I'?m\s+[A-Z][a-z]+|\b[Mm]y name is\s+[A-Z][a-z]+/;
+
+function visibleText(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<(?:br|\/p|\/div|\/li|\/h\d)[^>]*>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#8217;|&rsquo;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/[ \t]+/g, " ");
+}
+
+function realEmails(html: string, text: string): string[] {
+  const found = [
+    ...[...html.matchAll(MAILTO_RE)].map((m) => m[1]),
+    ...(text.match(EMAIL_RE) ?? []),
+  ];
+  return found.filter((e) => !PLACEHOLDER_EMAIL_RE.test(e));
+}
 
 async function checkTransparency(website: string) {
   const origin = new URL(website).origin;
@@ -270,10 +307,11 @@ async function checkTransparency(website: string) {
     await sleep(200);
   }
   const html = pages.join("\n");
+  const text = visibleText(html);
   return {
-    has_contact_info:         MAILTO_RE.test(html) || EMAIL_RE.test(html),
-    has_business_address:     STREET_RE.test(html) && ZIP_RE.test(html),
-    has_ownership_disclosure: OWNERSHIP_RE.test(html),
+    has_contact_info:         realEmails(html, text).length > 0,
+    has_business_address:     ADDRESS_RE.test(text),
+    has_ownership_disclosure: OWNERSHIP_RE.test(text),
   };
 }
 
