@@ -99,11 +99,17 @@ export default async function PeptideDetailPage({
 
   let bloodwork: BloodworkTabData = { biomarkers: [], topVendors: [] }
   if (biomarkerRows.length > 0) {
-    const [{ data: vendorCoverage }, { data: entryTiers }] = await Promise.all([
+    const entryPanelSeen = new Set<string>()
+    const [{ data: vendorCoverage }, { data: entryTiers }, { data: panelProducts }] = await Promise.all([
       supabase.rpc('get_vendor_coverage', { biomarker_ids: biomarkerRows.map(b => b.biomarker_id), budget_tier: 'any' }),
       supabase.from('vendor_tiers').select('vendor_id, price_cents').eq('is_entry_tier', true),
+      supabase.from('vendor_test_products').select('vendor_id, price_cents').eq('product_type', 'panel').order('price_cents'),
     ])
+    // Same preference as /blood-tests: cheapest current panel, then the (stale-prone) entry tier.
     const entryTierPriceByVendorId = new Map((entryTiers ?? []).map(t => [t.vendor_id, t.price_cents]))
+    for (const p of panelProducts ?? []) {
+      if (!entryPanelSeen.has(p.vendor_id)) { entryPanelSeen.add(p.vendor_id); entryTierPriceByVendorId.set(p.vendor_id, p.price_cents) }
+    }
     type VendorCoverageRow = {
       vendor_id: string
       name: string

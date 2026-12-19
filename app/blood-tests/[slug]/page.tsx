@@ -115,9 +115,13 @@ export default async function LabVendorDetailPage({
   ]);
 
   const tierRows = (tiers ?? []) as DbVendorTier[];
-  // Same preference as the list page: entry-tier price (from the clean pricing table) over
-  // entry_price_cents (regex-extracted from free-text notes, can grab the wrong figure).
-  const entryTierPrice = tierRows.find((t) => t.is_entry_tier)?.price_cents ?? vendor.entry_price_cents;
+  // Same preference as the list page: cheapest panel from vendor_test_products (kept
+  // current), then the entry tier (set at initial research, goes stale — Jinfiniti showed
+  // $298 here after its panel was repriced to $798), then entry_price_cents.
+  const cheapestPanel = (products ?? [])
+    .filter((p) => p.product_type === "panel" && p.price_cents !== null)
+    .reduce<number | null>((min, p) => (min === null || p.price_cents! < min ? p.price_cents! : min), null);
+  const entryTierPrice = cheapestPanel ?? tierRows.find((t) => t.is_entry_tier)?.price_cents ?? vendor.entry_price_cents;
   const coverageRows = ((coverage ?? []) as unknown as CoverageRow[])
     .filter((r) => r.biomarkers)
     .sort((a, b) => (a.biomarkers!.tier - b.biomarkers!.tier) || a.biomarkers!.name.localeCompare(b.biomarkers!.name));
