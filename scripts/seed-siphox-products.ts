@@ -39,6 +39,9 @@ const RULES: [string, string][] = [
   ["eGFR", "^eGFR$"],
   ["PSA", "\\(PSA\\)"],
   ["TIBC", "\\(TIBC\\)"],
+  // Added 2026-12-19 with the upgrade products:
+  ["IGF-1", "^Insulin-Like Growth Factor \\(IGF\\)$"],
+  ["GGT", "\\(GGT\\)$"],
 ];
 
 function matchBiomarkerName(raw: string): string | null {
@@ -83,7 +86,7 @@ async function main() {
         product_type: p.product_type,
         price_cents: p.price_cents,
         raw_marker_count: p.markers.length,
-        source_url: `https://siphoxhealth.com/partner/test-panels`,
+        source_url: p.slug.startsWith("addon-") ? "https://siphoxhealth.com/panels" : `https://siphoxhealth.com/partner/test-panels`,
       })
       .select("id")
       .single();

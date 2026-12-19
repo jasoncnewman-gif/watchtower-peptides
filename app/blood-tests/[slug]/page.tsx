@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { supabase, type DbLabVendor, type DbVendorTier } from "@/lib/supabase";
+import { supabase, fetchAllRows, type DbLabVendor, type DbVendorTier } from "@/lib/supabase";
 import type { CoverProduct } from "@/lib/set-cover";
 import VendorCartBuilder from "@/components/blood-tests/VendorCartBuilder";
 import VendorCatalogView from "@/components/blood-tests/VendorCatalogView";
@@ -97,7 +97,7 @@ export default async function LabVendorDetailPage({
 
   if (!vendor) notFound();
 
-  const [{ data: tiers }, { data: coverage }, { data: products }, { data: peptideRows }] = await Promise.all([
+  const [{ data: tiers }, { data: coverage }, products, { data: peptideRows }] = await Promise.all([
     supabase
       .from("vendor_tiers")
       .select("*")
@@ -107,10 +107,17 @@ export default async function LabVendorDetailPage({
       .from("vendor_biomarker_coverage")
       .select("status, specimen_type, accuracy_flag, tier_price_cents, addon_cost_cents, biomarkers(name, slug, category, tier)")
       .eq("vendor_id", vendor.id),
-    supabase
-      .from("vendor_test_products")
-      .select("id, name, product_type, price_cents, raw_marker_count, vendor_test_product_markers(raw_marker_name, biomarker_id)")
-      .eq("vendor_id", vendor.id),
+    fetchAllRows<{
+      id: string; name: string; product_type: string; price_cents: number; raw_marker_count: number;
+      vendor_test_product_markers: { raw_marker_name: string; biomarker_id: string | null }[];
+    }>((from, to) =>
+      supabase
+        .from("vendor_test_products")
+        .select("id, name, product_type, price_cents, raw_marker_count, vendor_test_product_markers(raw_marker_name, biomarker_id)")
+        .eq("vendor_id", vendor.id)
+        .order("id")
+        .range(from, to)
+    ),
     supabase.from("peptides").select("name, slug, category").order("name"),
   ]);
 
@@ -134,6 +141,18 @@ export default async function LabVendorDetailPage({
   // have this data. Dedupe biomarker_ids per product -- multiple raw vendor marker names can
   // map to the same canonical biomarker (e.g. all 17 CBC components collapse to one
   // "CBC with Differential" id).
+  // Add-ons (" (add-on)" suffix: Superpower marketplace tests, Vitals Vault add-ons) can only
+  // be bought on top of one of the vendor's base products (membership / plan), so the Cart
+  // Builder adds the cheapest base whenever it picks an add-on without one.
+  // "(add-on for <Panel>)" (SiPhox upgrades) ties an add-on to that one panel, since the
+  // same upgrade is priced differently per panel.
+  const isAddOn = (name: string) => / \(add-on( for .+)?\)$/.test(name);
+  const baseIds = (products ?? []).filter((p) => !isAddOn(p.name) && p.product_type === "panel").map((p) => p.id);
+  const requiredBase = (name: string): string[] | undefined => {
+    const forPanel = name.match(/ \(add-on for (.+)\)$/)?.[1];
+    if (forPanel) return (products ?? []).filter((p) => p.name === forPanel).map((p) => p.id);
+    return isAddOn(name) ? baseIds : undefined;
+  };
   const cartProducts: CoverProduct[] = (products ?? []).map((p) => ({
     id: p.id,
     name: p.name,
@@ -141,6 +160,10 @@ export default async function LabVendorDetailPage({
     productType: p.product_type as "panel" | "ala-carte",
     biomarkerIds: [...new Set((p.vendor_test_product_markers ?? []).map((m) => m.biomarker_id).filter((id): id is string => id !== null))],
     rawMarkerNames: (p.vendor_test_product_markers ?? []).map((m) => m.raw_marker_name),
+    // Lab-network suffix (Goodlabs: " — Quest" / " — Labcorp" / ...) — an order goes to one
+    // lab, so the Cart Builder only combines products from the same one.
+    group: p.name.match(/ — (Quest|Labcorp|BioReference|At-home)$/)?.[1],
+    requiresAnyOf: requiredBase(p.name),
   }));
 
   const catalogProducts = (products ?? []).map((p) => ({

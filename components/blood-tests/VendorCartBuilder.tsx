@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { supabase } from '@/lib/supabase'
-import { greedySetCover, type CoverProduct, type SetCoverMode } from '@/lib/set-cover'
+import { groupedSetCover, type CoverProduct, type SetCoverMode } from '@/lib/set-cover'
 
 interface PeptideOption {
   name: string
@@ -35,7 +35,7 @@ export default function VendorCartBuilder({
   const [error, setError] = useState<string | null>(null)
   const [mode, setMode] = useState<SetCoverMode>('targeted')
   const [targetNames, setTargetNames] = useState<{ id: string; name: string }[] | null>(null)
-  const [result, setResult] = useState<ReturnType<typeof greedySetCover> | null>(null)
+  const [result, setResult] = useState<ReturnType<typeof groupedSetCover> | null>(null)
 
   const filteredPeptides = useMemo(() => {
     const q = query.toLowerCase()
@@ -62,7 +62,7 @@ export default function VendorCartBuilder({
       if (rpcError) throw rpcError
       const rows = (data ?? []) as { biomarker_id: string; name: string }[]
       setTargetNames(rows.map((r) => ({ id: r.biomarker_id, name: r.name })))
-      setResult(greedySetCover(rows.map((r) => r.biomarker_id), products, mode))
+      setResult(groupedSetCover(rows.map((r) => r.biomarker_id), products, mode))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong building your cart.')
     } finally {
@@ -73,7 +73,7 @@ export default function VendorCartBuilder({
   function changeMode(newMode: SetCoverMode) {
     setMode(newMode)
     if (targetNames) {
-      setResult(greedySetCover(targetNames.map((t) => t.id), products, newMode))
+      setResult(groupedSetCover(targetNames.map((t) => t.id), products, newMode))
     }
   }
 
@@ -160,7 +160,14 @@ export default function VendorCartBuilder({
       {result && (
         <div className="mt-8 pt-8" style={{ borderTop: '1px solid #E5E5E7' }}>
           <div className="flex items-baseline justify-between mb-5">
-            <h3 className="text-lg font-bold" style={{ color: '#1D1D1F' }}>Your Cart</h3>
+            <h3 className="text-lg font-bold" style={{ color: '#1D1D1F' }}>
+              Your Cart
+              {result.group && (
+                <span className="ml-2 text-sm font-medium" style={{ color: '#6E6E73' }}>
+                  · one {result.group} order{result.group === 'BioReference' ? ' (NY/NJ only)' : ''}
+                </span>
+              )}
+            </h3>
             <p className="text-2xl font-bold" style={{ color: '#186784' }}>{formatPrice(result.totalCents)}</p>
           </div>
 

@@ -538,3 +538,20 @@ export async function getVendorTiers(vendorId: string): Promise<DbVendorTier[]> 
   if (error) throw error
   return data ?? []
 }
+
+// PostgREST caps every select at 1000 rows and returns no error when it does, so any
+// query that can exceed that must page. vendor_test_products passed 1000 rows on
+// 2026-12-19 (Mito alone has ~1,190 products). Pass a function that builds the query
+// for a given .range(from, to).
+export async function fetchAllRows<T>(
+  page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
+  pageSize = 1000
+): Promise<T[]> {
+  const rows: T[] = []
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await page(from, from + pageSize - 1)
+    if (error) throw new Error(error.message)
+    rows.push(...(data ?? []))
+    if (!data || data.length < pageSize) return rows
+  }
+}

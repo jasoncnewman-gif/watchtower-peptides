@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import PeptideDetailTabs, { type PeptideDetailData, type VendorTabData, type BloodworkTabData } from '@/components/peptides/PeptideDetailTabs'
-import { supabase } from '@/lib/supabase'
+import { supabase, fetchAllRows } from '@/lib/supabase'
 import { generateSlug, stripSizeSuffix, truncateDescription } from '@/lib/utils'
 
 const CATEGORY_PHOTO: Record<string, string> = {
@@ -100,10 +100,12 @@ export default async function PeptideDetailPage({
   let bloodwork: BloodworkTabData = { biomarkers: [], topVendors: [] }
   if (biomarkerRows.length > 0) {
     const entryPanelSeen = new Set<string>()
-    const [{ data: vendorCoverage }, { data: entryTiers }, { data: panelProducts }] = await Promise.all([
+    const [{ data: vendorCoverage }, { data: entryTiers }, panelProducts] = await Promise.all([
       supabase.rpc('get_vendor_coverage', { biomarker_ids: biomarkerRows.map(b => b.biomarker_id), budget_tier: 'any' }),
       supabase.from('vendor_tiers').select('vendor_id, price_cents').eq('is_entry_tier', true),
-      supabase.from('vendor_test_products').select('vendor_id, price_cents').eq('product_type', 'panel').order('price_cents'),
+      fetchAllRows<{ vendor_id: string; price_cents: number }>((from, to) =>
+        supabase.from('vendor_test_products').select('vendor_id, price_cents').eq('product_type', 'panel').order('price_cents').order('id').range(from, to)
+      ),
     ])
     // Same preference as /blood-tests: cheapest current panel, then the (stale-prone) entry tier.
     const entryTierPriceByVendorId = new Map((entryTiers ?? []).map(t => [t.vendor_id, t.price_cents]))

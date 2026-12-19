@@ -1,0 +1,6265 @@
+{
+ "vendor_slug": "goodlabs",
+ "source_notes": "Extracted 2026-12-19 from every goodlabs.com/tests/<slug> page in the sitemap (269 tests). Each page embeds testResult.providers[] (one entry per lab: quest/labcorp/bioreference, with that lab's price and isPanel) and testNameMaps[lab] (each lab's own test names -> Goodlabs biomarker names). One product per (test, lab); a Goodlabs order goes to ONE lab, so product names carry a ' — <Lab>' suffix that the Cart Builder groups on. BioReference is NY/NJ only. At-home: 4 pre-made kits from /book-tests?provider=at_home_endless with their all-in 'total per kit' price (base kit + tube + tests); a la carte at-home tests are excluded because each needs a separate $59 tube the cart cannot model. Heart Health kit's cholesterol tests are not itemized on the site; Comprehensive kit = union of every named at-home test (about 27 of its stated 30). marker_map: raw marker name -> our biomarkers.name, carried over from the 2026-07 Goodlabs seed (exact-name, no fuzzy matching) plus 2026-12-19 additions. Excluded: 54 donation-* tests (free with a blood donation through /book-tests/donation, a separate program, not a purchase). BioReference lists DHEA-S (0406-9) and TSH (0153-7) twice under two names at $1 apart; kept the cheaper entry of each.",
+ "marker_map": {
+  "% Free Testosterone": null,
+  "17-Hydroxyprogesterone": null,
+  "ABO Blood Group": null,
+  "ACTH": "ACTH",
+  "ALP": null,
+  "ALT": "ALT",
+  "AMH": "AMH",
+  "ANA Screen": null,
+  "ANA Titer": null,
+  "AST": "AST",
+  "Absolute Basophils": "CBC with Differential",
+  "Absolute Eosinophils": "CBC with Differential",
+  "Absolute Lymphocytes": "CBC with Differential",
+  "Absolute Monocytes": "CBC with Differential",
+  "Absolute Neutrophils": "CBC with Differential",
+  "Albumin": "Albumin",
+  "Albumin/Creatinine Ratio, Urine": null,
+  "Albumin/Globulin Ratio": null,
+  "Aldosterone": null,
+  "Aldosterone/Renin Activity Ratio (ARR)": null,
+  "Alpha-Gal IgE": null,
+  "Aluminum (Serum)": null,
+  "Ammonia": null,
+  "Amylase": "Amylase",
+  "Androstenedione": null,
+  "Anti-CCP": null,
+  "Anti-Sm": null,
+  "Anti-dsDNA": null,
+  "ApoB": "ApoB",
+  "Apolipoprotein A-1": null,
+  "Apolipoprotein A1": null,
+  "Arachidonic Acid": null,
+  "Arachidonic Acid/EPA Ratio": null,
+  "Arsenic": null,
+  "BUN": "BUN",
+  "BUN/Creatinine Ratio": null,
+  "Bacteria (Urine)": null,
+  "Basophils (%)": "CBC with Differential",
+  "Beta-Amyloid 42 (Aβ42), Plasma": null,
+  "C-Peptide": null,
+  "C-Telopeptide (CTX)": "Collagen Biomarkers (CTX/P1NP)",
+  "CBC": "CBC with Differential",
+  "CRP": "CRP (standard)",
+  "Cadmium (Blood)": null,
+  "Calcium (Ionized)": null,
+  "Calcium (Total)": null,
+  "Calprotectin, Stool": "Fecal Calprotectin",
+  "Carbon Dioxide": null,
+  "Ceruloplasmin": "Ceruloplasmin",
+  "Chlamydia trachomatis": null,
+  "Chloride": null,
+  "Cholesterol (components not itemized)": null,
+  "Cobalt (Blood)": null,
+  "Coenzyme Q10": "CoQ10",
+  "Copper (RBC)": null,
+  "Copper (Serum)": "Serum Copper",
+  "Cortisol (AM Serum)": "Cortisol (AM)",
+  "Creatine Kinase (CK)": "Creatine Kinase",
+  "Creatine Kinase (CK), MB": null,
+  "Creatinine": "Creatinine",
+  "Creatinine, Urine": null,
+  "Cystatin C": null,
+  "Cytomegalovirus (CMV) IgG": null,
+  "Cytomegalovirus (CMV) IgM": null,
+  "D-Dimer": null,
+  "D-Dimer (FEU)": null,
+  "DHA": null,
+  "DHEA-S": "DHEA-S",
+  "DPA": null,
+  "Diabetes Risk Index (DRI)": null,
+  "Dihydrotestosterone": null,
+  "Dihydrotestosterone, Free": null,
+  "Dihydrotestosterone, Free Percentage": null,
+  "Direct Bilirubin": null,
+  "EBV EBNA IgG": null,
+  "EBV Early Antigen D IgG": null,
+  "EBV VCA IgG": null,
+  "EBV VCA IgM": null,
+  "EPA": null,
+  "EPA + DPA + DHA": null,
+  "ESR": "ESR",
+  "Eosinophils (%)": "CBC with Differential",
+  "Epithelial Cells (Urine)": null,
+  "Estradiol (E2)": "Estradiol",
+  "Estradiol, Ultrasensitive (LC/MS)": "Estradiol",
+  "Estriol (E3)": null,
+  "Estrogens, Total": null,
+  "Estrone (E1)": null,
+  "FSH": "FSH",
+  "Ferritin": "Ferritin",
+  "Fibrinogen": "Fibrinogen",
+  "Folate (Serum)": null,
+  "Free T4": "Free T4",
+  "Free Testosterone (Calculated)": "Testosterone (Free)",
+  "Free Testosterone (Direct)": "Testosterone (Free)",
+  "Fructosamine": null,
+  "GGT": "GGT",
+  "Gastrin": null,
+  "Globulin": null,
+  "Glucose (1-hour post 75 g load)": null,
+  "Glucose (2-hour Post-load)": null,
+  "Glucose (2-hour post 75 g load)": null,
+  "Glucose (Fasting)": "Fasting Glucose",
+  "GlycA": null,
+  "Granular Casts (Urine)": null,
+  "Growth Hormone (GH)": null,
+  "HDL Large Particle Number": null,
+  "HDL-Cholesterol": "Lipid Panel",
+  "HDL-P (Total)": null,
+  "HIV-1/2 Antigen and Antibodies": null,
+  "Haptoglobin": null,
+  "HbA1c": "HbA1c",
+  "Helicobacter pylori, Urea Breath Test": null,
+  "Hematocrit": "CBC with Differential",
+  "Hemoglobin": "CBC with Differential",
+  "Hemoglobin A": null,
+  "Hemoglobin A2": null,
+  "Hemoglobin F (Fetal)": null,
+  "Hemoglobin Pattern Interpretation": null,
+  "Hemoglobin S": null,
+  "Hepatitis B Surface Antibody": null,
+  "Hepatitis B Surface Antigen": null,
+  "Hepatitis C Antibody": null,
+  "High Sensitive Troponin T (hsTnT)": null,
+  "Homocysteine": "Homocysteine",
+  "Hyaline Casts (Urine)": null,
+  "IGF Binding Protein 2": null,
+  "IGF Binding Protein 3": "IGFBP-3",
+  "IGF-1": "IGF-1",
+  "IGF-1 Z-Score": null,
+  "INR": null,
+  "IgA (Serum) ": null,
+  "IgG (Serum)": null,
+  "IgM (Serum)": null,
+  "Immature Granulocytes (%)": "CBC with Differential",
+  "Immature Granulocytes (absolute)": "CBC with Differential",
+  "Immunoglobulin E (IgE)": null,
+  "Indirect Bilirubin": null,
+  "Inhibin B": null,
+  "Insulin (1-hour post 75 g load)": null,
+  "Insulin (2-hour post 75 g load)": null,
+  "Insulin (Fasting)": "Fasting Insulin",
+  "Insulin Resistance Score": null,
+  "Interleukin-1 Beta": null,
+  "Interleukin-6": "IL-6",
+  "Intrinsic Factor Blocking Antibody": null,
+  "Iodine": null,
+  "Iodine (Urine)": null,
+  "LDH": null,
+  "LDL Particle Number": null,
+  "LDL Pattern": null,
+  "LDL Size": null,
+  "LDL-Cholesterol": "Lipid Panel",
+  "LH": "LH",
+  "LP-IR Score": null,
+  "Lead (Blood)": null,
+  "Leptin": "Leptin",
+  "Linoleic Acid": null,
+  "Lipase": "Lipase",
+  "Lp(a)": "Lp(a)",
+  "Lp-PLA2 Activity": null,
+  "Lymphocytes (%)": "CBC with Differential",
+  "MCH": "CBC with Differential",
+  "MCHC": "CBC with Differential",
+  "MCV": "CBC with Differential",
+  "MPV": "CBC with Differential",
+  "MTHFR Genetic Test": null,
+  "Magnesium (Serum)": null,
+  "Magnesium RBC": null,
+  "Measles IgG": null,
+  "Medium LDL Particle Number": null,
+  "Mercury (Blood)": null,
+  "Methylmalonic Acid (MMA)": null,
+  "Microalbumin Urine": null,
+  "Molybdenum": null,
+  "Monocytes (%)": "CBC with Differential",
+  "Mycoplasma genitalium": null,
+  "Myeloperoxidase": null,
+  "Myeloperoxidase Antibody": null,
+  "NT-proBNP": "BNP/NT-proBNP",
+  "Neisseria gonorrhoeae": null,
+  "Neurofilament Light Chain (NfL), Plasma": null,
+  "Neutrophils (%)": "CBC with Differential",
+  "Non-HDL Cholesterol": "Lipid Panel",
+  "Omega-3 Total": null,
+  "Omega-6 Total": null,
+  "Omega-6/Omega-3 Ratio": null,
+  "Oxidized LDL": null,
+  "PSA (Free)": null,
+  "PSA (Free) Percentage": null,
+  "PSA (Total)": "PSA",
+  "PT": null,
+  "Parathyroid Hormone (PTH), Intact": null,
+  "Phosphorus": null,
+  "Phosphorylated tau217 (p-tau217), Plasma": null,
+  "Plasma Renin Activity": null,
+  "Platelet Count": "CBC with Differential",
+  "Potassium": null,
+  "Prealbumin": "Pre-Albumin",
+  "Pregnenolone": null,
+  "Procollagen Type I Intact N-Terminal Propeptide (P1NP)": "Collagen Biomarkers (CTX/P1NP)",
+  "Progesterone": "Progesterone",
+  "Prolactin": "Prolactin",
+  "Prolactin, Monomeric": null,
+  "Protein, Total, Urine": null,
+  "Protein/Creatinine Ratio, Urine": null,
+  "QuantiFERON-TB Gold Plus Interpretation": null,
+  "QuantiFERON-TB Mitogen-Nil": null,
+  "QuantiFERON-TB Nil": null,
+  "QuantiFERON-TB TB1-Nil": null,
+  "QuantiFERON-TB TB2-Nil": null,
+  "RBC (Urine)": null,
+  "RBC Casts (Urine)": null,
+  "RBC Folate": null,
+  "RDW (RDW-CV)": "CBC with Differential",
+  "RF": null,
+  "RPR (Rapid Plasma Reagin)": null,
+  "Red Blood Cell Count": "CBC with Differential",
+  "Reticulocyte Count": null,
+  "Reticulocyte Count (Absolute)": null,
+  "Reverse T3": null,
+  "Rh Type": null,
+  "SHBG": "SHBG",
+  "Selenium": null,
+  "Serum Amyloid A": null,
+  "Serum Iron": null,
+  "Sirolimus": null,
+  "Sm/RNP Antibodies": null,
+  "Small Dense LDL Cholesterol": null,
+  "Small LDL Particle Number": null,
+  "Sodium": "Sodium",
+  "Squamous Epithelial Cells (Urine)": null,
+  "T3 Free": "Free T3",
+  "T3 Total": null,
+  "T3 Uptake": null,
+  "T4 Free": "Free T4",
+  "T4 Total": null,
+  "TIBC": null,
+  "TMAO": null,
+  "TPOAb": null,
+  "TRAb": null,
+  "TSH": "TSH",
+  "Testosterone (Bioavailable)": null,
+  "Testosterone (Total)": "Testosterone (Total)",
+  "TgAb": null,
+  "Thyroglobulin": null,
+  "Tissue Transglutaminase Ab, IgA": null,
+  "Total Bilirubin": null,
+  "Total Cholesterol": "Lipid Panel",
+  "Total Cholesterol/HDL Ratio": "Lipid Panel",
+  "Total Protein": null,
+  "Transferrin": null,
+  "Transferrin Saturation (TSAT)": null,
+  "Transforming Growth Factor beta 1": null,
+  "Trichomonas vaginalis": null,
+  "Triglycerides": "Lipid Panel",
+  "Tryptase": null,
+  "Tumor Necrosis Factor-Alpha": null,
+  "UIBC": null,
+  "Uric Acid": null,
+  "Urinary Microscopic Examination": null,
+  "Urine Appearance": null,
+  "Urine Bilirubin": null,
+  "Urine Blood (Occult)": null,
+  "Urine Color": null,
+  "Urine Crystals": null,
+  "Urine Culture": null,
+  "Urine Glucose": null,
+  "Urine Ketones": null,
+  "Urine Leukocyte Esterase": null,
+  "Urine Nitrite": null,
+  "Urine Protein": null,
+  "Urine Specific Gravity": null,
+  "Urine Urobilinogen": null,
+  "Urine pH": null,
+  "VLDL-C (Calculated)": null,
+  "Vasopressin (ADH)": "Vasopressin (ADH)",
+  "Vitamin A (Retinol)": null,
+  "Vitamin B1 (Thiamine)": null,
+  "Vitamin B12": null,
+  "Vitamin B2 (Riboflavin)": null,
+  "Vitamin B6 (PLP), Plasma": null,
+  "Vitamin C": null,
+  "Vitamin D": "Vitamin D (25-OH)",
+  "Vitamin D (25-OH)": "Vitamin D (25-OH)",
+  "Vitamin D2 (25-OH D2)": null,
+  "Vitamin D3 (25-OH D3)": null,
+  "Vitamin E (Alpha-Tocopherol)": null,
+  "Vitamin E, Beta-Gamma Tocopherol": null,
+  "Vitamin K1": null,
+  "WBC": "CBC with Differential",
+  "WBC (Urine)": null,
+  "Zinc (RBC)": null,
+  "Zinc (Serum)": "Serum Zinc",
+  "aPTT": null,
+  "eGFR (creatinine)": "eGFR",
+  "eGFR (cystatin C)": "eGFR",
+  "hCG, Total, Quantitative": null,
+  "hs-CRP": "hs-CRP",
+  "p-tau217 (ratio component)": null,
+  "p-tau217/Beta-Amyloid 42 Ratio, Plasma": null
+ },
+ "products": [
+  {
+   "slug": "quest-17-hydroxyprogesterone",
+   "lab": "Quest",
+   "title": "17-Hydroxyprogesterone",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "source_url": "https://goodlabs.com/tests/17-hydroxyprogesterone",
+   "markers": [
+    "17-Hydroxyprogesterone"
+   ]
+  },
+  {
+   "slug": "quest-abo-group-and-rh-type",
+   "lab": "Quest",
+   "title": "ABO Group and Rh Type",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/abo-group-and-rh-type",
+   "markers": [
+    "ABO Blood Group",
+    "Rh Type"
+   ]
+  },
+  {
+   "slug": "quest-acth-plasma",
+   "lab": "Quest",
+   "title": "ACTH, Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/acth-plasma",
+   "markers": [
+    "ACTH"
+   ]
+  },
+  {
+   "slug": "quest-albumin-creatinine-ratio-random-urine",
+   "lab": "Quest",
+   "title": "Albumin, Random Urine with Creatinine",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/albumin-creatinine-ratio-random-urine",
+   "markers": [
+    "Creatinine, Urine",
+    "Microalbumin Urine",
+    "Albumin/Creatinine Ratio, Urine"
+   ]
+  },
+  {
+   "slug": "labcorp-albumin-creatinine-ratio-random-urine",
+   "lab": "Labcorp",
+   "title": "Albumin, Random Urine with Creatinine",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/albumin-creatinine-ratio-random-urine",
+   "markers": [
+    "Creatinine, Urine",
+    "Microalbumin Urine",
+    "Albumin/Creatinine Ratio, Urine"
+   ]
+  },
+  {
+   "slug": "bioreference-albumin-creatinine-ratio-random-urine",
+   "lab": "BioReference",
+   "title": "Albumin, Random Urine with Creatinine",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/albumin-creatinine-ratio-random-urine",
+   "markers": [
+    "Microalbumin Urine",
+    "Creatinine, Urine",
+    "Albumin/Creatinine Ratio, Urine"
+   ]
+  },
+  {
+   "slug": "quest-aldosterone-plasma-renin-activity-ratio",
+   "lab": "Quest",
+   "title": "Aldosterone/Plasma Renin Activity Ratio",
+   "product_type": "ala-carte",
+   "price_cents": 5100,
+   "source_url": "https://goodlabs.com/tests/aldosterone-plasma-renin-activity-ratio",
+   "markers": [
+    "Aldosterone",
+    "Plasma Renin Activity",
+    "Aldosterone/Renin Activity Ratio (ARR)"
+   ]
+  },
+  {
+   "slug": "quest-alpha-gal-ige",
+   "lab": "Quest",
+   "title": "Galactose-Alpha-1,3-Galactose (Alpha-Gal) IgE",
+   "product_type": "ala-carte",
+   "price_cents": 4500,
+   "source_url": "https://goodlabs.com/tests/alpha-gal-ige",
+   "markers": [
+    "Alpha-Gal IgE"
+   ]
+  },
+  {
+   "slug": "quest-aluminum-blood",
+   "lab": "Quest",
+   "title": "Aluminum, Blood",
+   "product_type": "ala-carte",
+   "price_cents": 14500,
+   "source_url": "https://goodlabs.com/tests/aluminum-blood",
+   "markers": [
+    "Aluminum (Serum)"
+   ]
+  },
+  {
+   "slug": "quest-ammonia-plasma",
+   "lab": "Quest",
+   "title": "Ammonia, Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 9000,
+   "source_url": "https://goodlabs.com/tests/ammonia-plasma",
+   "markers": [
+    "Ammonia"
+   ]
+  },
+  {
+   "slug": "quest-amylase",
+   "lab": "Quest",
+   "title": "Amylase",
+   "product_type": "ala-carte",
+   "price_cents": 400,
+   "source_url": "https://goodlabs.com/tests/amylase",
+   "markers": [
+    "Amylase"
+   ]
+  },
+  {
+   "slug": "labcorp-amylase",
+   "lab": "Labcorp",
+   "title": "Amylase",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/amylase",
+   "markers": [
+    "Amylase"
+   ]
+  },
+  {
+   "slug": "quest-ana-screen-ifa-with-reflex-to-titer-and-pattern",
+   "lab": "Quest",
+   "title": "ANA Screen, IFA, with Reflex to Titer and Pattern",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "source_url": "https://goodlabs.com/tests/ana-screen-ifa-with-reflex-to-titer-and-pattern",
+   "markers": [
+    "ANA Screen"
+   ]
+  },
+  {
+   "slug": "labcorp-ana-screen-ifa-with-reflex-to-titer-and-pattern",
+   "lab": "Labcorp",
+   "title": "ANA Screen, IFA, with Reflex to Titer and Pattern",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/ana-screen-ifa-with-reflex-to-titer-and-pattern",
+   "markers": [
+    "ANA Screen"
+   ]
+  },
+  {
+   "slug": "bioreference-ana-screen-ifa-with-reflex-to-titer-and-pattern",
+   "lab": "BioReference",
+   "title": "ANA Screen, IFA, with Reflex to Titer and Pattern",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/ana-screen-ifa-with-reflex-to-titer-and-pattern",
+   "markers": [
+    "ANA Titer"
+   ]
+  },
+  {
+   "slug": "quest-androstenedione",
+   "lab": "Quest",
+   "title": "Androstenedione",
+   "product_type": "ala-carte",
+   "price_cents": 1700,
+   "source_url": "https://goodlabs.com/tests/androstenedione",
+   "markers": [
+    "Androstenedione"
+   ]
+  },
+  {
+   "slug": "quest-anti-mullerian-hormone-amh",
+   "lab": "Quest",
+   "title": "Anti-Mullerian Hormone (AMH)",
+   "product_type": "ala-carte",
+   "price_cents": 2800,
+   "source_url": "https://goodlabs.com/tests/anti-mullerian-hormone-amh",
+   "markers": [
+    "AMH"
+   ]
+  },
+  {
+   "slug": "labcorp-anti-mullerian-hormone-amh",
+   "lab": "Labcorp",
+   "title": "Anti-Mullerian Hormone (AMH)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "source_url": "https://goodlabs.com/tests/anti-mullerian-hormone-amh",
+   "markers": [
+    "AMH"
+   ]
+  },
+  {
+   "slug": "bioreference-anti-mullerian-hormone-amh",
+   "lab": "BioReference",
+   "title": "Anti-Mullerian Hormone (AMH)",
+   "product_type": "ala-carte",
+   "price_cents": 3300,
+   "source_url": "https://goodlabs.com/tests/anti-mullerian-hormone-amh",
+   "markers": [
+    "AMH"
+   ]
+  },
+  {
+   "slug": "labcorp-antidiuretic-hormone-adh-plasma",
+   "lab": "Labcorp",
+   "title": "Antidiuretic Hormone (ADH), Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 3900,
+   "source_url": "https://goodlabs.com/tests/antidiuretic-hormone-adh-plasma",
+   "markers": [
+    "Vasopressin (ADH)"
+   ]
+  },
+  {
+   "slug": "quest-apolipoprotein-a-1",
+   "lab": "Quest",
+   "title": "Apolipoprotein A-1",
+   "product_type": "ala-carte",
+   "price_cents": 1900,
+   "source_url": "https://goodlabs.com/tests/apolipoprotein-a-1",
+   "markers": [
+    "Apolipoprotein A1"
+   ]
+  },
+  {
+   "slug": "labcorp-apolipoprotein-a-1",
+   "lab": "Labcorp",
+   "title": "Apolipoprotein A-1",
+   "product_type": "ala-carte",
+   "price_cents": 2500,
+   "source_url": "https://goodlabs.com/tests/apolipoprotein-a-1",
+   "markers": [
+    "Apolipoprotein A1"
+   ]
+  },
+  {
+   "slug": "quest-apolipoprotein-b",
+   "lab": "Quest",
+   "title": "Apolipoprotein B",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/apolipoprotein-b",
+   "markers": [
+    "ApoB"
+   ]
+  },
+  {
+   "slug": "labcorp-apolipoprotein-b",
+   "lab": "Labcorp",
+   "title": "Apolipoprotein B",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "source_url": "https://goodlabs.com/tests/apolipoprotein-b",
+   "markers": [
+    "ApoB"
+   ]
+  },
+  {
+   "slug": "bioreference-apolipoprotein-b",
+   "lab": "BioReference",
+   "title": "Apolipoprotein B",
+   "product_type": "ala-carte",
+   "price_cents": 2600,
+   "source_url": "https://goodlabs.com/tests/apolipoprotein-b",
+   "markers": [
+    "ApoB"
+   ]
+  },
+  {
+   "slug": "quest-aptt",
+   "lab": "Quest",
+   "title": "aPTT",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/aptt",
+   "markers": [
+    "aPTT"
+   ]
+  },
+  {
+   "slug": "quest-arsenic-blood",
+   "lab": "Quest",
+   "title": "Arsenic, Blood",
+   "product_type": "ala-carte",
+   "price_cents": 1900,
+   "source_url": "https://goodlabs.com/tests/arsenic-blood",
+   "markers": [
+    "Arsenic"
+   ]
+  },
+  {
+   "slug": "quest-bodybuilder-panel",
+   "lab": "Quest",
+   "title": "Bodybuilder Panel",
+   "product_type": "panel",
+   "price_cents": 21500,
+   "source_url": "https://goodlabs.com/tests/bodybuilder-panel",
+   "markers": [
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "eGFR (creatinine)",
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "ALP",
+    "AST",
+    "ALT",
+    "Testosterone (Total)",
+    "Free Testosterone (Direct)",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "Vitamin D (25-OH)",
+    "ApoB",
+    "Dihydrotestosterone",
+    "PSA (Total)",
+    "SHBG",
+    "hs-CRP",
+    "Cystatin C",
+    "eGFR (cystatin C)",
+    "IGF-1",
+    "IGF-1 Z-Score",
+    "GGT",
+    "TSH",
+    "T3 Free",
+    "Prolactin",
+    "HbA1c",
+    "DHEA-S"
+   ]
+  },
+  {
+   "slug": "labcorp-bodybuilder-panel",
+   "lab": "Labcorp",
+   "title": "Bodybuilder Panel",
+   "product_type": "panel",
+   "price_cents": 34300,
+   "source_url": "https://goodlabs.com/tests/bodybuilder-panel",
+   "markers": [
+    "MCV",
+    "Immature Granulocytes (absolute)",
+    "Lymphocytes (%)",
+    "Platelet Count",
+    "Hemoglobin",
+    "Absolute Monocytes",
+    "Red Blood Cell Count",
+    "MCHC",
+    "Absolute Lymphocytes",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Immature Granulocytes (%)",
+    "Monocytes (%)",
+    "RDW (RDW-CV)",
+    "Absolute Basophils",
+    "Basophils (%)",
+    "Absolute Eosinophils",
+    "MCH",
+    "Eosinophils (%)",
+    "Hematocrit",
+    "WBC",
+    "Albumin",
+    "Potassium",
+    "Glucose (Fasting)",
+    "Globulin",
+    "BUN/Creatinine Ratio",
+    "AST",
+    "Sodium",
+    "Creatinine",
+    "Carbon Dioxide",
+    "ALP",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "ALT",
+    "eGFR (creatinine)",
+    "Total Protein",
+    "Chloride",
+    "BUN",
+    "Testosterone (Total)",
+    "Free Testosterone (Direct)",
+    "% Free Testosterone",
+    "LDL-Cholesterol",
+    "HDL-Cholesterol",
+    "VLDL-C (Calculated)",
+    "Triglycerides",
+    "Total Cholesterol",
+    "Vitamin D (25-OH)",
+    "ApoB",
+    "Dihydrotestosterone",
+    "PSA (Total)",
+    "SHBG",
+    "hs-CRP",
+    "Cystatin C",
+    "IGF-1",
+    "IGF-1 Z-Score",
+    "GGT",
+    "TSH",
+    "T3 Free",
+    "Prolactin",
+    "HbA1c",
+    "DHEA-S"
+   ]
+  },
+  {
+   "slug": "bioreference-bodybuilder-panel",
+   "lab": "BioReference",
+   "title": "Bodybuilder Panel",
+   "product_type": "panel",
+   "price_cents": 42500,
+   "source_url": "https://goodlabs.com/tests/bodybuilder-panel",
+   "markers": [
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "WBC",
+    "MPV",
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Total Cholesterol",
+    "Triglycerides",
+    "HDL-Cholesterol",
+    "Non-HDL Cholesterol",
+    "Vitamin D (25-OH)",
+    "ApoB",
+    "Dihydrotestosterone",
+    "PSA (Total)",
+    "hs-CRP",
+    "Cystatin C",
+    "IGF-1",
+    "GGT",
+    "TSH",
+    "T3 Free",
+    "Prolactin",
+    "HbA1c",
+    "DHEA-S"
+   ]
+  },
+  {
+   "slug": "quest-c-peptide",
+   "lab": "Quest",
+   "title": "C-Peptide",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/c-peptide",
+   "markers": [
+    "C-Peptide"
+   ]
+  },
+  {
+   "slug": "labcorp-c-peptide",
+   "lab": "Labcorp",
+   "title": "C-Peptide",
+   "product_type": "ala-carte",
+   "price_cents": 2500,
+   "source_url": "https://goodlabs.com/tests/c-peptide",
+   "markers": [
+    "C-Peptide"
+   ]
+  },
+  {
+   "slug": "bioreference-c-peptide",
+   "lab": "BioReference",
+   "title": "C-Peptide",
+   "product_type": "ala-carte",
+   "price_cents": 3400,
+   "source_url": "https://goodlabs.com/tests/c-peptide",
+   "markers": [
+    "C-Peptide"
+   ]
+  },
+  {
+   "slug": "quest-cadmium-blood",
+   "lab": "Quest",
+   "title": "Cadmium, Blood",
+   "product_type": "ala-carte",
+   "price_cents": 2100,
+   "source_url": "https://goodlabs.com/tests/cadmium-blood",
+   "markers": [
+    "Cadmium (Blood)"
+   ]
+  },
+  {
+   "slug": "quest-calcium-ionized",
+   "lab": "Quest",
+   "title": "Calcium, Ionized",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/calcium-ionized",
+   "markers": [
+    "Calcium (Ionized)"
+   ]
+  },
+  {
+   "slug": "quest-calprotectin-stool",
+   "lab": "Quest",
+   "title": "Calprotectin, Stool",
+   "product_type": "ala-carte",
+   "price_cents": 14700,
+   "source_url": "https://goodlabs.com/tests/calprotectin-stool",
+   "markers": [
+    "Calprotectin, Stool"
+   ]
+  },
+  {
+   "slug": "quest-cardio-iq-insulin-resistance-panel-with-score",
+   "lab": "Quest",
+   "title": "Cardio IQ Insulin Resistance Panel with Score",
+   "product_type": "ala-carte",
+   "price_cents": 6600,
+   "source_url": "https://goodlabs.com/tests/cardio-iq-insulin-resistance-panel-with-score",
+   "markers": [
+    "Insulin (Fasting)",
+    "C-Peptide",
+    "Insulin Resistance Score"
+   ]
+  },
+  {
+   "slug": "quest-cardio-iq-lipoprotein-fractionation-ion-mobility",
+   "lab": "Quest",
+   "title": "Cardio IQ Lipoprotein Fractionation, Ion Mobility",
+   "product_type": "ala-carte",
+   "price_cents": 3800,
+   "source_url": "https://goodlabs.com/tests/cardio-iq-lipoprotein-fractionation-ion-mobility",
+   "markers": [
+    "LDL Particle Number",
+    "Small LDL Particle Number",
+    "Medium LDL Particle Number",
+    "HDL Large Particle Number",
+    "LDL Pattern",
+    "LDL Size"
+   ]
+  },
+  {
+   "slug": "quest-cardio-iq-vitamin-d-25-hydroxy",
+   "lab": "Quest",
+   "title": "Cardio IQ Vitamin D, 25-Hydroxy",
+   "product_type": "ala-carte",
+   "price_cents": 2600,
+   "source_url": "https://goodlabs.com/tests/cardio-iq-vitamin-d-25-hydroxy",
+   "markers": [
+    "Vitamin D (25-OH)",
+    "Vitamin D3 (25-OH D3)",
+    "Vitamin D2 (25-OH D2)"
+   ]
+  },
+  {
+   "slug": "bioreference-celiac-disease-antibody-evaluation",
+   "lab": "BioReference",
+   "title": "Celiac Disease Antibody Evaluation",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "source_url": "https://goodlabs.com/tests/celiac-disease-antibody-evaluation",
+   "markers": [
+    "IgA (Serum) ",
+    "Tissue Transglutaminase Ab, IgA"
+   ]
+  },
+  {
+   "slug": "quest-celiac-disease-comprehensive-panel",
+   "lab": "Quest",
+   "title": "Celiac Disease Comprehensive Panel",
+   "product_type": "ala-carte",
+   "price_cents": 4400,
+   "source_url": "https://goodlabs.com/tests/celiac-disease-comprehensive-panel",
+   "markers": [
+    "Tissue Transglutaminase Ab, IgA",
+    "IgA (Serum) "
+   ]
+  },
+  {
+   "slug": "quest-ceruloplasmin",
+   "lab": "Quest",
+   "title": "Ceruloplasmin",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/ceruloplasmin",
+   "markers": [
+    "Ceruloplasmin"
+   ]
+  },
+  {
+   "slug": "labcorp-ceruloplasmin",
+   "lab": "Labcorp",
+   "title": "Ceruloplasmin",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/ceruloplasmin",
+   "markers": [
+    "Ceruloplasmin"
+   ]
+  },
+  {
+   "slug": "quest-chlamydia-neisseria-gonorrhoeae",
+   "lab": "Quest",
+   "title": "Chlamydia/Neisseria gonorrhoeae",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/chlamydia-neisseria-gonorrhoeae",
+   "markers": [
+    "Chlamydia trachomatis",
+    "Neisseria gonorrhoeae"
+   ]
+  },
+  {
+   "slug": "labcorp-cmv-igg",
+   "lab": "Labcorp",
+   "title": "CMV IgG",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/cmv-igg",
+   "markers": [
+    "Cytomegalovirus (CMV) IgG"
+   ]
+  },
+  {
+   "slug": "labcorp-cmv-igm",
+   "lab": "Labcorp",
+   "title": "CMV IgM",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/cmv-igm",
+   "markers": [
+    "Cytomegalovirus (CMV) IgM"
+   ]
+  },
+  {
+   "slug": "quest-cobalt-blood",
+   "lab": "Quest",
+   "title": "Cobalt, Blood",
+   "product_type": "ala-carte",
+   "price_cents": 6800,
+   "source_url": "https://goodlabs.com/tests/cobalt-blood",
+   "markers": [
+    "Cobalt (Blood)"
+   ]
+  },
+  {
+   "slug": "quest-coenzyme-q10-total",
+   "lab": "Quest",
+   "title": "Coenzyme Q10, Total",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "source_url": "https://goodlabs.com/tests/coenzyme-q10-total",
+   "markers": [
+    "Coenzyme Q10"
+   ]
+  },
+  {
+   "slug": "labcorp-coenzyme-q10-total",
+   "lab": "Labcorp",
+   "title": "Coenzyme Q10, Total",
+   "product_type": "ala-carte",
+   "price_cents": 2700,
+   "source_url": "https://goodlabs.com/tests/coenzyme-q10-total",
+   "markers": [
+    "Coenzyme Q10"
+   ]
+  },
+  {
+   "slug": "quest-collagen-type-i-c-telopeptide-ctx",
+   "lab": "Quest",
+   "title": "Collagen Type I C-Telopeptide (CTx)",
+   "product_type": "ala-carte",
+   "price_cents": 6200,
+   "source_url": "https://goodlabs.com/tests/collagen-type-i-c-telopeptide-ctx",
+   "markers": [
+    "C-Telopeptide (CTX)"
+   ]
+  },
+  {
+   "slug": "quest-complete-blood-count-cbc-with-differential-platelet",
+   "lab": "Quest",
+   "title": "Complete Blood Count (CBC) with Differential/Platelet",
+   "product_type": "ala-carte",
+   "price_cents": 400,
+   "source_url": "https://goodlabs.com/tests/complete-blood-count-cbc-with-differential-platelet",
+   "markers": [
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)"
+   ]
+  },
+  {
+   "slug": "labcorp-complete-blood-count-cbc-with-differential-platelet",
+   "lab": "Labcorp",
+   "title": "Complete Blood Count (CBC) with Differential/Platelet",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/complete-blood-count-cbc-with-differential-platelet",
+   "markers": [
+    "MCV",
+    "Immature Granulocytes (absolute)",
+    "Lymphocytes (%)",
+    "Platelet Count",
+    "Hemoglobin",
+    "Absolute Monocytes",
+    "Red Blood Cell Count",
+    "MCHC",
+    "Absolute Lymphocytes",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Immature Granulocytes (%)",
+    "Monocytes (%)",
+    "RDW (RDW-CV)",
+    "Absolute Basophils",
+    "Basophils (%)",
+    "Absolute Eosinophils",
+    "MCH",
+    "Eosinophils (%)",
+    "Hematocrit",
+    "WBC"
+   ]
+  },
+  {
+   "slug": "bioreference-complete-blood-count-cbc-with-differential-platelet",
+   "lab": "BioReference",
+   "title": "Complete Blood Count (CBC) with Differential/Platelet",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "source_url": "https://goodlabs.com/tests/complete-blood-count-cbc-with-differential-platelet",
+   "markers": [
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "WBC",
+    "MPV"
+   ]
+  },
+  {
+   "slug": "bioreference-comprehensive-excluding-hormones",
+   "lab": "BioReference",
+   "title": "Comprehensive Panel (excluding hormones)",
+   "product_type": "panel",
+   "price_cents": 25000,
+   "source_url": "https://goodlabs.com/tests/comprehensive-excluding-hormones",
+   "markers": [
+    "ApoB",
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "WBC",
+    "MPV",
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT",
+    "Ferritin",
+    "HbA1c",
+    "Homocysteine",
+    "Insulin (Fasting)",
+    "Serum Iron",
+    "Transferrin Saturation (TSAT)",
+    "TIBC",
+    "Lp(a)",
+    "Total Cholesterol",
+    "Triglycerides",
+    "HDL-Cholesterol",
+    "Non-HDL Cholesterol",
+    "TSH",
+    "Uric Acid",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "hs-CRP",
+    "Urine Color",
+    "Urine Specific Gravity",
+    "Urine pH",
+    "Urine Protein",
+    "Urine Glucose",
+    "Urine Ketones",
+    "Urine Bilirubin",
+    "Urine Blood (Occult)",
+    "Urine Nitrite",
+    "Urine Leukocyte Esterase",
+    "Urine Crystals",
+    "Epithelial Cells (Urine)",
+    "Hyaline Casts (Urine)",
+    "Granular Casts (Urine)",
+    "RBC Casts (Urine)",
+    "Bacteria (Urine)"
+   ]
+  },
+  {
+   "slug": "quest-comprehensive-mens",
+   "lab": "Quest",
+   "title": "Comprehensive Men's",
+   "product_type": "panel",
+   "price_cents": 19500,
+   "source_url": "https://goodlabs.com/tests/comprehensive-mens",
+   "markers": [
+    "ApoB",
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "eGFR (creatinine)",
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "ALP",
+    "AST",
+    "ALT",
+    "DHEA-S",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Ferritin",
+    "LH",
+    "FSH",
+    "HbA1c",
+    "Homocysteine",
+    "Insulin (Fasting)",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Lp(a)",
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "PSA (Total)",
+    "Testosterone (Bioavailable)",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "TSH",
+    "Uric Acid",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "hs-CRP",
+    "Urine Color",
+    "Urine Appearance",
+    "Urine Specific Gravity",
+    "Urine pH",
+    "Urine Glucose",
+    "Urine Bilirubin",
+    "Urine Ketones",
+    "Urine Blood (Occult)",
+    "Urine Protein",
+    "Urine Nitrite",
+    "Urine Leukocyte Esterase"
+   ]
+  },
+  {
+   "slug": "labcorp-comprehensive-mens",
+   "lab": "Labcorp",
+   "title": "Comprehensive Men's",
+   "product_type": "panel",
+   "price_cents": 36200,
+   "source_url": "https://goodlabs.com/tests/comprehensive-mens",
+   "markers": [
+    "ApoB",
+    "MCV",
+    "Immature Granulocytes (absolute)",
+    "Lymphocytes (%)",
+    "Platelet Count",
+    "Hemoglobin",
+    "Absolute Monocytes",
+    "Red Blood Cell Count",
+    "MCHC",
+    "Absolute Lymphocytes",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Immature Granulocytes (%)",
+    "Monocytes (%)",
+    "RDW (RDW-CV)",
+    "Absolute Basophils",
+    "Basophils (%)",
+    "Absolute Eosinophils",
+    "MCH",
+    "Eosinophils (%)",
+    "Hematocrit",
+    "WBC",
+    "Albumin",
+    "Potassium",
+    "Glucose (Fasting)",
+    "Globulin",
+    "BUN/Creatinine Ratio",
+    "AST",
+    "Sodium",
+    "Creatinine",
+    "Carbon Dioxide",
+    "ALP",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "ALT",
+    "eGFR (creatinine)",
+    "Total Protein",
+    "Chloride",
+    "BUN",
+    "DHEA-S",
+    "Ferritin",
+    "FSH",
+    "LH",
+    "HbA1c",
+    "Homocysteine",
+    "Insulin (Fasting)",
+    "Transferrin Saturation (TSAT)",
+    "UIBC",
+    "Serum Iron",
+    "TIBC",
+    "Lp(a)",
+    "LDL-Cholesterol",
+    "HDL-Cholesterol",
+    "VLDL-C (Calculated)",
+    "Triglycerides",
+    "Total Cholesterol",
+    "PSA (Total)",
+    "Testosterone (Total)",
+    "Free Testosterone (Direct)",
+    "% Free Testosterone",
+    "TSH",
+    "Uric Acid",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "hs-CRP",
+    "Urine Protein",
+    "Urine Appearance",
+    "Urine Color",
+    "Urine pH",
+    "Urine Leukocyte Esterase",
+    "Urine Specific Gravity",
+    "Urine Bilirubin",
+    "Urine Urobilinogen",
+    "Urine Nitrite",
+    "Urine Blood (Occult)",
+    "Urine Ketones",
+    "Urinary Microscopic Examination",
+    "Urine Glucose"
+   ]
+  },
+  {
+   "slug": "bioreference-comprehensive-mens",
+   "lab": "BioReference",
+   "title": "Comprehensive Men's",
+   "product_type": "panel",
+   "price_cents": 45000,
+   "source_url": "https://goodlabs.com/tests/comprehensive-mens",
+   "markers": [
+    "ApoB",
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "WBC",
+    "MPV",
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT",
+    "DHEA-S",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Ferritin",
+    "FSH",
+    "LH",
+    "HbA1c",
+    "Homocysteine",
+    "Insulin (Fasting)",
+    "Serum Iron",
+    "Transferrin Saturation (TSAT)",
+    "TIBC",
+    "Lp(a)",
+    "Total Cholesterol",
+    "Triglycerides",
+    "HDL-Cholesterol",
+    "Non-HDL Cholesterol",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "TSH",
+    "Uric Acid",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "hs-CRP",
+    "Urine Color",
+    "Urine Specific Gravity",
+    "Urine pH",
+    "Urine Protein",
+    "Urine Glucose",
+    "Urine Ketones",
+    "Urine Bilirubin",
+    "Urine Blood (Occult)",
+    "Urine Nitrite",
+    "Urine Leukocyte Esterase",
+    "Urine Crystals",
+    "Epithelial Cells (Urine)",
+    "Hyaline Casts (Urine)",
+    "Granular Casts (Urine)",
+    "RBC Casts (Urine)",
+    "Bacteria (Urine)",
+    "PSA (Total)"
+   ]
+  },
+  {
+   "slug": "quest-comprehensive-metabolic-panel-cmp",
+   "lab": "Quest",
+   "title": "Comprehensive Metabolic Panel (CMP)",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/comprehensive-metabolic-panel-cmp",
+   "markers": [
+    "eGFR (creatinine)",
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "ALP",
+    "AST",
+    "ALT"
+   ]
+  },
+  {
+   "slug": "labcorp-comprehensive-metabolic-panel-cmp",
+   "lab": "Labcorp",
+   "title": "Comprehensive Metabolic Panel (CMP)",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/comprehensive-metabolic-panel-cmp",
+   "markers": [
+    "Albumin",
+    "Potassium",
+    "Glucose (Fasting)",
+    "Globulin",
+    "BUN/Creatinine Ratio",
+    "AST",
+    "Sodium",
+    "Creatinine",
+    "Carbon Dioxide",
+    "ALP",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "ALT",
+    "eGFR (creatinine)",
+    "Total Protein",
+    "Chloride",
+    "BUN"
+   ]
+  },
+  {
+   "slug": "bioreference-comprehensive-metabolic-panel-cmp",
+   "lab": "BioReference",
+   "title": "Comprehensive Metabolic Panel (CMP)",
+   "product_type": "ala-carte",
+   "price_cents": 1700,
+   "source_url": "https://goodlabs.com/tests/comprehensive-metabolic-panel-cmp",
+   "markers": [
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT"
+   ]
+  },
+  {
+   "slug": "quest-comprehensive-womens",
+   "lab": "Quest",
+   "title": "Comprehensive Women's",
+   "product_type": "panel",
+   "price_cents": 18500,
+   "source_url": "https://goodlabs.com/tests/comprehensive-womens",
+   "markers": [
+    "ApoB",
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "eGFR (creatinine)",
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "ALP",
+    "AST",
+    "ALT",
+    "DHEA-S",
+    "Estradiol (E2)",
+    "AMH",
+    "Ferritin",
+    "LH",
+    "FSH",
+    "HbA1c",
+    "Homocysteine",
+    "Insulin (Fasting)",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Lp(a)",
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "Testosterone (Bioavailable)",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "TSH",
+    "Uric Acid",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "hs-CRP",
+    "Urine Color",
+    "Urine Appearance",
+    "Urine Specific Gravity",
+    "Urine pH",
+    "Urine Glucose",
+    "Urine Bilirubin",
+    "Urine Ketones",
+    "Urine Blood (Occult)",
+    "Urine Protein",
+    "Urine Nitrite",
+    "Urine Leukocyte Esterase"
+   ]
+  },
+  {
+   "slug": "labcorp-comprehensive-womens",
+   "lab": "Labcorp",
+   "title": "Comprehensive Women's",
+   "product_type": "panel",
+   "price_cents": 37000,
+   "source_url": "https://goodlabs.com/tests/comprehensive-womens",
+   "markers": [
+    "ApoB",
+    "MCV",
+    "Immature Granulocytes (absolute)",
+    "Lymphocytes (%)",
+    "Platelet Count",
+    "Hemoglobin",
+    "Absolute Monocytes",
+    "Red Blood Cell Count",
+    "MCHC",
+    "Absolute Lymphocytes",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Immature Granulocytes (%)",
+    "Monocytes (%)",
+    "RDW (RDW-CV)",
+    "Absolute Basophils",
+    "Basophils (%)",
+    "Absolute Eosinophils",
+    "MCH",
+    "Eosinophils (%)",
+    "Hematocrit",
+    "WBC",
+    "Albumin",
+    "Potassium",
+    "Glucose (Fasting)",
+    "Globulin",
+    "BUN/Creatinine Ratio",
+    "AST",
+    "Sodium",
+    "Creatinine",
+    "Carbon Dioxide",
+    "ALP",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "ALT",
+    "eGFR (creatinine)",
+    "Total Protein",
+    "Chloride",
+    "BUN",
+    "DHEA-S",
+    "Estradiol (E2)",
+    "Ferritin",
+    "FSH",
+    "LH",
+    "HbA1c",
+    "Homocysteine",
+    "Insulin (Fasting)",
+    "Transferrin Saturation (TSAT)",
+    "UIBC",
+    "Serum Iron",
+    "TIBC",
+    "Lp(a)",
+    "LDL-Cholesterol",
+    "HDL-Cholesterol",
+    "VLDL-C (Calculated)",
+    "Triglycerides",
+    "Total Cholesterol",
+    "Free Testosterone (Calculated)",
+    "Testosterone (Total)",
+    "SHBG",
+    "TSH",
+    "Uric Acid",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "hs-CRP",
+    "Urine Protein",
+    "Urine Appearance",
+    "Urine Color",
+    "Urine pH",
+    "Urine Leukocyte Esterase",
+    "Urine Specific Gravity",
+    "Urine Bilirubin",
+    "Urine Urobilinogen",
+    "Urine Nitrite",
+    "Urine Blood (Occult)",
+    "Urine Ketones",
+    "Urinary Microscopic Examination",
+    "Urine Glucose"
+   ]
+  },
+  {
+   "slug": "bioreference-comprehensive-womens",
+   "lab": "BioReference",
+   "title": "Comprehensive Women's",
+   "product_type": "panel",
+   "price_cents": 41100,
+   "source_url": "https://goodlabs.com/tests/comprehensive-womens",
+   "markers": [
+    "ApoB",
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "WBC",
+    "MPV",
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT",
+    "DHEA-S",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Ferritin",
+    "FSH",
+    "LH",
+    "HbA1c",
+    "Homocysteine",
+    "Insulin (Fasting)",
+    "Serum Iron",
+    "Transferrin Saturation (TSAT)",
+    "TIBC",
+    "Lp(a)",
+    "Total Cholesterol",
+    "Triglycerides",
+    "HDL-Cholesterol",
+    "Non-HDL Cholesterol",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "TSH",
+    "Uric Acid",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "hs-CRP",
+    "Urine Color",
+    "Urine Specific Gravity",
+    "Urine pH",
+    "Urine Protein",
+    "Urine Glucose",
+    "Urine Ketones",
+    "Urine Bilirubin",
+    "Urine Blood (Occult)",
+    "Urine Nitrite",
+    "Urine Leukocyte Esterase",
+    "Urine Crystals",
+    "Epithelial Cells (Urine)",
+    "Hyaline Casts (Urine)",
+    "Granular Casts (Urine)",
+    "RBC Casts (Urine)",
+    "Bacteria (Urine)"
+   ]
+  },
+  {
+   "slug": "quest-copper-serum-or-plasma",
+   "lab": "Quest",
+   "title": "Copper, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/copper-serum-or-plasma",
+   "markers": [
+    "Copper (Serum)"
+   ]
+  },
+  {
+   "slug": "labcorp-copper-serum-or-plasma",
+   "lab": "Labcorp",
+   "title": "Copper, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/copper-serum-or-plasma",
+   "markers": [
+    "Copper (Serum)"
+   ]
+  },
+  {
+   "slug": "bioreference-copper-serum-or-plasma",
+   "lab": "BioReference",
+   "title": "Copper, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 2700,
+   "source_url": "https://goodlabs.com/tests/copper-serum-or-plasma",
+   "markers": [
+    "Copper (Serum)"
+   ]
+  },
+  {
+   "slug": "quest-cortisol",
+   "lab": "Quest",
+   "title": "Cortisol",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/cortisol",
+   "markers": [
+    "Cortisol (AM Serum)"
+   ]
+  },
+  {
+   "slug": "labcorp-cortisol",
+   "lab": "Labcorp",
+   "title": "Cortisol",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/cortisol",
+   "markers": [
+    "Cortisol (AM Serum)"
+   ]
+  },
+  {
+   "slug": "bioreference-cortisol",
+   "lab": "BioReference",
+   "title": "Cortisol",
+   "product_type": "ala-carte",
+   "price_cents": 2500,
+   "source_url": "https://goodlabs.com/tests/cortisol",
+   "markers": [
+    "Cortisol (AM Serum)"
+   ]
+  },
+  {
+   "slug": "quest-cortisol-total-lcms",
+   "lab": "Quest",
+   "title": "Cortisol, Total, LC/MS",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/cortisol-total-lcms",
+   "markers": [
+    "Cortisol (AM Serum)"
+   ]
+  },
+  {
+   "slug": "labcorp-creatine-kinase-ck-mb-and-total",
+   "lab": "Labcorp",
+   "title": "Creatine Kinase (CK), MB and Total",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "source_url": "https://goodlabs.com/tests/creatine-kinase-ck-mb-and-total",
+   "markers": [
+    "Creatine Kinase (CK), MB",
+    "Creatine Kinase (CK)"
+   ]
+  },
+  {
+   "slug": "quest-creatine-kinase-ck-total",
+   "lab": "Quest",
+   "title": "Creatine Kinase (CK), Total",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "source_url": "https://goodlabs.com/tests/creatine-kinase-ck-total",
+   "markers": [
+    "Creatine Kinase (CK)"
+   ]
+  },
+  {
+   "slug": "quest-crp",
+   "lab": "Quest",
+   "title": "CRP",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/crp",
+   "markers": [
+    "CRP"
+   ]
+  },
+  {
+   "slug": "labcorp-crp",
+   "lab": "Labcorp",
+   "title": "CRP",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "source_url": "https://goodlabs.com/tests/crp",
+   "markers": [
+    "CRP"
+   ]
+  },
+  {
+   "slug": "bioreference-crp",
+   "lab": "BioReference",
+   "title": "CRP",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/crp",
+   "markers": [
+    "CRP"
+   ]
+  },
+  {
+   "slug": "quest-culture-urine-routine",
+   "lab": "Quest",
+   "title": "Culture, Urine, Routine",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/culture-urine-routine",
+   "markers": [
+    "Urine Culture"
+   ]
+  },
+  {
+   "slug": "quest-cyclic-citrullinated-peptide-ccp-antibody-igg",
+   "lab": "Quest",
+   "title": "Cyclic Citrullinated Peptide (CCP) Antibody (IgG)",
+   "product_type": "ala-carte",
+   "price_cents": 2800,
+   "source_url": "https://goodlabs.com/tests/cyclic-citrullinated-peptide-ccp-antibody-igg",
+   "markers": [
+    "Anti-CCP"
+   ]
+  },
+  {
+   "slug": "quest-cystatin-c",
+   "lab": "Quest",
+   "title": "Cystatin C",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/cystatin-c",
+   "markers": [
+    "Cystatin C",
+    "eGFR (cystatin C)"
+   ]
+  },
+  {
+   "slug": "labcorp-cystatin-c",
+   "lab": "Labcorp",
+   "title": "Cystatin C",
+   "product_type": "ala-carte",
+   "price_cents": 2100,
+   "source_url": "https://goodlabs.com/tests/cystatin-c",
+   "markers": [
+    "Cystatin C"
+   ]
+  },
+  {
+   "slug": "bioreference-cystatin-c",
+   "lab": "BioReference",
+   "title": "Cystatin C",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/cystatin-c",
+   "markers": [
+    "Cystatin C"
+   ]
+  },
+  {
+   "slug": "quest-d-dimer",
+   "lab": "Quest",
+   "title": "D-Dimer",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "source_url": "https://goodlabs.com/tests/d-dimer",
+   "markers": [
+    "D-Dimer (FEU)"
+   ]
+  },
+  {
+   "slug": "quest-dhea-sulfate",
+   "lab": "Quest",
+   "title": "DHEA-Sulfate",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/dhea-sulfate",
+   "markers": [
+    "DHEA-S"
+   ]
+  },
+  {
+   "slug": "labcorp-dhea-sulfate",
+   "lab": "Labcorp",
+   "title": "DHEA-Sulfate",
+   "product_type": "ala-carte",
+   "price_cents": 2500,
+   "source_url": "https://goodlabs.com/tests/dhea-sulfate",
+   "markers": [
+    "DHEA-S"
+   ]
+  },
+  {
+   "slug": "bioreference-dhea-sulfate",
+   "lab": "BioReference",
+   "title": "DHEA-Sulfate",
+   "product_type": "ala-carte",
+   "price_cents": 3400,
+   "source_url": "https://goodlabs.com/tests/dhea-sulfate",
+   "markers": [
+    "DHEA-S"
+   ]
+  },
+  {
+   "slug": "labcorp-diabetes-risk-index",
+   "lab": "Labcorp",
+   "title": "Diabetes Risk Index (DRI)",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "source_url": "https://goodlabs.com/tests/diabetes-risk-index",
+   "markers": [
+    "Diabetes Risk Index (DRI)"
+   ]
+  },
+  {
+   "slug": "quest-dihydrotestosterone-dht",
+   "lab": "Quest",
+   "title": "Dihydrotestosterone (DHT)",
+   "product_type": "ala-carte",
+   "price_cents": 3500,
+   "source_url": "https://goodlabs.com/tests/dihydrotestosterone-dht",
+   "markers": [
+    "Dihydrotestosterone"
+   ]
+  },
+  {
+   "slug": "labcorp-dihydrotestosterone-dht",
+   "lab": "Labcorp",
+   "title": "Dihydrotestosterone (DHT)",
+   "product_type": "ala-carte",
+   "price_cents": 3500,
+   "source_url": "https://goodlabs.com/tests/dihydrotestosterone-dht",
+   "markers": [
+    "Dihydrotestosterone"
+   ]
+  },
+  {
+   "slug": "bioreference-dihydrotestosterone-dht",
+   "lab": "BioReference",
+   "title": "Dihydrotestosterone (DHT)",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "source_url": "https://goodlabs.com/tests/dihydrotestosterone-dht",
+   "markers": [
+    "Dihydrotestosterone"
+   ]
+  },
+  {
+   "slug": "labcorp-dihydrotestosterone-dht-free",
+   "lab": "Labcorp",
+   "title": "Dihydrotestosterone (DHT), Free, LC/MS/Dialysis",
+   "product_type": "ala-carte",
+   "price_cents": 24000,
+   "source_url": "https://goodlabs.com/tests/dihydrotestosterone-dht-free",
+   "markers": [
+    "Dihydrotestosterone, Free",
+    "Dihydrotestosterone, Free Percentage",
+    "Dihydrotestosterone"
+   ]
+  },
+  {
+   "slug": "quest-dna-ds-antibody",
+   "lab": "Quest",
+   "title": "DNA (ds) Antibody",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/dna-ds-antibody",
+   "markers": [
+    "Anti-dsDNA"
+   ]
+  },
+  {
+   "slug": "quest-endurance-athlete-panel",
+   "lab": "Quest",
+   "title": "Endurance Athlete Panel",
+   "product_type": "panel",
+   "price_cents": 17800,
+   "source_url": "https://goodlabs.com/tests/endurance-athlete-panel",
+   "markers": [
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "eGFR (creatinine)",
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "ALP",
+    "AST",
+    "ALT",
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "Ferritin",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Reticulocyte Count",
+    "Reticulocyte Count (Absolute)",
+    "Vitamin D (25-OH)",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Magnesium RBC",
+    "TSH",
+    "T4 Free",
+    "T3 Free",
+    "Testosterone (Bioavailable)",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "LH",
+    "FSH",
+    "Estradiol (E2)",
+    "IGF-1",
+    "IGF-1 Z-Score",
+    "DHEA-S",
+    "Cortisol (AM Serum)",
+    "Creatine Kinase (CK)",
+    "GGT",
+    "hs-CRP"
+   ]
+  },
+  {
+   "slug": "quest-epstein-barr-virus-antibody-panel",
+   "lab": "Quest",
+   "title": "Epstein-Barr Virus Antibody Panel",
+   "product_type": "ala-carte",
+   "price_cents": 7700,
+   "source_url": "https://goodlabs.com/tests/epstein-barr-virus-antibody-panel",
+   "markers": [
+    "EBV VCA IgM",
+    "EBV VCA IgG",
+    "EBV EBNA IgG"
+   ]
+  },
+  {
+   "slug": "quest-epstein-barr-virus-early-antigen-d-antibody-igg",
+   "lab": "Quest",
+   "title": "Epstein-Barr Virus Early Antigen D Antibody (IgG)",
+   "product_type": "ala-carte",
+   "price_cents": 7500,
+   "source_url": "https://goodlabs.com/tests/epstein-barr-virus-early-antigen-d-antibody-igg",
+   "markers": [
+    "EBV Early Antigen D IgG"
+   ]
+  },
+  {
+   "slug": "quest-estradiol",
+   "lab": "Quest",
+   "title": "Estradiol",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/estradiol",
+   "markers": [
+    "Estradiol (E2)"
+   ]
+  },
+  {
+   "slug": "labcorp-estradiol",
+   "lab": "Labcorp",
+   "title": "Estradiol",
+   "product_type": "ala-carte",
+   "price_cents": 3100,
+   "source_url": "https://goodlabs.com/tests/estradiol",
+   "markers": [
+    "Estradiol (E2)"
+   ]
+  },
+  {
+   "slug": "quest-estradiol-sensitive-lcms",
+   "lab": "Quest",
+   "title": "Estradiol, Sensitive, LC/MS",
+   "product_type": "ala-carte",
+   "price_cents": 3600,
+   "source_url": "https://goodlabs.com/tests/estradiol-sensitive-lcms",
+   "markers": [
+    "Estradiol, Ultrasensitive (LC/MS)"
+   ]
+  },
+  {
+   "slug": "bioreference-estradiol-sensitive-lcms",
+   "lab": "BioReference",
+   "title": "Estradiol, Sensitive, LC/MS",
+   "product_type": "ala-carte",
+   "price_cents": 4500,
+   "source_url": "https://goodlabs.com/tests/estradiol-sensitive-lcms",
+   "markers": [
+    "Estradiol, Ultrasensitive (LC/MS)"
+   ]
+  },
+  {
+   "slug": "quest-estrogens-fractionated-lcms",
+   "lab": "Quest",
+   "title": "Estrogens, Fractionated, LC/MS",
+   "product_type": "ala-carte",
+   "price_cents": 26300,
+   "source_url": "https://goodlabs.com/tests/estrogens-fractionated-lcms",
+   "markers": [
+    "Estrone (E1)",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Estriol (E3)"
+   ]
+  },
+  {
+   "slug": "quest-estrogens-total-immunoassay",
+   "lab": "Quest",
+   "title": "Estrogens, Total, Immunoassay",
+   "product_type": "ala-carte",
+   "price_cents": 2300,
+   "source_url": "https://goodlabs.com/tests/estrogens-total-immunoassay",
+   "markers": [
+    "Estrogens, Total"
+   ]
+  },
+  {
+   "slug": "quest-estrone",
+   "lab": "Quest",
+   "title": "Estrone",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/estrone",
+   "markers": [
+    "Estrone (E1)"
+   ]
+  },
+  {
+   "slug": "labcorp-estrone",
+   "lab": "Labcorp",
+   "title": "Estrone",
+   "product_type": "ala-carte",
+   "price_cents": 2900,
+   "source_url": "https://goodlabs.com/tests/estrone",
+   "markers": [
+    "Estrone (E1)"
+   ]
+  },
+  {
+   "slug": "quest-female-athlete-performance-panel",
+   "lab": "Quest",
+   "title": "Female Athlete Performance Panel",
+   "product_type": "panel",
+   "price_cents": 18000,
+   "source_url": "https://goodlabs.com/tests/female-athlete-performance-panel",
+   "markers": [
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "eGFR (creatinine)",
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "ALP",
+    "AST",
+    "ALT",
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "HbA1c",
+    "Insulin (Fasting)",
+    "Ferritin",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Vitamin D (25-OH)",
+    "Magnesium RBC",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "TSH",
+    "T4 Free",
+    "T3 Free",
+    "DHEA-S",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "FSH",
+    "LH",
+    "Testosterone (Bioavailable)",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "Prolactin",
+    "Cortisol (AM Serum)",
+    "Creatine Kinase (CK)",
+    "hs-CRP"
+   ]
+  },
+  {
+   "slug": "bioreference-female-athlete-performance-panel",
+   "lab": "BioReference",
+   "title": "Female Athlete Performance Panel",
+   "product_type": "panel",
+   "price_cents": 43500,
+   "source_url": "https://goodlabs.com/tests/female-athlete-performance-panel",
+   "markers": [
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "WBC",
+    "MPV",
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT",
+    "Total Cholesterol",
+    "Triglycerides",
+    "HDL-Cholesterol",
+    "Non-HDL Cholesterol",
+    "HbA1c",
+    "Insulin (Fasting)",
+    "Ferritin",
+    "Serum Iron",
+    "Transferrin Saturation (TSAT)",
+    "TIBC",
+    "Vitamin D (25-OH)",
+    "Magnesium RBC",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "TSH",
+    "T4 Free",
+    "T3 Free",
+    "DHEA-S",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "FSH",
+    "LH",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "Prolactin",
+    "Cortisol (AM Serum)",
+    "Creatine Kinase (CK)",
+    "hs-CRP"
+   ]
+  },
+  {
+   "slug": "quest-ferritin",
+   "lab": "Quest",
+   "title": "Ferritin",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/ferritin",
+   "markers": [
+    "Ferritin"
+   ]
+  },
+  {
+   "slug": "labcorp-ferritin",
+   "lab": "Labcorp",
+   "title": "Ferritin",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/ferritin",
+   "markers": [
+    "Ferritin"
+   ]
+  },
+  {
+   "slug": "bioreference-ferritin",
+   "lab": "BioReference",
+   "title": "Ferritin",
+   "product_type": "ala-carte",
+   "price_cents": 2200,
+   "source_url": "https://goodlabs.com/tests/ferritin",
+   "markers": [
+    "Ferritin"
+   ]
+  },
+  {
+   "slug": "quest-fibrinogen",
+   "lab": "Quest",
+   "title": "Fibrinogen",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "source_url": "https://goodlabs.com/tests/fibrinogen",
+   "markers": [
+    "Fibrinogen"
+   ]
+  },
+  {
+   "slug": "quest-folate",
+   "lab": "Quest",
+   "title": "Folate, Serum",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "source_url": "https://goodlabs.com/tests/folate",
+   "markers": [
+    "Folate (Serum)"
+   ]
+  },
+  {
+   "slug": "labcorp-folate",
+   "lab": "Labcorp",
+   "title": "Folate, Serum",
+   "product_type": "ala-carte",
+   "price_cents": 1700,
+   "source_url": "https://goodlabs.com/tests/folate",
+   "markers": [
+    "Folate (Serum)"
+   ]
+  },
+  {
+   "slug": "bioreference-folate",
+   "lab": "BioReference",
+   "title": "Folate, Serum",
+   "product_type": "ala-carte",
+   "price_cents": 1900,
+   "source_url": "https://goodlabs.com/tests/folate",
+   "markers": [
+    "Folate (Serum)"
+   ]
+  },
+  {
+   "slug": "quest-folate-rbc",
+   "lab": "Quest",
+   "title": "Folate, RBC",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/folate-rbc",
+   "markers": [
+    "RBC Folate"
+   ]
+  },
+  {
+   "slug": "quest-fructosamine",
+   "lab": "Quest",
+   "title": "Fructosamine",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/fructosamine",
+   "markers": [
+    "Fructosamine"
+   ]
+  },
+  {
+   "slug": "labcorp-fructosamine",
+   "lab": "Labcorp",
+   "title": "Fructosamine",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/fructosamine",
+   "markers": [
+    "Fructosamine"
+   ]
+  },
+  {
+   "slug": "quest-fsh",
+   "lab": "Quest",
+   "title": "FSH",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/fsh",
+   "markers": [
+    "FSH"
+   ]
+  },
+  {
+   "slug": "bioreference-fsh",
+   "lab": "BioReference",
+   "title": "FSH",
+   "product_type": "ala-carte",
+   "price_cents": 2800,
+   "source_url": "https://goodlabs.com/tests/fsh",
+   "markers": [
+    "FSH"
+   ]
+  },
+  {
+   "slug": "quest-fsh-and-lh",
+   "lab": "Quest",
+   "title": "FSH and LH",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/fsh-and-lh",
+   "markers": [
+    "FSH",
+    "LH"
+   ]
+  },
+  {
+   "slug": "labcorp-fsh-and-lh",
+   "lab": "Labcorp",
+   "title": "FSH and LH",
+   "product_type": "ala-carte",
+   "price_cents": 4200,
+   "source_url": "https://goodlabs.com/tests/fsh-and-lh",
+   "markers": [
+    "FSH",
+    "LH"
+   ]
+  },
+  {
+   "slug": "bioreference-full-celiac-panel",
+   "lab": "BioReference",
+   "title": "Full Celiac Panel (Antibodies + HLA genetic testing)",
+   "product_type": "ala-carte",
+   "price_cents": 8100,
+   "source_url": "https://goodlabs.com/tests/full-celiac-panel",
+   "markers": [
+    "Tissue Transglutaminase Ab, IgA"
+   ]
+  },
+  {
+   "slug": "quest-full-monty",
+   "lab": "Quest",
+   "title": "Full Monty",
+   "product_type": "panel",
+   "price_cents": 11500,
+   "source_url": "https://goodlabs.com/tests/full-monty",
+   "markers": [
+    "Ferritin",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Transferrin",
+    "Uric Acid",
+    "Vitamin A (Retinol)",
+    "Vitamin D (25-OH)",
+    "Magnesium RBC",
+    "Ceruloplasmin",
+    "Copper (Serum)",
+    "Hemoglobin",
+    "Zinc (Serum)"
+   ]
+  },
+  {
+   "slug": "labcorp-full-monty",
+   "lab": "Labcorp",
+   "title": "Full Monty",
+   "product_type": "panel",
+   "price_cents": 13000,
+   "source_url": "https://goodlabs.com/tests/full-monty",
+   "markers": [
+    "Ferritin",
+    "Transferrin Saturation (TSAT)",
+    "UIBC",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin",
+    "Uric Acid",
+    "Vitamin A (Retinol)",
+    "Vitamin D (25-OH)",
+    "Magnesium RBC",
+    "Ceruloplasmin",
+    "Copper (Serum)",
+    "Hemoglobin",
+    "Zinc (Serum)"
+   ]
+  },
+  {
+   "slug": "quest-gamma-glutamyl-transferase-ggt",
+   "lab": "Quest",
+   "title": "Gamma Glutamyl Transferase (GGT)",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "source_url": "https://goodlabs.com/tests/gamma-glutamyl-transferase-ggt",
+   "markers": [
+    "GGT"
+   ]
+  },
+  {
+   "slug": "labcorp-gamma-glutamyl-transferase-ggt",
+   "lab": "Labcorp",
+   "title": "Gamma Glutamyl Transferase (GGT)",
+   "product_type": "ala-carte",
+   "price_cents": 700,
+   "source_url": "https://goodlabs.com/tests/gamma-glutamyl-transferase-ggt",
+   "markers": [
+    "GGT"
+   ]
+  },
+  {
+   "slug": "bioreference-gamma-glutamyl-transferase-ggt",
+   "lab": "BioReference",
+   "title": "Gamma Glutamyl Transferase (GGT)",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/gamma-glutamyl-transferase-ggt",
+   "markers": [
+    "GGT"
+   ]
+  },
+  {
+   "slug": "labcorp-gastrin",
+   "lab": "Labcorp",
+   "title": "Gastrin",
+   "product_type": "ala-carte",
+   "price_cents": 2300,
+   "source_url": "https://goodlabs.com/tests/gastrin",
+   "markers": [
+    "Gastrin"
+   ]
+  },
+  {
+   "slug": "quest-gender-affirming-hormone",
+   "lab": "Quest",
+   "title": "Gender-Affirming Care (HRT) Panel",
+   "product_type": "panel",
+   "price_cents": 9200,
+   "source_url": "https://goodlabs.com/tests/gender-affirming-hormone",
+   "markers": [
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "eGFR (creatinine)",
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "ALP",
+    "AST",
+    "ALT",
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Testosterone (Total)",
+    "Free Testosterone (Direct)",
+    "LH",
+    "FSH",
+    "Prolactin",
+    "TSH"
+   ]
+  },
+  {
+   "slug": "bioreference-gender-affirming-hormone",
+   "lab": "BioReference",
+   "title": "Gender-Affirming Care (HRT) Panel",
+   "product_type": "panel",
+   "price_cents": 19000,
+   "source_url": "https://goodlabs.com/tests/gender-affirming-hormone",
+   "markers": [
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "WBC",
+    "MPV",
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT",
+    "Total Cholesterol",
+    "Triglycerides",
+    "HDL-Cholesterol",
+    "Non-HDL Cholesterol",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "LH",
+    "FSH",
+    "Prolactin",
+    "TSH"
+   ]
+  },
+  {
+   "slug": "bioreference-glucose",
+   "lab": "BioReference",
+   "title": "Glucose",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/glucose",
+   "markers": [
+    "Glucose (Fasting)"
+   ]
+  },
+  {
+   "slug": "labcorp-glucose-tolerance-test-gtt-two-hour-oral-who-protocol",
+   "lab": "Labcorp",
+   "title": "Glucose Tolerance Test (GTT), Two Hour Oral (WHO Protocol)",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/glucose-tolerance-test-gtt-two-hour-oral-who-protocol",
+   "markers": [
+    "Glucose (2-hour post 75 g load)",
+    "Glucose (Fasting)"
+   ]
+  },
+  {
+   "slug": "labcorp-glyca",
+   "lab": "Labcorp",
+   "title": "GlycA",
+   "product_type": "ala-carte",
+   "price_cents": 2600,
+   "source_url": "https://goodlabs.com/tests/glyca",
+   "markers": [
+    "GlycA"
+   ]
+  },
+  {
+   "slug": "quest-growth-hormone-gh",
+   "lab": "Quest",
+   "title": "Growth Hormone (GH)",
+   "product_type": "ala-carte",
+   "price_cents": 3400,
+   "source_url": "https://goodlabs.com/tests/growth-hormone-gh",
+   "markers": [
+    "Growth Hormone (GH)"
+   ]
+  },
+  {
+   "slug": "labcorp-growth-hormone-gh",
+   "lab": "Labcorp",
+   "title": "Growth Hormone (GH)",
+   "product_type": "ala-carte",
+   "price_cents": 1900,
+   "source_url": "https://goodlabs.com/tests/growth-hormone-gh",
+   "markers": [
+    "Growth Hormone (GH)"
+   ]
+  },
+  {
+   "slug": "quest-haptoglobin",
+   "lab": "Quest",
+   "title": "Haptoglobin",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/haptoglobin",
+   "markers": [
+    "Haptoglobin"
+   ]
+  },
+  {
+   "slug": "quest-hcg-total-quantitative",
+   "lab": "Quest",
+   "title": "hCG, Total, Quantitative",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/hcg-total-quantitative",
+   "markers": [
+    "hCG, Total, Quantitative"
+   ]
+  },
+  {
+   "slug": "quest-heart-health",
+   "lab": "Quest",
+   "title": "Heart Health",
+   "product_type": "panel",
+   "price_cents": 5500,
+   "source_url": "https://goodlabs.com/tests/heart-health",
+   "markers": [
+    "ApoB",
+    "hs-CRP",
+    "Homocysteine",
+    "Lp(a)",
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "Uric Acid"
+   ]
+  },
+  {
+   "slug": "labcorp-heart-health",
+   "lab": "Labcorp",
+   "title": "Heart Health",
+   "product_type": "panel",
+   "price_cents": 8000,
+   "source_url": "https://goodlabs.com/tests/heart-health",
+   "markers": [
+    "ApoB",
+    "hs-CRP",
+    "Homocysteine",
+    "Lp(a)",
+    "LDL-Cholesterol",
+    "HDL-Cholesterol",
+    "VLDL-C (Calculated)",
+    "Triglycerides",
+    "Total Cholesterol"
+   ]
+  },
+  {
+   "slug": "bioreference-heart-health",
+   "lab": "BioReference",
+   "title": "Heart Health",
+   "product_type": "panel",
+   "price_cents": 8000,
+   "source_url": "https://goodlabs.com/tests/heart-health",
+   "markers": [
+    "Total Cholesterol",
+    "Triglycerides",
+    "HDL-Cholesterol",
+    "Non-HDL Cholesterol",
+    "ApoB",
+    "Lp(a)",
+    "hs-CRP",
+    "Homocysteine"
+   ]
+  },
+  {
+   "slug": "quest-heavy-metals",
+   "lab": "Quest",
+   "title": "Heavy Metals",
+   "product_type": "panel",
+   "price_cents": 4500,
+   "source_url": "https://goodlabs.com/tests/heavy-metals",
+   "markers": [
+    "Arsenic",
+    "Lead (Blood)",
+    "Mercury (Blood)"
+   ]
+  },
+  {
+   "slug": "labcorp-heavy-metals",
+   "lab": "Labcorp",
+   "title": "Heavy Metals",
+   "product_type": "panel",
+   "price_cents": 7100,
+   "source_url": "https://goodlabs.com/tests/heavy-metals",
+   "markers": [
+    "Cadmium (Blood)",
+    "Arsenic",
+    "Mercury (Blood)",
+    "Lead (Blood)"
+   ]
+  },
+  {
+   "slug": "quest-helicobacter-pylori-urea-breath-test",
+   "lab": "Quest",
+   "title": "Helicobacter pylori, Urea Breath Test",
+   "product_type": "ala-carte",
+   "price_cents": 9600,
+   "source_url": "https://goodlabs.com/tests/helicobacter-pylori-urea-breath-test",
+   "markers": [
+    "Helicobacter pylori, Urea Breath Test"
+   ]
+  },
+  {
+   "slug": "quest-hemoglobin",
+   "lab": "Quest",
+   "title": "Hemoglobin (Hb)",
+   "product_type": "ala-carte",
+   "price_cents": 100,
+   "source_url": "https://goodlabs.com/tests/hemoglobin",
+   "markers": [
+    "Hemoglobin"
+   ]
+  },
+  {
+   "slug": "labcorp-hemoglobin",
+   "lab": "Labcorp",
+   "title": "Hemoglobin (Hb)",
+   "product_type": "ala-carte",
+   "price_cents": 300,
+   "source_url": "https://goodlabs.com/tests/hemoglobin",
+   "markers": [
+    "Hemoglobin"
+   ]
+  },
+  {
+   "slug": "quest-hemoglobin-a1c-hba1c",
+   "lab": "Quest",
+   "title": "Hemoglobin A1c (HbA1c)",
+   "product_type": "ala-carte",
+   "price_cents": 400,
+   "source_url": "https://goodlabs.com/tests/hemoglobin-a1c-hba1c",
+   "markers": [
+    "HbA1c"
+   ]
+  },
+  {
+   "slug": "labcorp-hemoglobin-a1c-hba1c",
+   "lab": "Labcorp",
+   "title": "Hemoglobin A1c (HbA1c)",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "source_url": "https://goodlabs.com/tests/hemoglobin-a1c-hba1c",
+   "markers": [
+    "HbA1c"
+   ]
+  },
+  {
+   "slug": "bioreference-hemoglobin-a1c-hba1c",
+   "lab": "BioReference",
+   "title": "Hemoglobin A1c (HbA1c)",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/hemoglobin-a1c-hba1c",
+   "markers": [
+    "HbA1c"
+   ]
+  },
+  {
+   "slug": "quest-hemoglobinopathy-evaluation",
+   "lab": "Quest",
+   "title": "Hemoglobinopathy Evaluation",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/hemoglobinopathy-evaluation",
+   "markers": [
+    "Hemoglobin A",
+    "Hemoglobin F (Fetal)",
+    "Hemoglobin A2",
+    "Hemoglobin S",
+    "Hemoglobin Pattern Interpretation"
+   ]
+  },
+  {
+   "slug": "labcorp-hemoglobinopathy-evaluation",
+   "lab": "Labcorp",
+   "title": "Hemoglobinopathy Evaluation",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "source_url": "https://goodlabs.com/tests/hemoglobinopathy-evaluation",
+   "markers": [
+    "Hemoglobin A2",
+    "Hemoglobin A",
+    "Hemoglobin",
+    "MCH",
+    "Platelet Count",
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "RDW (RDW-CV)",
+    "Hemoglobin F (Fetal)",
+    "MCHC",
+    "Ferritin",
+    "Hemoglobin S",
+    "WBC",
+    "MCV"
+   ]
+  },
+  {
+   "slug": "quest-hepatic-function-panel",
+   "lab": "Quest",
+   "title": "Hepatic Function Panel",
+   "product_type": "ala-carte",
+   "price_cents": 400,
+   "source_url": "https://goodlabs.com/tests/hepatic-function-panel",
+   "markers": [
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "Direct Bilirubin",
+    "Indirect Bilirubin",
+    "ALP",
+    "AST",
+    "ALT"
+   ]
+  },
+  {
+   "slug": "bioreference-hepatic-function-panel",
+   "lab": "BioReference",
+   "title": "Hepatic Function Panel",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/hepatic-function-panel",
+   "markers": [
+    "Albumin",
+    "ALP",
+    "Total Protein",
+    "Total Bilirubin",
+    "AST",
+    "ALT",
+    "Direct Bilirubin"
+   ]
+  },
+  {
+   "slug": "quest-hepatitis-b-surface-antibody-quantitative",
+   "lab": "Quest",
+   "title": "Hepatitis B Surface Antibody Immunity, Quantitative",
+   "product_type": "ala-carte",
+   "price_cents": 2300,
+   "source_url": "https://goodlabs.com/tests/hepatitis-b-surface-antibody-quantitative",
+   "markers": [
+    "Hepatitis B Surface Antibody"
+   ]
+  },
+  {
+   "slug": "quest-hepatitis-b-surface-antigen",
+   "lab": "Quest",
+   "title": "Hepatitis B Surface Antigen",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "source_url": "https://goodlabs.com/tests/hepatitis-b-surface-antigen",
+   "markers": [
+    "Hepatitis B Surface Antigen"
+   ]
+  },
+  {
+   "slug": "quest-hepatitis-c-antibody",
+   "lab": "Quest",
+   "title": "Hepatitis C Antibody",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "source_url": "https://goodlabs.com/tests/hepatitis-c-antibody",
+   "markers": [
+    "Hepatitis C Antibody"
+   ]
+  },
+  {
+   "slug": "quest-high-sensitivity-c-reactive-protein-hs-crp",
+   "lab": "Quest",
+   "title": "High-Sensitivity C-Reactive Protein (hs-CRP)",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/high-sensitivity-c-reactive-protein-hs-crp",
+   "markers": [
+    "hs-CRP"
+   ]
+  },
+  {
+   "slug": "labcorp-high-sensitivity-c-reactive-protein-hs-crp",
+   "lab": "Labcorp",
+   "title": "High-Sensitivity C-Reactive Protein (hs-CRP)",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "source_url": "https://goodlabs.com/tests/high-sensitivity-c-reactive-protein-hs-crp",
+   "markers": [
+    "hs-CRP"
+   ]
+  },
+  {
+   "slug": "bioreference-high-sensitivity-c-reactive-protein-hs-crp",
+   "lab": "BioReference",
+   "title": "High-Sensitivity C-Reactive Protein (hs-CRP)",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/high-sensitivity-c-reactive-protein-hs-crp",
+   "markers": [
+    "hs-CRP"
+   ]
+  },
+  {
+   "slug": "quest-hiv-1-2-antigen",
+   "lab": "Quest",
+   "title": "HIV-1/2 Antigen and Antibodies, Fourth Generation, with Reflexes",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "source_url": "https://goodlabs.com/tests/hiv-1-2-antigen",
+   "markers": [
+    "HIV-1/2 Antigen and Antibodies"
+   ]
+  },
+  {
+   "slug": "quest-homocysteine",
+   "lab": "Quest",
+   "title": "Homocysteine",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "source_url": "https://goodlabs.com/tests/homocysteine",
+   "markers": [
+    "Homocysteine"
+   ]
+  },
+  {
+   "slug": "labcorp-homocysteine",
+   "lab": "Labcorp",
+   "title": "Homocysteine",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "source_url": "https://goodlabs.com/tests/homocysteine",
+   "markers": [
+    "Homocysteine"
+   ]
+  },
+  {
+   "slug": "bioreference-homocysteine",
+   "lab": "BioReference",
+   "title": "Homocysteine",
+   "product_type": "ala-carte",
+   "price_cents": 2900,
+   "source_url": "https://goodlabs.com/tests/homocysteine",
+   "markers": [
+    "Homocysteine"
+   ]
+  },
+  {
+   "slug": "quest-human-transforming-growth-factor-beta-1",
+   "lab": "Quest",
+   "title": "Human Transforming Growth Factor beta 1 (TGF-b1)",
+   "product_type": "ala-carte",
+   "price_cents": 15800,
+   "source_url": "https://goodlabs.com/tests/human-transforming-growth-factor-beta-1",
+   "markers": [
+    "Transforming Growth Factor beta 1"
+   ]
+  },
+  {
+   "slug": "quest-ige",
+   "lab": "Quest",
+   "title": "IgE",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/ige",
+   "markers": [
+    "Immunoglobulin E (IgE)"
+   ]
+  },
+  {
+   "slug": "quest-igf-1",
+   "lab": "Quest",
+   "title": "Insulin-Like Growth Factor I (IGF-1) LC/MS",
+   "product_type": "ala-carte",
+   "price_cents": 2700,
+   "source_url": "https://goodlabs.com/tests/igf-1",
+   "markers": [
+    "IGF-1",
+    "IGF-1 Z-Score"
+   ]
+  },
+  {
+   "slug": "labcorp-igf-1",
+   "lab": "Labcorp",
+   "title": "Insulin-Like Growth Factor I (IGF-1) LC/MS",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "source_url": "https://goodlabs.com/tests/igf-1",
+   "markers": [
+    "IGF-1",
+    "IGF-1 Z-Score"
+   ]
+  },
+  {
+   "slug": "bioreference-igf-1",
+   "lab": "BioReference",
+   "title": "Insulin-Like Growth Factor I (IGF-1) LC/MS",
+   "product_type": "ala-carte",
+   "price_cents": 3100,
+   "source_url": "https://goodlabs.com/tests/igf-1",
+   "markers": [
+    "IGF-1"
+   ]
+  },
+  {
+   "slug": "quest-igf-binding-protein-2",
+   "lab": "Quest",
+   "title": "IGF Binding Protein 2 (IGFBP-2)",
+   "product_type": "ala-carte",
+   "price_cents": 15100,
+   "source_url": "https://goodlabs.com/tests/igf-binding-protein-2",
+   "markers": [
+    "IGF Binding Protein 2"
+   ]
+  },
+  {
+   "slug": "quest-igf-binding-protein-3",
+   "lab": "Quest",
+   "title": "IGF Binding Protein 3 (IGFBP-3)",
+   "product_type": "ala-carte",
+   "price_cents": 3800,
+   "source_url": "https://goodlabs.com/tests/igf-binding-protein-3",
+   "markers": [
+    "IGF Binding Protein 3"
+   ]
+  },
+  {
+   "slug": "quest-immunoglobulin-a-iga-serum",
+   "lab": "Quest",
+   "title": "Immunoglobulin A (IgA) - Serum",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/immunoglobulin-a-iga-serum",
+   "markers": [
+    "IgA (Serum) "
+   ]
+  },
+  {
+   "slug": "labcorp-immunoglobulin-a-iga-serum",
+   "lab": "Labcorp",
+   "title": "Immunoglobulin A (IgA) - Serum",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/immunoglobulin-a-iga-serum",
+   "markers": [
+    "IgA (Serum) "
+   ]
+  },
+  {
+   "slug": "bioreference-immunoglobulin-a-iga-serum",
+   "lab": "BioReference",
+   "title": "Immunoglobulin A (IgA) - Serum",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/immunoglobulin-a-iga-serum",
+   "markers": [
+    "IgA (Serum) "
+   ]
+  },
+  {
+   "slug": "quest-immunoglobulin-m-igm-serum",
+   "lab": "Quest",
+   "title": "Immunoglobulin M (IgM) - Serum",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/immunoglobulin-m-igm-serum",
+   "markers": [
+    "IgM (Serum)"
+   ]
+  },
+  {
+   "slug": "quest-immunoglobulins-panel-serum",
+   "lab": "Quest",
+   "title": "Immunoglobulins Panel, Serum",
+   "product_type": "ala-carte",
+   "price_cents": 4200,
+   "source_url": "https://goodlabs.com/tests/immunoglobulins-panel-serum",
+   "markers": [
+    "IgA (Serum) ",
+    "IgG (Serum)",
+    "IgM (Serum)"
+   ]
+  },
+  {
+   "slug": "quest-inhibin-b",
+   "lab": "Quest",
+   "title": "Inhibin B",
+   "product_type": "ala-carte",
+   "price_cents": 29100,
+   "source_url": "https://goodlabs.com/tests/inhibin-b",
+   "markers": [
+    "Inhibin B"
+   ]
+  },
+  {
+   "slug": "quest-insulin",
+   "lab": "Quest",
+   "title": "Insulin",
+   "product_type": "ala-carte",
+   "price_cents": 400,
+   "source_url": "https://goodlabs.com/tests/insulin",
+   "markers": [
+    "Insulin (Fasting)"
+   ]
+  },
+  {
+   "slug": "labcorp-insulin",
+   "lab": "Labcorp",
+   "title": "Insulin",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/insulin",
+   "markers": [
+    "Insulin (Fasting)"
+   ]
+  },
+  {
+   "slug": "bioreference-insulin",
+   "lab": "BioReference",
+   "title": "Insulin",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/insulin",
+   "markers": [
+    "Insulin (Fasting)"
+   ]
+  },
+  {
+   "slug": "quest-interleukin-1-beta-il1b",
+   "lab": "Quest",
+   "title": "Interleukin-1 Beta (IL-1β)",
+   "product_type": "ala-carte",
+   "price_cents": 80000,
+   "source_url": "https://goodlabs.com/tests/interleukin-1-beta-il1b",
+   "markers": [
+    "Interleukin-1 Beta"
+   ]
+  },
+  {
+   "slug": "quest-interleukin-6-il6",
+   "lab": "Quest",
+   "title": "Interleukin-6 (IL-6)",
+   "product_type": "ala-carte",
+   "price_cents": 11900,
+   "source_url": "https://goodlabs.com/tests/interleukin-6-il6",
+   "markers": [
+    "Interleukin-6"
+   ]
+  },
+  {
+   "slug": "quest-intrinsic-factor-blocking-antibody",
+   "lab": "Quest",
+   "title": "Intrinsic Factor Blocking Antibody",
+   "product_type": "ala-carte",
+   "price_cents": 17400,
+   "source_url": "https://goodlabs.com/tests/intrinsic-factor-blocking-antibody",
+   "markers": [
+    "Intrinsic Factor Blocking Antibody"
+   ]
+  },
+  {
+   "slug": "quest-iodine-random-urine",
+   "lab": "Quest",
+   "title": "Iodine, Random Urine",
+   "product_type": "ala-carte",
+   "price_cents": 4500,
+   "source_url": "https://goodlabs.com/tests/iodine-random-urine",
+   "markers": [
+    "Iodine (Urine)"
+   ]
+  },
+  {
+   "slug": "labcorp-iodine-random-urine",
+   "lab": "Labcorp",
+   "title": "Iodine, Random Urine",
+   "product_type": "ala-carte",
+   "price_cents": 4500,
+   "source_url": "https://goodlabs.com/tests/iodine-random-urine",
+   "markers": [
+    "Iodine (Urine)"
+   ]
+  },
+  {
+   "slug": "quest-iodine-serum-or-plasma",
+   "lab": "Quest",
+   "title": "Iodine, Serum/Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 5300,
+   "source_url": "https://goodlabs.com/tests/iodine-serum-or-plasma",
+   "markers": [
+    "Iodine"
+   ]
+  },
+  {
+   "slug": "quest-iron-and-tibc",
+   "lab": "Quest",
+   "title": "Iron and TIBC",
+   "product_type": "ala-carte",
+   "price_cents": 700,
+   "source_url": "https://goodlabs.com/tests/iron-and-tibc",
+   "markers": [
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)"
+   ]
+  },
+  {
+   "slug": "labcorp-iron-and-tibc",
+   "lab": "Labcorp",
+   "title": "Iron and TIBC",
+   "product_type": "ala-carte",
+   "price_cents": 1700,
+   "source_url": "https://goodlabs.com/tests/iron-and-tibc",
+   "markers": [
+    "Transferrin Saturation (TSAT)",
+    "UIBC",
+    "Serum Iron",
+    "TIBC"
+   ]
+  },
+  {
+   "slug": "bioreference-iron-and-tibc",
+   "lab": "BioReference",
+   "title": "Iron and TIBC",
+   "product_type": "ala-carte",
+   "price_cents": 1700,
+   "source_url": "https://goodlabs.com/tests/iron-and-tibc",
+   "markers": [
+    "Serum Iron",
+    "Transferrin Saturation (TSAT)",
+    "TIBC"
+   ]
+  },
+  {
+   "slug": "quest-iron-status",
+   "lab": "Quest",
+   "title": "Iron Status",
+   "product_type": "panel",
+   "price_cents": 6000,
+   "source_url": "https://goodlabs.com/tests/iron-status",
+   "markers": [
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "Ferritin",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Reticulocyte Count",
+    "Reticulocyte Count (Absolute)",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Transferrin",
+    "hs-CRP",
+    "Albumin"
+   ]
+  },
+  {
+   "slug": "labcorp-iron-status",
+   "lab": "Labcorp",
+   "title": "Iron Status",
+   "product_type": "panel",
+   "price_cents": 10000,
+   "source_url": "https://goodlabs.com/tests/iron-status",
+   "markers": [
+    "MCV",
+    "Immature Granulocytes (absolute)",
+    "Lymphocytes (%)",
+    "Platelet Count",
+    "Hemoglobin",
+    "Absolute Monocytes",
+    "Red Blood Cell Count",
+    "MCHC",
+    "Absolute Lymphocytes",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Immature Granulocytes (%)",
+    "Monocytes (%)",
+    "RDW (RDW-CV)",
+    "Absolute Basophils",
+    "Basophils (%)",
+    "Absolute Eosinophils",
+    "MCH",
+    "Eosinophils (%)",
+    "Hematocrit",
+    "WBC",
+    "Ferritin",
+    "Transferrin Saturation (TSAT)",
+    "UIBC",
+    "Serum Iron",
+    "TIBC",
+    "Reticulocyte Count",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Transferrin",
+    "hs-CRP",
+    "Albumin"
+   ]
+  },
+  {
+   "slug": "bioreference-iron-status",
+   "lab": "BioReference",
+   "title": "Iron Status",
+   "product_type": "panel",
+   "price_cents": 10000,
+   "source_url": "https://goodlabs.com/tests/iron-status",
+   "markers": [
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "WBC",
+    "MPV",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Serum Iron",
+    "Transferrin Saturation (TSAT)",
+    "TIBC",
+    "Ferritin",
+    "Reticulocyte Count",
+    "hs-CRP",
+    "Albumin"
+   ]
+  },
+  {
+   "slug": "quest-iron-tibc-and-ferritin-panel",
+   "lab": "Quest",
+   "title": "Iron, TIBC and Ferritin Panel",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/iron-tibc-and-ferritin-panel",
+   "markers": [
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Ferritin"
+   ]
+  },
+  {
+   "slug": "quest-kidneys",
+   "lab": "Quest",
+   "title": "Kidneys",
+   "product_type": "panel",
+   "price_cents": 3800,
+   "source_url": "https://goodlabs.com/tests/kidneys",
+   "markers": [
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "eGFR (creatinine)",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Phosphorus",
+    "Albumin",
+    "Cystatin C",
+    "eGFR (cystatin C)",
+    "Creatinine, Urine",
+    "Microalbumin Urine",
+    "Albumin/Creatinine Ratio, Urine"
+   ]
+  },
+  {
+   "slug": "labcorp-kidneys",
+   "lab": "Labcorp",
+   "title": "Kidneys",
+   "product_type": "panel",
+   "price_cents": 4000,
+   "source_url": "https://goodlabs.com/tests/kidneys",
+   "markers": [
+    "Albumin",
+    "Potassium",
+    "Glucose (Fasting)",
+    "Globulin",
+    "BUN/Creatinine Ratio",
+    "AST",
+    "Sodium",
+    "Creatinine",
+    "Carbon Dioxide",
+    "ALP",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "ALT",
+    "eGFR (creatinine)",
+    "Total Protein",
+    "Chloride",
+    "BUN",
+    "Cystatin C",
+    "Creatinine, Urine",
+    "Microalbumin Urine",
+    "Albumin/Creatinine Ratio, Urine"
+   ]
+  },
+  {
+   "slug": "bioreference-kidneys",
+   "lab": "BioReference",
+   "title": "Kidneys",
+   "product_type": "panel",
+   "price_cents": 4100,
+   "source_url": "https://goodlabs.com/tests/kidneys",
+   "markers": [
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT",
+    "Cystatin C",
+    "Microalbumin Urine",
+    "Creatinine, Urine",
+    "Albumin/Creatinine Ratio, Urine"
+   ]
+  },
+  {
+   "slug": "labcorp-labcorp-phosphorylated-tau217-plasma",
+   "lab": "Labcorp",
+   "title": "Labcorp Phosphorylated Tau 217 (pTau-217), Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 19500,
+   "source_url": "https://goodlabs.com/tests/labcorp-phosphorylated-tau217-plasma",
+   "markers": [
+    "Phosphorylated tau217 (p-tau217), Plasma"
+   ]
+  },
+  {
+   "slug": "quest-lactate-dehydrogenase-ld",
+   "lab": "Quest",
+   "title": "Lactate Dehydrogenase (LD)",
+   "product_type": "ala-carte",
+   "price_cents": 300,
+   "source_url": "https://goodlabs.com/tests/lactate-dehydrogenase-ld",
+   "markers": [
+    "LDH"
+   ]
+  },
+  {
+   "slug": "quest-ldl-cholesterol-direct",
+   "lab": "Quest",
+   "title": "LDL Cholesterol (Direct)",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "source_url": "https://goodlabs.com/tests/ldl-cholesterol-direct",
+   "markers": [
+    "LDL-Cholesterol"
+   ]
+  },
+  {
+   "slug": "labcorp-ldl-cholesterol-direct",
+   "lab": "Labcorp",
+   "title": "LDL Cholesterol (Direct)",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/ldl-cholesterol-direct",
+   "markers": [
+    "LDL-Cholesterol"
+   ]
+  },
+  {
+   "slug": "bioreference-ldl-cholesterol-direct",
+   "lab": "BioReference",
+   "title": "LDL Cholesterol (Direct)",
+   "product_type": "ala-carte",
+   "price_cents": 300,
+   "source_url": "https://goodlabs.com/tests/ldl-cholesterol-direct",
+   "markers": [
+    "LDL-Cholesterol"
+   ]
+  },
+  {
+   "slug": "quest-lead-venous",
+   "lab": "Quest",
+   "title": "Lead (Venous)",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/lead-venous",
+   "markers": [
+    "Lead (Blood)"
+   ]
+  },
+  {
+   "slug": "quest-leptin",
+   "lab": "Quest",
+   "title": "Leptin",
+   "product_type": "ala-carte",
+   "price_cents": 2300,
+   "source_url": "https://goodlabs.com/tests/leptin",
+   "markers": [
+    "Leptin"
+   ]
+  },
+  {
+   "slug": "quest-lh",
+   "lab": "Quest",
+   "title": "LH",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/lh",
+   "markers": [
+    "LH"
+   ]
+  },
+  {
+   "slug": "bioreference-lh",
+   "lab": "BioReference",
+   "title": "LH",
+   "product_type": "ala-carte",
+   "price_cents": 2800,
+   "source_url": "https://goodlabs.com/tests/lh",
+   "markers": [
+    "LH"
+   ]
+  },
+  {
+   "slug": "quest-lipase",
+   "lab": "Quest",
+   "title": "Lipase",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/lipase",
+   "markers": [
+    "Lipase"
+   ]
+  },
+  {
+   "slug": "labcorp-lipase",
+   "lab": "Labcorp",
+   "title": "Lipase",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/lipase",
+   "markers": [
+    "Lipase"
+   ]
+  },
+  {
+   "slug": "quest-lipid-panel",
+   "lab": "Quest",
+   "title": "Lipid Panel",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/lipid-panel",
+   "markers": [
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol"
+   ]
+  },
+  {
+   "slug": "labcorp-lipid-panel",
+   "lab": "Labcorp",
+   "title": "Lipid Panel",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/lipid-panel",
+   "markers": [
+    "LDL-Cholesterol",
+    "HDL-Cholesterol",
+    "VLDL-C (Calculated)",
+    "Triglycerides",
+    "Total Cholesterol"
+   ]
+  },
+  {
+   "slug": "bioreference-lipid-panel",
+   "lab": "BioReference",
+   "title": "Lipid Panel",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "source_url": "https://goodlabs.com/tests/lipid-panel",
+   "markers": [
+    "Total Cholesterol",
+    "Triglycerides",
+    "HDL-Cholesterol",
+    "Non-HDL Cholesterol"
+   ]
+  },
+  {
+   "slug": "quest-lipoprotein-a",
+   "lab": "Quest",
+   "title": "Lipoprotein (a)",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "source_url": "https://goodlabs.com/tests/lipoprotein-a",
+   "markers": [
+    "Lp(a)"
+   ]
+  },
+  {
+   "slug": "labcorp-lipoprotein-a",
+   "lab": "Labcorp",
+   "title": "Lipoprotein (a)",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/lipoprotein-a",
+   "markers": [
+    "Lp(a)"
+   ]
+  },
+  {
+   "slug": "bioreference-lipoprotein-a",
+   "lab": "BioReference",
+   "title": "Lipoprotein (a)",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/lipoprotein-a",
+   "markers": [
+    "Lp(a)"
+   ]
+  },
+  {
+   "slug": "quest-lp-pla2-activity",
+   "lab": "Quest",
+   "title": "Lp-PLA2 Activity",
+   "product_type": "ala-carte",
+   "price_cents": 3600,
+   "source_url": "https://goodlabs.com/tests/lp-pla2-activity",
+   "markers": [
+    "Lp-PLA2 Activity"
+   ]
+  },
+  {
+   "slug": "labcorp-lp-pla2-activity",
+   "lab": "Labcorp",
+   "title": "Lp-PLA2 Activity",
+   "product_type": "ala-carte",
+   "price_cents": 5200,
+   "source_url": "https://goodlabs.com/tests/lp-pla2-activity",
+   "markers": [
+    "Lp-PLA2 Activity"
+   ]
+  },
+  {
+   "slug": "quest-magnesium",
+   "lab": "Quest",
+   "title": "Magnesium (Serum)",
+   "product_type": "ala-carte",
+   "price_cents": 300,
+   "source_url": "https://goodlabs.com/tests/magnesium",
+   "markers": [
+    "Magnesium (Serum)"
+   ]
+  },
+  {
+   "slug": "quest-magnesium-rbc",
+   "lab": "Quest",
+   "title": "Magnesium, RBC",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "source_url": "https://goodlabs.com/tests/magnesium-rbc",
+   "markers": [
+    "Magnesium RBC"
+   ]
+  },
+  {
+   "slug": "labcorp-magnesium-rbc",
+   "lab": "Labcorp",
+   "title": "Magnesium, RBC",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/magnesium-rbc",
+   "markers": [
+    "Magnesium RBC"
+   ]
+  },
+  {
+   "slug": "bioreference-magnesium-rbc",
+   "lab": "BioReference",
+   "title": "Magnesium, RBC",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "source_url": "https://goodlabs.com/tests/magnesium-rbc",
+   "markers": [
+    "Magnesium RBC"
+   ]
+  },
+  {
+   "slug": "quest-measles-antibody-igg-immune-status",
+   "lab": "Quest",
+   "title": "Measles Antibody (IgG), Immune Status",
+   "product_type": "ala-carte",
+   "price_cents": 4200,
+   "source_url": "https://goodlabs.com/tests/measles-antibody-igg-immune-status",
+   "markers": [
+    "Measles IgG"
+   ]
+  },
+  {
+   "slug": "quest-menopause-health",
+   "lab": "Quest",
+   "title": "Menopause Health",
+   "product_type": "panel",
+   "price_cents": 12500,
+   "source_url": "https://goodlabs.com/tests/menopause-health",
+   "markers": [
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "ApoB",
+    "eGFR (creatinine)",
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "ALP",
+    "AST",
+    "ALT",
+    "HbA1c",
+    "Insulin (Fasting)",
+    "Vitamin D (25-OH)",
+    "TSH",
+    "T4 Free",
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "Ferritin",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "FSH",
+    "LH",
+    "hs-CRP",
+    "ESR"
+   ]
+  },
+  {
+   "slug": "bioreference-menopause-health",
+   "lab": "BioReference",
+   "title": "Menopause Health",
+   "product_type": "panel",
+   "price_cents": 27900,
+   "source_url": "https://goodlabs.com/tests/menopause-health",
+   "markers": [
+    "Total Cholesterol",
+    "Triglycerides",
+    "HDL-Cholesterol",
+    "Non-HDL Cholesterol",
+    "ApoB",
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT",
+    "HbA1c",
+    "Insulin (Fasting)",
+    "Vitamin D (25-OH)",
+    "TSH",
+    "T4 Free",
+    "Hematocrit",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Neutrophils (%)",
+    "Absolute Neutrophils",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "WBC",
+    "MPV",
+    "Ferritin",
+    "Serum Iron",
+    "Transferrin Saturation (TSAT)",
+    "TIBC",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "FSH",
+    "LH",
+    "hs-CRP",
+    "ESR"
+   ]
+  },
+  {
+   "slug": "quest-mens-hormone",
+   "lab": "Quest",
+   "title": "Men's Hormone",
+   "product_type": "panel",
+   "price_cents": 6500,
+   "source_url": "https://goodlabs.com/tests/mens-hormone",
+   "markers": [
+    "DHEA-S",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "FSH",
+    "LH",
+    "Testosterone (Bioavailable)",
+    "Free Testosterone (Calculated)",
+    "Albumin",
+    "SHBG",
+    "Testosterone (Total)"
+   ]
+  },
+  {
+   "slug": "labcorp-mens-hormone",
+   "lab": "Labcorp",
+   "title": "Men's Hormone",
+   "product_type": "panel",
+   "price_cents": 11000,
+   "source_url": "https://goodlabs.com/tests/mens-hormone",
+   "markers": [
+    "DHEA-S",
+    "FSH",
+    "LH",
+    "Testosterone (Total)",
+    "Free Testosterone (Direct)",
+    "% Free Testosterone"
+   ]
+  },
+  {
+   "slug": "bioreference-mens-hormone",
+   "lab": "BioReference",
+   "title": "Men's Hormone",
+   "product_type": "panel",
+   "price_cents": 20000,
+   "source_url": "https://goodlabs.com/tests/mens-hormone",
+   "markers": [
+    "TSH",
+    "DHEA-S",
+    "FSH",
+    "LH",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "PSA (Total)"
+   ]
+  },
+  {
+   "slug": "quest-mercury-blood",
+   "lab": "Quest",
+   "title": "Mercury, Blood",
+   "product_type": "ala-carte",
+   "price_cents": 2100,
+   "source_url": "https://goodlabs.com/tests/mercury-blood",
+   "markers": [
+    "Mercury (Blood)"
+   ]
+  },
+  {
+   "slug": "bioreference-metabolic-health",
+   "lab": "BioReference",
+   "title": "Metabolic Health",
+   "product_type": "panel",
+   "price_cents": 6000,
+   "source_url": "https://goodlabs.com/tests/metabolic-health",
+   "markers": [
+    "HbA1c",
+    "Uric Acid",
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Total Protein",
+    "Sodium",
+    "ALP",
+    "Chloride",
+    "Carbon Dioxide",
+    "Globulin",
+    "Calcium (Total)",
+    "Total Bilirubin",
+    "AST",
+    "BUN",
+    "Glucose (Fasting)",
+    "Albumin/Globulin Ratio",
+    "ALT",
+    "Cystatin C",
+    "Insulin (Fasting)"
+   ]
+  },
+  {
+   "slug": "quest-methylmalonic-acid",
+   "lab": "Quest",
+   "title": "Methylmalonic Acid",
+   "product_type": "ala-carte",
+   "price_cents": 2700,
+   "source_url": "https://goodlabs.com/tests/methylmalonic-acid",
+   "markers": [
+    "Methylmalonic Acid (MMA)"
+   ]
+  },
+  {
+   "slug": "labcorp-methylmalonic-acid-serum",
+   "lab": "Labcorp",
+   "title": "Methylmalonic Acid, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "source_url": "https://goodlabs.com/tests/methylmalonic-acid-serum",
+   "markers": [
+    "Methylmalonic Acid (MMA)"
+   ]
+  },
+  {
+   "slug": "bioreference-methylmalonic-acid-serum",
+   "lab": "BioReference",
+   "title": "Methylmalonic Acid, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "source_url": "https://goodlabs.com/tests/methylmalonic-acid-serum",
+   "markers": [
+    "Methylmalonic Acid (MMA)"
+   ]
+  },
+  {
+   "slug": "quest-molybdenum-serum-or-plasma",
+   "lab": "Quest",
+   "title": "Molybdenum, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 15800,
+   "source_url": "https://goodlabs.com/tests/molybdenum-serum-or-plasma",
+   "markers": [
+    "Molybdenum"
+   ]
+  },
+  {
+   "slug": "labcorp-molybdenum-serum-or-plasma",
+   "lab": "Labcorp",
+   "title": "Molybdenum, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 10500,
+   "source_url": "https://goodlabs.com/tests/molybdenum-serum-or-plasma",
+   "markers": [
+    "Molybdenum"
+   ]
+  },
+  {
+   "slug": "quest-mthfr-genetic-test",
+   "lab": "Quest",
+   "title": "MTHFR Genetic Test",
+   "product_type": "ala-carte",
+   "price_cents": 13000,
+   "source_url": "https://goodlabs.com/tests/mthfr-genetic-test",
+   "markers": [
+    "MTHFR Genetic Test"
+   ]
+  },
+  {
+   "slug": "labcorp-mthfr-genetic-test",
+   "lab": "Labcorp",
+   "title": "MTHFR Genetic Test",
+   "product_type": "ala-carte",
+   "price_cents": 7500,
+   "source_url": "https://goodlabs.com/tests/mthfr-genetic-test",
+   "markers": [
+    "MTHFR Genetic Test"
+   ]
+  },
+  {
+   "slug": "quest-mycoplasma-genitalium-rrna-tma",
+   "lab": "Quest",
+   "title": "Mycoplasma genitalium rRNA TMA",
+   "product_type": "ala-carte",
+   "price_cents": 12200,
+   "source_url": "https://goodlabs.com/tests/mycoplasma-genitalium-rrna-tma",
+   "markers": [
+    "Mycoplasma genitalium"
+   ]
+  },
+  {
+   "slug": "quest-myeloperoxidase-antibody-mpo",
+   "lab": "Quest",
+   "title": "Myeloperoxidase Antibody (MPO)",
+   "product_type": "ala-carte",
+   "price_cents": 2800,
+   "source_url": "https://goodlabs.com/tests/myeloperoxidase-antibody-mpo",
+   "markers": [
+    "Myeloperoxidase Antibody"
+   ]
+  },
+  {
+   "slug": "quest-myeloperoxidase-mpo",
+   "lab": "Quest",
+   "title": "Cardio IQ Myeloperoxidase (MPO)",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/myeloperoxidase-mpo",
+   "markers": [
+    "Myeloperoxidase"
+   ]
+  },
+  {
+   "slug": "labcorp-myeloperoxidase-mpo",
+   "lab": "Labcorp",
+   "title": "Cardio IQ Myeloperoxidase (MPO)",
+   "product_type": "ala-carte",
+   "price_cents": 5800,
+   "source_url": "https://goodlabs.com/tests/myeloperoxidase-mpo",
+   "markers": [
+    "Myeloperoxidase"
+   ]
+  },
+  {
+   "slug": "quest-neurofilament-light-chain-nfl-plasma",
+   "lab": "Quest",
+   "title": "Neurofilament Light Chain (NfL), Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 26900,
+   "source_url": "https://goodlabs.com/tests/neurofilament-light-chain-nfl-plasma",
+   "markers": [
+    "Neurofilament Light Chain (NfL), Plasma"
+   ]
+  },
+  {
+   "slug": "quest-nmr-lipoprofile",
+   "lab": "Quest",
+   "title": "NMR LipoProfile",
+   "product_type": "ala-carte",
+   "price_cents": 3800,
+   "source_url": "https://goodlabs.com/tests/nmr-lipoprofile",
+   "markers": [
+    "LDL Particle Number",
+    "Small LDL Particle Number",
+    "LDL Size",
+    "HDL-P (Total)",
+    "HDL Large Particle Number"
+   ]
+  },
+  {
+   "slug": "labcorp-nmr-lipoprofile",
+   "lab": "Labcorp",
+   "title": "NMR LipoProfile",
+   "product_type": "ala-carte",
+   "price_cents": 5400,
+   "source_url": "https://goodlabs.com/tests/nmr-lipoprofile",
+   "markers": [
+    "LDL-Cholesterol",
+    "LDL Size",
+    "HDL-P (Total)",
+    "LDL Particle Number",
+    "HDL-Cholesterol",
+    "Small LDL Particle Number",
+    "Triglycerides",
+    "Total Cholesterol",
+    "LP-IR Score"
+   ]
+  },
+  {
+   "slug": "quest-nt-probnp",
+   "lab": "Quest",
+   "title": "NT-proBNP",
+   "product_type": "ala-carte",
+   "price_cents": 13400,
+   "source_url": "https://goodlabs.com/tests/nt-probnp",
+   "markers": [
+    "NT-proBNP"
+   ]
+  },
+  {
+   "slug": "quest-nutrient",
+   "lab": "Quest",
+   "title": "Nutrient",
+   "product_type": "panel",
+   "price_cents": 5500,
+   "source_url": "https://goodlabs.com/tests/nutrient",
+   "markers": [
+    "Ferritin",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "Zinc (Serum)",
+    "Magnesium RBC"
+   ]
+  },
+  {
+   "slug": "labcorp-nutrient",
+   "lab": "Labcorp",
+   "title": "Nutrient",
+   "product_type": "panel",
+   "price_cents": 10500,
+   "source_url": "https://goodlabs.com/tests/nutrient",
+   "markers": [
+    "Ferritin",
+    "Transferrin Saturation (TSAT)",
+    "UIBC",
+    "Serum Iron",
+    "TIBC",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "Zinc (RBC)",
+    "Magnesium RBC"
+   ]
+  },
+  {
+   "slug": "bioreference-nutrient",
+   "lab": "BioReference",
+   "title": "Nutrient",
+   "product_type": "panel",
+   "price_cents": 13000,
+   "source_url": "https://goodlabs.com/tests/nutrient",
+   "markers": [
+    "Ferritin",
+    "Serum Iron",
+    "Transferrin Saturation (TSAT)",
+    "TIBC",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "Zinc (Serum)",
+    "Magnesium RBC"
+   ]
+  },
+  {
+   "slug": "quest-omegacheck",
+   "lab": "Quest",
+   "title": "OmegaCheck",
+   "product_type": "ala-carte",
+   "price_cents": 4200,
+   "source_url": "https://goodlabs.com/tests/omegacheck",
+   "markers": [
+    "EPA + DPA + DHA",
+    "Arachidonic Acid/EPA Ratio",
+    "Omega-6/Omega-3 Ratio",
+    "Omega-3 Total",
+    "EPA",
+    "DPA",
+    "DHA",
+    "Omega-6 Total",
+    "Arachidonic Acid",
+    "Linoleic Acid"
+   ]
+  },
+  {
+   "slug": "bioreference-omegacheck",
+   "lab": "BioReference",
+   "title": "OmegaCheck",
+   "product_type": "panel",
+   "price_cents": 7400,
+   "source_url": "https://goodlabs.com/tests/omegacheck",
+   "markers": [
+    "EPA + DPA + DHA",
+    "Arachidonic Acid/EPA Ratio",
+    "Omega-6/Omega-3 Ratio",
+    "Omega-3 Total",
+    "EPA",
+    "DPA",
+    "DHA",
+    "Omega-6 Total",
+    "Arachidonic Acid",
+    "Linoleic Acid"
+   ]
+  },
+  {
+   "slug": "quest-oral-glucose-insulin-tolerance-test-ogtt",
+   "lab": "Quest",
+   "title": "Oral Glucose + Insulin Tolerance Test over 2 hours (3 Specimens) (OGTT)",
+   "product_type": "ala-carte",
+   "price_cents": 2800,
+   "source_url": "https://goodlabs.com/tests/oral-glucose-insulin-tolerance-test-ogtt",
+   "markers": [
+    "Glucose (Fasting)",
+    "Glucose (1-hour post 75 g load)",
+    "Glucose (2-hour post 75 g load)",
+    "Insulin (Fasting)",
+    "Insulin (1-hour post 75 g load)",
+    "Insulin (2-hour post 75 g load)"
+   ]
+  },
+  {
+   "slug": "quest-oxldl",
+   "lab": "Quest",
+   "title": "OxLDL",
+   "product_type": "ala-carte",
+   "price_cents": 4200,
+   "source_url": "https://goodlabs.com/tests/oxldl",
+   "markers": [
+    "Oxidized LDL"
+   ]
+  },
+  {
+   "slug": "bioreference-oxldl",
+   "lab": "BioReference",
+   "title": "OxLDL",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "source_url": "https://goodlabs.com/tests/oxldl",
+   "markers": [
+    "Oxidized LDL"
+   ]
+  },
+  {
+   "slug": "quest-phosphate-as-phosphorus",
+   "lab": "Quest",
+   "title": "Phosphate (as Phosphorus)",
+   "product_type": "ala-carte",
+   "price_cents": 300,
+   "source_url": "https://goodlabs.com/tests/phosphate-as-phosphorus",
+   "markers": [
+    "Phosphorus"
+   ]
+  },
+  {
+   "slug": "quest-plant-based-nutrition",
+   "lab": "Quest",
+   "title": "Plant-Based Nutrition",
+   "product_type": "panel",
+   "price_cents": 18500,
+   "source_url": "https://goodlabs.com/tests/plant-based-nutrition",
+   "markers": [
+    "Ferritin",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "Vitamin B12",
+    "Folate (Serum)",
+    "Vitamin D (25-OH)",
+    "Zinc (Serum)",
+    "Magnesium RBC",
+    "Methylmalonic Acid (MMA)",
+    "Homocysteine",
+    "EPA + DPA + DHA",
+    "Arachidonic Acid/EPA Ratio",
+    "Omega-6/Omega-3 Ratio",
+    "Omega-3 Total",
+    "EPA",
+    "DPA",
+    "DHA",
+    "Omega-6 Total",
+    "Arachidonic Acid",
+    "Linoleic Acid",
+    "Iodine",
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)"
+   ]
+  },
+  {
+   "slug": "quest-potassium",
+   "lab": "Quest",
+   "title": "Potassium, Serum",
+   "product_type": "ala-carte",
+   "price_cents": 300,
+   "source_url": "https://goodlabs.com/tests/potassium",
+   "markers": [
+    "Potassium"
+   ]
+  },
+  {
+   "slug": "quest-prealbumin",
+   "lab": "Quest",
+   "title": "Prealbumin",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/prealbumin",
+   "markers": [
+    "Prealbumin"
+   ]
+  },
+  {
+   "slug": "quest-pregnenolone-ms",
+   "lab": "Quest",
+   "title": "Pregnenolone, MS",
+   "product_type": "ala-carte",
+   "price_cents": 3800,
+   "source_url": "https://goodlabs.com/tests/pregnenolone-ms",
+   "markers": [
+    "Pregnenolone"
+   ]
+  },
+  {
+   "slug": "labcorp-pregnenolone-ms",
+   "lab": "Labcorp",
+   "title": "Pregnenolone, MS",
+   "product_type": "ala-carte",
+   "price_cents": 2300,
+   "source_url": "https://goodlabs.com/tests/pregnenolone-ms",
+   "markers": [
+    "Pregnenolone"
+   ]
+  },
+  {
+   "slug": "quest-procollagen-type-i-intact-n-terminal-propeptide",
+   "lab": "Quest",
+   "title": "Procollagen Type I Intact N Terminal Propeptide",
+   "product_type": "ala-carte",
+   "price_cents": 9800,
+   "source_url": "https://goodlabs.com/tests/procollagen-type-i-intact-n-terminal-propeptide",
+   "markers": [
+    "Procollagen Type I Intact N-Terminal Propeptide (P1NP)"
+   ]
+  },
+  {
+   "slug": "quest-progesterone",
+   "lab": "Quest",
+   "title": "Progesterone",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/progesterone",
+   "markers": [
+    "Progesterone"
+   ]
+  },
+  {
+   "slug": "labcorp-progesterone",
+   "lab": "Labcorp",
+   "title": "Progesterone",
+   "product_type": "ala-carte",
+   "price_cents": 2100,
+   "source_url": "https://goodlabs.com/tests/progesterone",
+   "markers": [
+    "Progesterone"
+   ]
+  },
+  {
+   "slug": "bioreference-progesterone",
+   "lab": "BioReference",
+   "title": "Progesterone",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "source_url": "https://goodlabs.com/tests/progesterone",
+   "markers": [
+    "Progesterone"
+   ]
+  },
+  {
+   "slug": "quest-progesterone-lcms",
+   "lab": "Quest",
+   "title": "Progesterone, LC/MS",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/progesterone-lcms",
+   "markers": [
+    "Progesterone"
+   ]
+  },
+  {
+   "slug": "quest-prolactin",
+   "lab": "Quest",
+   "title": "Prolactin",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/prolactin",
+   "markers": [
+    "Prolactin"
+   ]
+  },
+  {
+   "slug": "labcorp-prolactin",
+   "lab": "Labcorp",
+   "title": "Prolactin",
+   "product_type": "ala-carte",
+   "price_cents": 2200,
+   "source_url": "https://goodlabs.com/tests/prolactin",
+   "markers": [
+    "Prolactin"
+   ]
+  },
+  {
+   "slug": "bioreference-prolactin",
+   "lab": "BioReference",
+   "title": "Prolactin",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/prolactin",
+   "markers": [
+    "Prolactin"
+   ]
+  },
+  {
+   "slug": "quest-prolactin-total-and-monomeric",
+   "lab": "Quest",
+   "title": "Prolactin, Total and Monomeric",
+   "product_type": "ala-carte",
+   "price_cents": 50500,
+   "source_url": "https://goodlabs.com/tests/prolactin-total-and-monomeric",
+   "markers": [
+    "Prolactin",
+    "Prolactin, Monomeric"
+   ]
+  },
+  {
+   "slug": "quest-protein-total-random-urine-with-creatinine",
+   "lab": "Quest",
+   "title": "Protein, Total, Random Urine with Creatinine",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/protein-total-random-urine-with-creatinine",
+   "markers": [
+    "Creatinine, Urine",
+    "Protein/Creatinine Ratio, Urine",
+    "Protein, Total, Urine"
+   ]
+  },
+  {
+   "slug": "quest-psa-total-percent-free",
+   "lab": "Quest",
+   "title": "PSA Total+% Free",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/psa-total-percent-free",
+   "markers": [
+    "PSA (Total)",
+    "PSA (Free)",
+    "PSA (Free) Percentage"
+   ]
+  },
+  {
+   "slug": "quest-psa-total-reflex-to-free",
+   "lab": "Quest",
+   "title": "PSA Total",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/psa-total-reflex-to-free",
+   "markers": [
+    "PSA (Total)"
+   ]
+  },
+  {
+   "slug": "labcorp-psa-total-reflex-to-free",
+   "lab": "Labcorp",
+   "title": "PSA Total",
+   "product_type": "ala-carte",
+   "price_cents": 2100,
+   "source_url": "https://goodlabs.com/tests/psa-total-reflex-to-free",
+   "markers": [
+    "PSA (Total)"
+   ]
+  },
+  {
+   "slug": "bioreference-psa-total-reflex-to-free",
+   "lab": "BioReference",
+   "title": "PSA Total",
+   "product_type": "ala-carte",
+   "price_cents": 2800,
+   "source_url": "https://goodlabs.com/tests/psa-total-reflex-to-free",
+   "markers": [
+    "PSA (Total)"
+   ]
+  },
+  {
+   "slug": "quest-pt-w-inr",
+   "lab": "Quest",
+   "title": "PT w/INR",
+   "product_type": "ala-carte",
+   "price_cents": 700,
+   "source_url": "https://goodlabs.com/tests/pt-w-inr",
+   "markers": [
+    "INR",
+    "PT"
+   ]
+  },
+  {
+   "slug": "quest-pth-intact-without-calcium",
+   "lab": "Quest",
+   "title": "PTH, Intact without Calcium",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "source_url": "https://goodlabs.com/tests/pth-intact-without-calcium",
+   "markers": [
+    "Parathyroid Hormone (PTH), Intact"
+   ]
+  },
+  {
+   "slug": "quest-quantiferon-tb-gold-plus-1-tube",
+   "lab": "Quest",
+   "title": "QuantiFERON-TB Gold Plus, 1 Tube",
+   "product_type": "ala-carte",
+   "price_cents": 7400,
+   "source_url": "https://goodlabs.com/tests/quantiferon-tb-gold-plus-1-tube",
+   "markers": [
+    "QuantiFERON-TB Gold Plus Interpretation",
+    "QuantiFERON-TB Nil",
+    "QuantiFERON-TB Mitogen-Nil",
+    "QuantiFERON-TB TB1-Nil",
+    "QuantiFERON-TB TB2-Nil"
+   ]
+  },
+  {
+   "slug": "quest-quest-ad-detect-phosphorylated-tau217-plasma",
+   "lab": "Quest",
+   "title": "Quest AD-Detect Phosphorylated tau217 (p-tau217), Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 27000,
+   "source_url": "https://goodlabs.com/tests/quest-ad-detect-phosphorylated-tau217-plasma",
+   "markers": [
+    "Phosphorylated tau217 (p-tau217), Plasma"
+   ]
+  },
+  {
+   "slug": "quest-quest-ad-detect-ptau217-abeta42-ratio-plasma",
+   "lab": "Quest",
+   "title": "Quest AD-Detect p-tau217/Beta-Amyloid 42 Ratio, Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 94500,
+   "source_url": "https://goodlabs.com/tests/quest-ad-detect-ptau217-abeta42-ratio-plasma",
+   "markers": [
+    "p-tau217 (ratio component)",
+    "Beta-Amyloid 42 (Aβ42), Plasma",
+    "p-tau217/Beta-Amyloid 42 Ratio, Plasma"
+   ]
+  },
+  {
+   "slug": "quest-rbc-copper",
+   "lab": "Quest",
+   "title": "RBC Copper",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/rbc-copper",
+   "markers": [
+    "Copper (RBC)"
+   ]
+  },
+  {
+   "slug": "quest-renal-function-panel",
+   "lab": "Quest",
+   "title": "Renal Function Panel",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/renal-function-panel",
+   "markers": [
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "eGFR (creatinine)",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Phosphorus",
+    "Albumin"
+   ]
+  },
+  {
+   "slug": "bioreference-renal-function-panel",
+   "lab": "BioReference",
+   "title": "Renal Function Panel",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/renal-function-panel",
+   "markers": [
+    "Albumin",
+    "Creatinine",
+    "Potassium",
+    "Phosphorus",
+    "Sodium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "BUN",
+    "Glucose (Fasting)"
+   ]
+  },
+  {
+   "slug": "quest-reticulocyte-count",
+   "lab": "Quest",
+   "title": "Reticulocyte Count",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/reticulocyte-count",
+   "markers": [
+    "Reticulocyte Count",
+    "Reticulocyte Count (Absolute)"
+   ]
+  },
+  {
+   "slug": "labcorp-reticulocyte-count",
+   "lab": "Labcorp",
+   "title": "Reticulocyte Count",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/reticulocyte-count",
+   "markers": [
+    "Reticulocyte Count"
+   ]
+  },
+  {
+   "slug": "bioreference-reticulocyte-count",
+   "lab": "BioReference",
+   "title": "Reticulocyte Count",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "source_url": "https://goodlabs.com/tests/reticulocyte-count",
+   "markers": [
+    "Reticulocyte Count"
+   ]
+  },
+  {
+   "slug": "quest-rheumatoid-factor",
+   "lab": "Quest",
+   "title": "Rheumatoid Factor",
+   "product_type": "ala-carte",
+   "price_cents": 700,
+   "source_url": "https://goodlabs.com/tests/rheumatoid-factor",
+   "markers": [
+    "RF"
+   ]
+  },
+  {
+   "slug": "quest-rpr-syphilis-screening",
+   "lab": "Quest",
+   "title": "RPR (Rapid Plasma Reagin) - Syphilis Screening",
+   "product_type": "ala-carte",
+   "price_cents": 700,
+   "source_url": "https://goodlabs.com/tests/rpr-syphilis-screening",
+   "markers": [
+    "RPR (Rapid Plasma Reagin)"
+   ]
+  },
+  {
+   "slug": "quest-sedimentation-rate-westergren-esr",
+   "lab": "Quest",
+   "title": "Sedimentation Rate-Westergren (ESR)",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "source_url": "https://goodlabs.com/tests/sedimentation-rate-westergren-esr",
+   "markers": [
+    "ESR"
+   ]
+  },
+  {
+   "slug": "labcorp-sedimentation-rate-westergren-esr",
+   "lab": "Labcorp",
+   "title": "Sedimentation Rate-Westergren (ESR)",
+   "product_type": "ala-carte",
+   "price_cents": 300,
+   "source_url": "https://goodlabs.com/tests/sedimentation-rate-westergren-esr",
+   "markers": [
+    "ESR"
+   ]
+  },
+  {
+   "slug": "bioreference-sedimentation-rate-westergren-esr",
+   "lab": "BioReference",
+   "title": "Sedimentation Rate-Westergren (ESR)",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "source_url": "https://goodlabs.com/tests/sedimentation-rate-westergren-esr",
+   "markers": [
+    "ESR"
+   ]
+  },
+  {
+   "slug": "quest-selenium-serum-or-plasma",
+   "lab": "Quest",
+   "title": "Selenium, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "source_url": "https://goodlabs.com/tests/selenium-serum-or-plasma",
+   "markers": [
+    "Selenium"
+   ]
+  },
+  {
+   "slug": "labcorp-selenium-serum-or-plasma",
+   "lab": "Labcorp",
+   "title": "Selenium, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 2900,
+   "source_url": "https://goodlabs.com/tests/selenium-serum-or-plasma",
+   "markers": [
+    "Selenium"
+   ]
+  },
+  {
+   "slug": "labcorp-serum-amyloid-a",
+   "lab": "Labcorp",
+   "title": "Serum Amyloid A",
+   "product_type": "ala-carte",
+   "price_cents": 30000,
+   "source_url": "https://goodlabs.com/tests/serum-amyloid-a",
+   "markers": [
+    "Serum Amyloid A"
+   ]
+  },
+  {
+   "slug": "quest-sex-hormone-binding-globulin-shbg",
+   "lab": "Quest",
+   "title": "Sex Hormone Binding Globulin (SHBG)",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/sex-hormone-binding-globulin-shbg",
+   "markers": [
+    "SHBG"
+   ]
+  },
+  {
+   "slug": "labcorp-sex-hormone-binding-globulin-shbg",
+   "lab": "Labcorp",
+   "title": "Sex Hormone Binding Globulin (SHBG)",
+   "product_type": "ala-carte",
+   "price_cents": 2500,
+   "source_url": "https://goodlabs.com/tests/sex-hormone-binding-globulin-shbg",
+   "markers": [
+    "SHBG"
+   ]
+  },
+  {
+   "slug": "quest-sirolimus",
+   "lab": "Quest",
+   "title": "Sirolimus (Rapamycin)",
+   "product_type": "ala-carte",
+   "price_cents": 1700,
+   "source_url": "https://goodlabs.com/tests/sirolimus",
+   "markers": [
+    "Sirolimus"
+   ]
+  },
+  {
+   "slug": "labcorp-sirolimus",
+   "lab": "Labcorp",
+   "title": "Sirolimus (Rapamycin)",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/sirolimus",
+   "markers": [
+    "Sirolimus"
+   ]
+  },
+  {
+   "slug": "quest-sm-and-sm-rnp-antibodies",
+   "lab": "Quest",
+   "title": "Sm and Sm/RNP Antibodies",
+   "product_type": "ala-carte",
+   "price_cents": 3600,
+   "source_url": "https://goodlabs.com/tests/sm-and-sm-rnp-antibodies",
+   "markers": [
+    "Anti-Sm",
+    "Sm/RNP Antibodies"
+   ]
+  },
+  {
+   "slug": "quest-small-dense-ldl",
+   "lab": "Quest",
+   "title": "Small Dense LDL (sdLDL)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "source_url": "https://goodlabs.com/tests/small-dense-ldl",
+   "markers": [
+    "Small Dense LDL Cholesterol"
+   ]
+  },
+  {
+   "slug": "quest-std-screening",
+   "lab": "Quest",
+   "title": "STD Screening",
+   "product_type": "panel",
+   "price_cents": 7300,
+   "source_url": "https://goodlabs.com/tests/std-screening",
+   "markers": [
+    "HIV-1/2 Antigen and Antibodies",
+    "RPR (Rapid Plasma Reagin)",
+    "Hepatitis B Surface Antigen",
+    "Hepatitis C Antibody",
+    "Chlamydia trachomatis",
+    "Neisseria gonorrhoeae"
+   ]
+  },
+  {
+   "slug": "quest-superpower-panel",
+   "lab": "Quest",
+   "title": "All the tests in \"Superpower\"",
+   "product_type": "panel",
+   "price_cents": 14000,
+   "source_url": "https://goodlabs.com/tests/superpower-panel",
+   "markers": [
+    "Urine Color",
+    "Urine Appearance",
+    "Urine Specific Gravity",
+    "Urine pH",
+    "Urine Glucose",
+    "Urine Bilirubin",
+    "Urine Ketones",
+    "Urine Blood (Occult)",
+    "Urine Protein",
+    "Urine Nitrite",
+    "Urine Leukocyte Esterase",
+    "eGFR (creatinine)",
+    "Glucose (Fasting)",
+    "BUN",
+    "Creatinine",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide",
+    "Calcium (Total)",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Total Bilirubin",
+    "ALP",
+    "AST",
+    "ALT",
+    "Absolute Monocytes",
+    "Lymphocytes (%)",
+    "Monocytes (%)",
+    "WBC",
+    "Red Blood Cell Count",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW (RDW-CV)",
+    "Platelet Count",
+    "MPV",
+    "Absolute Neutrophils",
+    "Absolute Lymphocytes",
+    "Absolute Eosinophils",
+    "Absolute Basophils",
+    "Neutrophils (%)",
+    "Eosinophils (%)",
+    "Basophils (%)",
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "Triglycerides",
+    "LDL-Cholesterol",
+    "Total Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "ApoB",
+    "HbA1c",
+    "Uric Acid",
+    "Vitamin D (25-OH)",
+    "hs-CRP",
+    "Ferritin",
+    "Cortisol (AM Serum)",
+    "Serum Iron",
+    "TIBC",
+    "Transferrin Saturation (TSAT)",
+    "GGT",
+    "TSH",
+    "T4 Total",
+    "T3 Uptake",
+    "Testosterone (Bioavailable)",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)",
+    "DHEA-S",
+    "Estradiol (E2)",
+    "Insulin (Fasting)",
+    "FSH",
+    "LH",
+    "Direct Bilirubin",
+    "WBC (Urine)",
+    "RBC (Urine)",
+    "Squamous Epithelial Cells (Urine)",
+    "Bacteria (Urine)"
+   ]
+  },
+  {
+   "slug": "labcorp-t3-reverse",
+   "lab": "Labcorp",
+   "title": "Reverse T3 Serum/Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/t3-reverse",
+   "markers": [
+    "Reverse T3"
+   ]
+  },
+  {
+   "slug": "bioreference-t3-reverse",
+   "lab": "BioReference",
+   "title": "Reverse T3 Serum/Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "source_url": "https://goodlabs.com/tests/t3-reverse",
+   "markers": [
+    "Reverse T3"
+   ]
+  },
+  {
+   "slug": "quest-t3-reverse-lcmsms",
+   "lab": "Quest",
+   "title": "T3 Reverse, LC/MS/MS",
+   "product_type": "ala-carte",
+   "price_cents": 2700,
+   "source_url": "https://goodlabs.com/tests/t3-reverse-lcmsms",
+   "markers": [
+    "Reverse T3"
+   ]
+  },
+  {
+   "slug": "quest-t3-total",
+   "lab": "Quest",
+   "title": "T3 Total",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/t3-total",
+   "markers": [
+    "T3 Total"
+   ]
+  },
+  {
+   "slug": "labcorp-t3-total",
+   "lab": "Labcorp",
+   "title": "T3 Total",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/t3-total",
+   "markers": [
+    "T3 Total"
+   ]
+  },
+  {
+   "slug": "bioreference-t3-total",
+   "lab": "BioReference",
+   "title": "T3 Total",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/t3-total",
+   "markers": [
+    "T3 Total"
+   ]
+  },
+  {
+   "slug": "quest-t3-uptake",
+   "lab": "Quest",
+   "title": "T3 Uptake",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/t3-uptake",
+   "markers": [
+    "T3 Uptake"
+   ]
+  },
+  {
+   "slug": "quest-t4-thyroxine-total",
+   "lab": "Quest",
+   "title": "T4 (Thyroxine), Total",
+   "product_type": "ala-carte",
+   "price_cents": 400,
+   "source_url": "https://goodlabs.com/tests/t4-thyroxine-total",
+   "markers": [
+    "T4 Total"
+   ]
+  },
+  {
+   "slug": "quest-testosterone-free-and-total-ms",
+   "lab": "Quest",
+   "title": "Testosterone, Free and Total, MS",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/testosterone-free-and-total-ms",
+   "markers": [
+    "Testosterone (Total)",
+    "Free Testosterone (Direct)"
+   ]
+  },
+  {
+   "slug": "labcorp-testosterone-free-and-total-ms",
+   "lab": "Labcorp",
+   "title": "Testosterone, Free and Total, MS",
+   "product_type": "ala-carte",
+   "price_cents": 5800,
+   "source_url": "https://goodlabs.com/tests/testosterone-free-and-total-ms",
+   "markers": [
+    "Testosterone (Total)",
+    "Free Testosterone (Direct)",
+    "% Free Testosterone"
+   ]
+  },
+  {
+   "slug": "bioreference-testosterone-free-and-total-ms",
+   "lab": "BioReference",
+   "title": "Testosterone, Free and Total, MS",
+   "product_type": "ala-carte",
+   "price_cents": 4500,
+   "source_url": "https://goodlabs.com/tests/testosterone-free-and-total-ms",
+   "markers": [
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)"
+   ]
+  },
+  {
+   "slug": "quest-testosterone-free-bioavailable-and-total-ms",
+   "lab": "Quest",
+   "title": "Testosterone, Free, Bioavailable and Total, MS",
+   "product_type": "ala-carte",
+   "price_cents": 2200,
+   "source_url": "https://goodlabs.com/tests/testosterone-free-bioavailable-and-total-ms",
+   "markers": [
+    "Testosterone (Bioavailable)",
+    "Free Testosterone (Calculated)",
+    "Albumin",
+    "SHBG",
+    "Testosterone (Total)"
+   ]
+  },
+  {
+   "slug": "labcorp-testosterone-free-bioavailable-and-total-ms",
+   "lab": "Labcorp",
+   "title": "Testosterone, Free, Bioavailable and Total, MS",
+   "product_type": "ala-carte",
+   "price_cents": 5900,
+   "source_url": "https://goodlabs.com/tests/testosterone-free-bioavailable-and-total-ms",
+   "markers": [
+    "Free Testosterone (Calculated)",
+    "Testosterone (Total)",
+    "Albumin",
+    "SHBG"
+   ]
+  },
+  {
+   "slug": "labcorp-testosterone-free-profile-i",
+   "lab": "Labcorp",
+   "title": "Testosterone, Free (Calculated) and Total, SHBG, Albumin",
+   "product_type": "ala-carte",
+   "price_cents": 5900,
+   "source_url": "https://goodlabs.com/tests/testosterone-free-profile-i",
+   "markers": [
+    "Albumin",
+    "Testosterone (Total)",
+    "SHBG"
+   ]
+  },
+  {
+   "slug": "quest-testosterone-total-ms",
+   "lab": "Quest",
+   "title": "Testosterone, Total, MS",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/testosterone-total-ms",
+   "markers": [
+    "Testosterone (Total)"
+   ]
+  },
+  {
+   "slug": "quest-thyroglobulin-antibody",
+   "lab": "Quest",
+   "title": "Thyroglobulin Antibody",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/thyroglobulin-antibody",
+   "markers": [
+    "TgAb"
+   ]
+  },
+  {
+   "slug": "labcorp-thyroglobulin-antibody",
+   "lab": "Labcorp",
+   "title": "Thyroglobulin Antibody",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/thyroglobulin-antibody",
+   "markers": [
+    "TgAb"
+   ]
+  },
+  {
+   "slug": "quest-thyroglobulin-panel",
+   "lab": "Quest",
+   "title": "Thyroglobulin Panel",
+   "product_type": "ala-carte",
+   "price_cents": 2500,
+   "source_url": "https://goodlabs.com/tests/thyroglobulin-panel",
+   "markers": [
+    "TgAb",
+    "Thyroglobulin"
+   ]
+  },
+  {
+   "slug": "quest-thyroid",
+   "lab": "Quest",
+   "title": "Thyroid",
+   "product_type": "panel",
+   "price_cents": 5500,
+   "source_url": "https://goodlabs.com/tests/thyroid",
+   "markers": [
+    "TSH",
+    "T4 Free",
+    "T3 Free",
+    "TgAb",
+    "TPOAb",
+    "Reverse T3"
+   ]
+  },
+  {
+   "slug": "labcorp-thyroid",
+   "lab": "Labcorp",
+   "title": "Thyroid",
+   "product_type": "panel",
+   "price_cents": 9000,
+   "source_url": "https://goodlabs.com/tests/thyroid",
+   "markers": [
+    "TSH",
+    "T4 Free",
+    "T3 Free",
+    "TgAb",
+    "TPOAb",
+    "Reverse T3"
+   ]
+  },
+  {
+   "slug": "bioreference-thyroid",
+   "lab": "BioReference",
+   "title": "Thyroid",
+   "product_type": "panel",
+   "price_cents": 10200,
+   "source_url": "https://goodlabs.com/tests/thyroid",
+   "markers": [
+    "TSH",
+    "T4 Free",
+    "T3 Free",
+    "TPOAb",
+    "Reverse T3"
+   ]
+  },
+  {
+   "slug": "quest-thyroid-peroxidase-antibody-tpo",
+   "lab": "Quest",
+   "title": "Thyroid Peroxidase Antibody (TPO)",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/thyroid-peroxidase-antibody-tpo",
+   "markers": [
+    "TPOAb"
+   ]
+  },
+  {
+   "slug": "labcorp-thyroid-peroxidase-antibody-tpo",
+   "lab": "Labcorp",
+   "title": "Thyroid Peroxidase Antibody (TPO)",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "source_url": "https://goodlabs.com/tests/thyroid-peroxidase-antibody-tpo",
+   "markers": [
+    "TPOAb"
+   ]
+  },
+  {
+   "slug": "bioreference-thyroid-peroxidase-antibody-tpo",
+   "lab": "BioReference",
+   "title": "Thyroid Peroxidase Antibody (TPO)",
+   "product_type": "ala-carte",
+   "price_cents": 2200,
+   "source_url": "https://goodlabs.com/tests/thyroid-peroxidase-antibody-tpo",
+   "markers": [
+    "TPOAb"
+   ]
+  },
+  {
+   "slug": "quest-thyroid-stimulating-hormone-tsh",
+   "lab": "Quest",
+   "title": "Thyroid Stimulating Hormone (TSH)",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/thyroid-stimulating-hormone-tsh",
+   "markers": [
+    "TSH"
+   ]
+  },
+  {
+   "slug": "labcorp-thyroid-stimulating-hormone-tsh",
+   "lab": "Labcorp",
+   "title": "Thyroid Stimulating Hormone (TSH)",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "source_url": "https://goodlabs.com/tests/thyroid-stimulating-hormone-tsh",
+   "markers": [
+    "TSH"
+   ]
+  },
+  {
+   "slug": "bioreference-thyroid-stimulating-hormone-tsh",
+   "lab": "BioReference",
+   "title": "Thyroid Stimulating Hormone (TSH)",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/thyroid-stimulating-hormone-tsh",
+   "markers": [
+    "TSH"
+   ]
+  },
+  {
+   "slug": "quest-thyroxine-free-free-t4",
+   "lab": "Quest",
+   "title": "Thyroxine, Free (Free T4)",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "source_url": "https://goodlabs.com/tests/thyroxine-free-free-t4",
+   "markers": [
+    "T4 Free"
+   ]
+  },
+  {
+   "slug": "labcorp-thyroxine-free-free-t4",
+   "lab": "Labcorp",
+   "title": "Thyroxine, Free (Free T4)",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "source_url": "https://goodlabs.com/tests/thyroxine-free-free-t4",
+   "markers": [
+    "T4 Free"
+   ]
+  },
+  {
+   "slug": "bioreference-thyroxine-free-free-t4",
+   "lab": "BioReference",
+   "title": "Thyroxine, Free (Free T4)",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/thyroxine-free-free-t4",
+   "markers": [
+    "T4 Free"
+   ]
+  },
+  {
+   "slug": "quest-tissue-transglutaminase-ttg-antibodies-iga-igg",
+   "lab": "Quest",
+   "title": "Tissue Transglutaminase (tTG) Antibodies (IgA, IgG)",
+   "product_type": "ala-carte",
+   "price_cents": 19100,
+   "source_url": "https://goodlabs.com/tests/tissue-transglutaminase-ttg-antibodies-iga-igg",
+   "markers": [
+    "Tissue Transglutaminase Ab, IgA"
+   ]
+  },
+  {
+   "slug": "labcorp-tissue-transglutaminase-ttg-antibodies-iga-igg",
+   "lab": "Labcorp",
+   "title": "Tissue Transglutaminase (tTG) Antibodies (IgA, IgG)",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "source_url": "https://goodlabs.com/tests/tissue-transglutaminase-ttg-antibodies-iga-igg",
+   "markers": [
+    "Tissue Transglutaminase Ab, IgA"
+   ]
+  },
+  {
+   "slug": "quest-tmao-trimethylamine-n-oxide",
+   "lab": "Quest",
+   "title": "TMAO (Trimethylamine N-Oxide)",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/tmao-trimethylamine-n-oxide",
+   "markers": [
+    "TMAO"
+   ]
+  },
+  {
+   "slug": "labcorp-tmao-trimethylamine-n-oxide",
+   "lab": "Labcorp",
+   "title": "TMAO (Trimethylamine N-Oxide)",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "source_url": "https://goodlabs.com/tests/tmao-trimethylamine-n-oxide",
+   "markers": [
+    "TMAO"
+   ]
+  },
+  {
+   "slug": "quest-trab-tsh-receptor-binding-antibody",
+   "lab": "Quest",
+   "title": "TRAb (TSH Receptor Binding Antibody)",
+   "product_type": "ala-carte",
+   "price_cents": 5300,
+   "source_url": "https://goodlabs.com/tests/trab-tsh-receptor-binding-antibody",
+   "markers": [
+    "TRAb"
+   ]
+  },
+  {
+   "slug": "quest-transferrin",
+   "lab": "Quest",
+   "title": "Transferrin",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/transferrin",
+   "markers": [
+    "Transferrin"
+   ]
+  },
+  {
+   "slug": "labcorp-transferrin",
+   "lab": "Labcorp",
+   "title": "Transferrin",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/transferrin",
+   "markers": [
+    "Transferrin"
+   ]
+  },
+  {
+   "slug": "quest-trichomonas-vaginalis-rna-tma",
+   "lab": "Quest",
+   "title": "Trichomonas vaginalis RNA Qualitative TMA",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "source_url": "https://goodlabs.com/tests/trichomonas-vaginalis-rna-tma",
+   "markers": [
+    "Trichomonas vaginalis"
+   ]
+  },
+  {
+   "slug": "quest-triiodothyronine-t3-free",
+   "lab": "Quest",
+   "title": "Triiodothyronine (T3), Free",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "source_url": "https://goodlabs.com/tests/triiodothyronine-t3-free",
+   "markers": [
+    "T3 Free"
+   ]
+  },
+  {
+   "slug": "labcorp-triiodothyronine-t3-free",
+   "lab": "Labcorp",
+   "title": "Triiodothyronine (T3), Free",
+   "product_type": "ala-carte",
+   "price_cents": 1700,
+   "source_url": "https://goodlabs.com/tests/triiodothyronine-t3-free",
+   "markers": [
+    "T3 Free"
+   ]
+  },
+  {
+   "slug": "bioreference-triiodothyronine-t3-free",
+   "lab": "BioReference",
+   "title": "Triiodothyronine (T3), Free",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "source_url": "https://goodlabs.com/tests/triiodothyronine-t3-free",
+   "markers": [
+    "T3 Free"
+   ]
+  },
+  {
+   "slug": "quest-tryptase",
+   "lab": "Quest",
+   "title": "Tryptase",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "source_url": "https://goodlabs.com/tests/tryptase",
+   "markers": [
+    "Tryptase"
+   ]
+  },
+  {
+   "slug": "quest-tumor-necrosis-factor-alpha",
+   "lab": "Quest",
+   "title": "Tumor Necrosis Factor-Alpha",
+   "product_type": "ala-carte",
+   "price_cents": 4500,
+   "source_url": "https://goodlabs.com/tests/tumor-necrosis-factor-alpha",
+   "markers": [
+    "Tumor Necrosis Factor-Alpha"
+   ]
+  },
+  {
+   "slug": "labcorp-tumor-necrosis-factor-alpha",
+   "lab": "Labcorp",
+   "title": "Tumor Necrosis Factor-Alpha",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "source_url": "https://goodlabs.com/tests/tumor-necrosis-factor-alpha",
+   "markers": [
+    "Tumor Necrosis Factor-Alpha"
+   ]
+  },
+  {
+   "slug": "quest-uric-acid",
+   "lab": "Quest",
+   "title": "Uric Acid",
+   "product_type": "ala-carte",
+   "price_cents": 500,
+   "source_url": "https://goodlabs.com/tests/uric-acid",
+   "markers": [
+    "Uric Acid"
+   ]
+  },
+  {
+   "slug": "labcorp-uric-acid",
+   "lab": "Labcorp",
+   "title": "Uric Acid",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "source_url": "https://goodlabs.com/tests/uric-acid",
+   "markers": [
+    "Uric Acid"
+   ]
+  },
+  {
+   "slug": "bioreference-uric-acid",
+   "lab": "BioReference",
+   "title": "Uric Acid",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/uric-acid",
+   "markers": [
+    "Uric Acid"
+   ]
+  },
+  {
+   "slug": "quest-urinalysis",
+   "lab": "Quest",
+   "title": "Urinalysis",
+   "product_type": "ala-carte",
+   "price_cents": 400,
+   "source_url": "https://goodlabs.com/tests/urinalysis",
+   "markers": [
+    "Urine Color",
+    "Urine Appearance",
+    "Urine Specific Gravity",
+    "Urine pH",
+    "Urine Glucose",
+    "Urine Bilirubin",
+    "Urine Ketones",
+    "Urine Blood (Occult)",
+    "Urine Protein",
+    "Urine Nitrite",
+    "Urine Leukocyte Esterase"
+   ]
+  },
+  {
+   "slug": "labcorp-urinalysis",
+   "lab": "Labcorp",
+   "title": "Urinalysis",
+   "product_type": "ala-carte",
+   "price_cents": 700,
+   "source_url": "https://goodlabs.com/tests/urinalysis",
+   "markers": [
+    "Urine Protein",
+    "Urine Appearance",
+    "Urine Color",
+    "Urine pH",
+    "Urine Leukocyte Esterase",
+    "Urine Specific Gravity",
+    "Urine Bilirubin",
+    "Urine Urobilinogen",
+    "Urine Nitrite",
+    "Urine Blood (Occult)",
+    "Urine Ketones",
+    "Urinary Microscopic Examination",
+    "Urine Glucose"
+   ]
+  },
+  {
+   "slug": "bioreference-urinalysis",
+   "lab": "BioReference",
+   "title": "Urinalysis",
+   "product_type": "ala-carte",
+   "price_cents": 800,
+   "source_url": "https://goodlabs.com/tests/urinalysis",
+   "markers": [
+    "Urine Color",
+    "Urine Specific Gravity",
+    "Urine pH",
+    "Urine Protein",
+    "Urine Glucose",
+    "Urine Ketones",
+    "Urine Bilirubin",
+    "Urine Blood (Occult)",
+    "Urine Nitrite",
+    "Urine Leukocyte Esterase",
+    "Urine Crystals",
+    "Epithelial Cells (Urine)",
+    "Hyaline Casts (Urine)",
+    "Granular Casts (Urine)",
+    "RBC Casts (Urine)",
+    "Bacteria (Urine)"
+   ]
+  },
+  {
+   "slug": "quest-urinalysis-complete",
+   "lab": "Quest",
+   "title": "Urinalysis with Microscopy",
+   "product_type": "ala-carte",
+   "price_cents": 700,
+   "source_url": "https://goodlabs.com/tests/urinalysis-complete",
+   "markers": [
+    "Urine Color",
+    "Urine Appearance",
+    "Urine Specific Gravity",
+    "Urine pH",
+    "Urine Glucose",
+    "Urine Bilirubin",
+    "Urine Ketones",
+    "Urine Blood (Occult)",
+    "Urine Protein",
+    "Urine Nitrite",
+    "Urine Leukocyte Esterase",
+    "WBC (Urine)",
+    "RBC (Urine)",
+    "Squamous Epithelial Cells (Urine)",
+    "Bacteria (Urine)"
+   ]
+  },
+  {
+   "slug": "quest-urine-microscopy",
+   "lab": "Quest",
+   "title": "Urine Microscopy Only",
+   "product_type": "ala-carte",
+   "price_cents": 300,
+   "source_url": "https://goodlabs.com/tests/urine-microscopy",
+   "markers": [
+    "WBC (Urine)",
+    "RBC (Urine)",
+    "Squamous Epithelial Cells (Urine)",
+    "Bacteria (Urine)"
+   ]
+  },
+  {
+   "slug": "quest-vitamin-a-serum",
+   "lab": "Quest",
+   "title": "Vitamin A, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 3300,
+   "source_url": "https://goodlabs.com/tests/vitamin-a-serum",
+   "markers": [
+    "Vitamin A (Retinol)"
+   ]
+  },
+  {
+   "slug": "labcorp-vitamin-a-serum",
+   "lab": "Labcorp",
+   "title": "Vitamin A, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "source_url": "https://goodlabs.com/tests/vitamin-a-serum",
+   "markers": [
+    "Vitamin A (Retinol)"
+   ]
+  },
+  {
+   "slug": "quest-vitamin-b1-thiamine-whole-blood",
+   "lab": "Quest",
+   "title": "Vitamin B1 (Thiamine), Whole Blood",
+   "product_type": "ala-carte",
+   "price_cents": 2700,
+   "source_url": "https://goodlabs.com/tests/vitamin-b1-thiamine-whole-blood",
+   "markers": [
+    "Vitamin B1 (Thiamine)"
+   ]
+  },
+  {
+   "slug": "labcorp-vitamin-b1-thiamine-whole-blood",
+   "lab": "Labcorp",
+   "title": "Vitamin B1 (Thiamine), Whole Blood",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "source_url": "https://goodlabs.com/tests/vitamin-b1-thiamine-whole-blood",
+   "markers": [
+    "Vitamin B1 (Thiamine)"
+   ]
+  },
+  {
+   "slug": "quest-vitamin-b12",
+   "lab": "Quest",
+   "title": "Vitamin B12 (Cobalamin)",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "source_url": "https://goodlabs.com/tests/vitamin-b12",
+   "markers": [
+    "Vitamin B12"
+   ]
+  },
+  {
+   "slug": "labcorp-vitamin-b12",
+   "lab": "Labcorp",
+   "title": "Vitamin B12 (Cobalamin)",
+   "product_type": "ala-carte",
+   "price_cents": 1700,
+   "source_url": "https://goodlabs.com/tests/vitamin-b12",
+   "markers": [
+    "Vitamin B12"
+   ]
+  },
+  {
+   "slug": "bioreference-vitamin-b12",
+   "lab": "BioReference",
+   "title": "Vitamin B12 (Cobalamin)",
+   "product_type": "ala-carte",
+   "price_cents": 1900,
+   "source_url": "https://goodlabs.com/tests/vitamin-b12",
+   "markers": [
+    "Vitamin B12"
+   ]
+  },
+  {
+   "slug": "quest-vitamin-b2-riboflavin",
+   "lab": "Quest",
+   "title": "Vitamin B2 (Riboflavin)",
+   "product_type": "ala-carte",
+   "price_cents": 5900,
+   "source_url": "https://goodlabs.com/tests/vitamin-b2-riboflavin",
+   "markers": [
+    "Vitamin B2 (Riboflavin)"
+   ]
+  },
+  {
+   "slug": "quest-vitamin-b6-plasma",
+   "lab": "Quest",
+   "title": "Vitamin B6, Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 3300,
+   "source_url": "https://goodlabs.com/tests/vitamin-b6-plasma",
+   "markers": [
+    "Vitamin B6 (PLP), Plasma"
+   ]
+  },
+  {
+   "slug": "labcorp-vitamin-b6-plasma",
+   "lab": "Labcorp",
+   "title": "Vitamin B6, Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "source_url": "https://goodlabs.com/tests/vitamin-b6-plasma",
+   "markers": [
+    "Vitamin B6 (PLP), Plasma"
+   ]
+  },
+  {
+   "slug": "quest-vitamin-c",
+   "lab": "Quest",
+   "title": "Vitamin C",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "source_url": "https://goodlabs.com/tests/vitamin-c",
+   "markers": [
+    "Vitamin C"
+   ]
+  },
+  {
+   "slug": "quest-vitamin-d-25-hydroxy",
+   "lab": "Quest",
+   "title": "Vitamin D, 25-Hydroxy",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/vitamin-d-25-hydroxy",
+   "markers": [
+    "Vitamin D (25-OH)"
+   ]
+  },
+  {
+   "slug": "labcorp-vitamin-d-25-hydroxy",
+   "lab": "Labcorp",
+   "title": "Vitamin D, 25-Hydroxy",
+   "product_type": "ala-carte",
+   "price_cents": 3300,
+   "source_url": "https://goodlabs.com/tests/vitamin-d-25-hydroxy",
+   "markers": [
+    "Vitamin D (25-OH)"
+   ]
+  },
+  {
+   "slug": "bioreference-vitamin-d-25-hydroxy",
+   "lab": "BioReference",
+   "title": "Vitamin D, 25-Hydroxy",
+   "product_type": "ala-carte",
+   "price_cents": 4700,
+   "source_url": "https://goodlabs.com/tests/vitamin-d-25-hydroxy",
+   "markers": [
+    "Vitamin D (25-OH)"
+   ]
+  },
+  {
+   "slug": "quest-vitamin-e",
+   "lab": "Quest",
+   "title": "Micronutrient, Vitamin E",
+   "product_type": "ala-carte",
+   "price_cents": 2700,
+   "source_url": "https://goodlabs.com/tests/vitamin-e",
+   "markers": [
+    "Vitamin E (Alpha-Tocopherol)",
+    "Vitamin E, Beta-Gamma Tocopherol"
+   ]
+  },
+  {
+   "slug": "quest-vitamin-k",
+   "lab": "Quest",
+   "title": "Vitamin K",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "source_url": "https://goodlabs.com/tests/vitamin-k",
+   "markers": [
+    "Vitamin K1"
+   ]
+  },
+  {
+   "slug": "labcorp-vitamin-k",
+   "lab": "Labcorp",
+   "title": "Vitamin K",
+   "product_type": "ala-carte",
+   "price_cents": 2300,
+   "source_url": "https://goodlabs.com/tests/vitamin-k",
+   "markers": [
+    "Vitamin K1"
+   ]
+  },
+  {
+   "slug": "quest-womens-hormone",
+   "lab": "Quest",
+   "title": "Women's Hormone",
+   "product_type": "panel",
+   "price_cents": 4500,
+   "source_url": "https://goodlabs.com/tests/womens-hormone",
+   "markers": [
+    "DHEA-S",
+    "FSH",
+    "LH",
+    "Testosterone (Bioavailable)",
+    "Free Testosterone (Calculated)",
+    "Albumin",
+    "SHBG",
+    "Testosterone (Total)",
+    "Estradiol (E2)",
+    "TSH"
+   ]
+  },
+  {
+   "slug": "labcorp-womens-hormone",
+   "lab": "Labcorp",
+   "title": "Women's Hormone",
+   "product_type": "panel",
+   "price_cents": 15500,
+   "source_url": "https://goodlabs.com/tests/womens-hormone",
+   "markers": [
+    "DHEA-S",
+    "FSH",
+    "LH",
+    "Free Testosterone (Calculated)",
+    "Testosterone (Total)",
+    "Albumin",
+    "SHBG",
+    "Estradiol (E2)",
+    "TSH"
+   ]
+  },
+  {
+   "slug": "bioreference-womens-hormone",
+   "lab": "BioReference",
+   "title": "Women's Hormone",
+   "product_type": "panel",
+   "price_cents": 16800,
+   "source_url": "https://goodlabs.com/tests/womens-hormone",
+   "markers": [
+    "TSH",
+    "DHEA-S",
+    "FSH",
+    "LH",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Free Testosterone (Calculated)",
+    "SHBG",
+    "Testosterone (Total)"
+   ]
+  },
+  {
+   "slug": "quest-zinc-rbc",
+   "lab": "Quest",
+   "title": "Zinc, RBC",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "source_url": "https://goodlabs.com/tests/zinc-rbc",
+   "markers": [
+    "Zinc (RBC)"
+   ]
+  },
+  {
+   "slug": "labcorp-zinc-rbc",
+   "lab": "Labcorp",
+   "title": "Zinc, RBC",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "source_url": "https://goodlabs.com/tests/zinc-rbc",
+   "markers": [
+    "Zinc (RBC)"
+   ]
+  },
+  {
+   "slug": "quest-zinc-serum-or-plasma",
+   "lab": "Quest",
+   "title": "Zinc, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 1100,
+   "source_url": "https://goodlabs.com/tests/zinc-serum-or-plasma",
+   "markers": [
+    "Zinc (Serum)"
+   ]
+  },
+  {
+   "slug": "labcorp-zinc-serum-or-plasma",
+   "lab": "Labcorp",
+   "title": "Zinc, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "source_url": "https://goodlabs.com/tests/zinc-serum-or-plasma",
+   "markers": [
+    "Zinc (Serum)"
+   ]
+  },
+  {
+   "slug": "bioreference-zinc-serum-or-plasma",
+   "lab": "BioReference",
+   "title": "Zinc, Serum or Plasma",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "source_url": "https://goodlabs.com/tests/zinc-serum-or-plasma",
+   "markers": [
+    "Zinc (Serum)"
+   ]
+  },
+  {
+   "slug": "athome-liver",
+   "lab": "At-home",
+   "title": "Liver",
+   "product_type": "panel",
+   "price_cents": 6500,
+   "source_url": "https://goodlabs.com/book-tests?provider=at_home_endless",
+   "markers": [
+    "ALT",
+    "AST",
+    "ALP",
+    "Albumin",
+    "Total Bilirubin",
+    "Total Protein"
+   ]
+  },
+  {
+   "slug": "athome-kidney",
+   "lab": "At-home",
+   "title": "Kidney",
+   "product_type": "panel",
+   "price_cents": 6500,
+   "source_url": "https://goodlabs.com/book-tests?provider=at_home_endless",
+   "markers": [
+    "Creatinine",
+    "BUN",
+    "Uric Acid",
+    "Fructosamine"
+   ]
+  },
+  {
+   "slug": "athome-heart-health",
+   "lab": "At-home",
+   "title": "Heart Health",
+   "product_type": "panel",
+   "price_cents": 6900,
+   "source_url": "https://goodlabs.com/book-tests?provider=at_home_endless",
+   "markers": [
+    "Cholesterol (components not itemized)",
+    "ApoB",
+    "Apolipoprotein A-1",
+    "hs-CRP"
+   ]
+  },
+  {
+   "slug": "athome-comprehensive",
+   "lab": "At-home",
+   "title": "Comprehensive (All at-home tests)",
+   "product_type": "panel",
+   "price_cents": 20700,
+   "source_url": "https://goodlabs.com/book-tests?provider=at_home_endless",
+   "markers": [
+    "HbA1c",
+    "ApoB",
+    "CBC",
+    "Vitamin D",
+    "Ferritin",
+    "Vitamin B12",
+    "TSH",
+    "Apolipoprotein A-1",
+    "Lp(a)",
+    "hs-CRP",
+    "Uric Acid",
+    "GGT",
+    "SHBG",
+    "LH",
+    "FSH",
+    "Prolactin",
+    "Fructosamine",
+    "Free T4",
+    "ALT",
+    "AST",
+    "ALP",
+    "Albumin",
+    "Total Bilirubin",
+    "Total Protein",
+    "Creatinine",
+    "BUN",
+    "Cholesterol (components not itemized)"
+   ]
+  }
+ ]
+}

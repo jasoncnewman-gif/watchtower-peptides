@@ -43,6 +43,26 @@ const RULES: [string, string][] = [
   ["Sodium", "^Sodium$"],
   ["Testosterone (Total)", "^Testosterone Total$|^Total Testosterone$"],
   ["TSH", "\\(TSH\\)"],
+  // Added 2026-12-19 for the clinician-ordered lab catalog (exact names from its pages):
+  ["Vitamin D (25-OH)", "^25-hydroxyvitamin D$"],
+  ["ApoB", "^Apolipoprotein B \\(ApoB\\)$"],
+  ["CRP (standard)", "^C-reactive protein \\(CRP\\)$"],
+  ["Cortisol (AM)", "^Cortisol, morning$"],
+  ["DHEA-S", "^DHEA sulfate \\(DHEA-S\\)$"],
+  ["ESR", "^Erythrocyte sedimentation rate \\(ESR\\)$"],
+  ["Estradiol", "^Estradiol, ultrasensitive \\(LC/MS\\)$"],
+  ["Free T4", "^Free thyroxine \\(free T4\\)$"],
+  ["Free T3", "^Free triiodothyronine \\(free T3\\)$"],
+  ["hs-CRP", "^High-sensitivity C-reactive protein \\(hs-CRP\\)$"],
+  ["Fasting Insulin", "^Insulin \\(fasting\\)$"],
+  ["Lp(a)", "^Lipoprotein\\(a\\), Lp\\(a\\)$"],
+  ["Prolactin", "^Prolactin$"],
+  ["PSA", "^Prostate-specific antigen \\(PSA\\), total$"],
+  ["Testosterone (Free)", "^Testosterone, free$"],
+  ["Testosterone (Total)", "^Testosterone, total$"],
+  ["TIBC", "^Total iron-binding capacity \\(TIBC\\)$"],
+  ["Serum Zinc", "^Zinc$"],
+  ["CBC with Differential", "^(White blood cell count \\(WBC\\)|Red blood cell count \\(RBC\\)|Hemoglobin|Hematocrit|Mean corpuscular volume \\(MCV\\)|Mean corpuscular hemoglobin \\(MCH\\)|Mean corpuscular hemoglobin concentration \\(MCHC\\)|Red cell distribution width \\(RDW\\)|Mean platelet volume \\(MPV\\)|Platelet count|Neutrophils|Lymphocytes|Monocytes|Eosinophils|Basophils)$"],
 ];
 
 function matchBiomarkerName(raw: string): string | null {

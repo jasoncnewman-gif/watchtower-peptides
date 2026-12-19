@@ -1,190 +1,5299 @@
 {
-  "vendor_slug": "everlywell",
-  "source_notes": "Extracted from everlywell.com product pages, 2026-07-13, via WebFetch on each /products/<slug>/ page found in the ecommerce sitemap (https://www.everlywell.com/ecommerce-sitemap.xml). Everlywell 360 confirmed unchanged at $399/83 biomarkers (matches pre-migration DB exactly, no drift this time). The pre-migration DB's second row, 'Everlywell+ (general membership)' ($39/mo, 1 free test/month + 20% off), is a discount club layered on top of the à la carte catalog, not a real bundle -- excluded entirely, same treatment as Marek's/Vitals Vault's checkout-only ambiguous add-ons. Excluded 'womens-health-test-landing-page' as a duplicate marketing page for 'womens-health-test' (same product, confirmed by URL naming). Merged 'mens-health-test' and 'mens-testosterone-performance-test' into one product -- both are $249 with the exact same 4-marker list (Cortisol, DHEA, Estradiol, Total Testosterone), confirmed identical via direct comparison, kept the 'Men's Health Test' title as canonical. All other apparently-overlapping pairs (chlamydia-gonorrhea-test $69 at-home vs. chlamydia-gonorrhea-in-person-test $94 in-person; std-in-person-test-basic $119 vs. at-home-std-test $169 vs. visby-sexual-health-test $149) were verified via each page's own content to be genuinely different products (different pathogen coverage and/or collection method/turnaround), so all kept as separate SKUs. Everlywell also sells non-blood-biomarker telehealth/prescription items (e.g. acyclovir for cold sores) which are entirely excluded -- not part of the blood-test business this migration covers. Three products (Food Sensitivity Comprehensive, Jona Gut Microbiome, Galleri) have no itemizable individual biomarker list on their public pages (204 unlisted foods, 170,000+ unlisted microorganisms, and a proprietary DNA methylation signature respectively) -- represented with a single summary raw-marker string each per their own page description, since none would ever match our tracked blood-chemistry/hormone biomarkers table regardless of itemization. Reclassified three products from the initially-assumed category based on actual page content: Celiac Disease Screening (2 markers) and FIT Colon Cancer Screening (1 marker) are ala-carte-shaped despite being screening 'tests' in name, and Women's Fertility Test / Heart Health Test are ala-carte (single-focus, few-marker tests) rather than broad panels. All infectious-disease/STD tests are ala-carte with each screened pathogen listed as its own raw marker string (decomposed, same convention as Marek's multi-component combo tests).",
-  "products": [
-    {
-      "title": "Everlywell 360",
-      "slug": "360-full-body-test",
-      "product_type": "panel",
-      "price_cents": 39900,
-      "markers": [
-        "Calcium", "Magnesium", "Zinc", "Vitamin D", "Vitamin B12", "Ferritin", "Iron", "Iron % Saturation", "Iron Binding Capacity", "Carbon Dioxide (CO2)", "Chloride", "Potassium", "Sodium",
-        "Anti-Mullerian Hormone (AMH)", "Estradiol (E2)", "Follicle Stimulating Hormone (FSH)", "Luteinizing Hormone (LH)", "Cortisol", "DHEA-Sulfate", "Thyroid-Stimulating Hormone (TSH)", "Thyroxine (T4) Free", "Triiodothyronine (T3) Free", "Prostate Specific Antigen (PSA) % Free", "Prostate Specific Antigen (PSA) Free", "Prostate Specific Antigen (PSA) Total", "Testosterone Total",
-        "Cholesterol/HDL Ratio", "HDL Cholesterol", "LDL Cholesterol", "Non-HDL Cholesterol", "Total Cholesterol", "Triglycerides", "Lipoprotein (a)", "Homocysteine", "Glucose", "Hemoglobin A1c (HbA1c)", "Insulin", "Uric Acid",
-        "Antinuclear Antibodies (ANA)", "High-Sensitivity C-Reactive Protein (hsCRP)", "Thyroglobulin Antibodies (TgAb)", "Thyroid Peroxidase Antibodies (TPO)",
-        "Alanine Aminotransferase (ALT)", "Aspartate Transaminase (AST)", "Alkaline Phosphatase (ALP)", "Gamma-glutamyl Transferase (GGT)", "Total Bilirubin", "Total Protein", "Albumin", "Globulin", "Albumin/Globulin Ratio", "Blood Urea Nitrogen (BUN)",
-        "Urine Appearance", "Urine Bacteria", "Urine Bilirubin", "Urine Color", "Urine Glucose", "Urine Hyaline Casts", "Urine Ketones", "Urine Leukocytes", "Urine Nitrites", "Urine Occult Blood", "Urine pH", "Urine Protein", "Urine Red Blood Cell (RBC)", "Urine Specific Gravity", "Urine Squamous Epithelial Cells", "Urine White Blood Cell (WBC)",
-        "BUN/Creatinine Ratio", "Creatinine", "Estimated Glomerular Filtration Rate (eGFR)",
-        "White Blood Cell (WBC) Count", "Basophils (% and Absolute)", "Eosinophils (% and Absolute)", "Lymphocytes (% and Absolute)", "Monocytes (% and Absolute)", "Neutrophils (% and Absolute)", "Hematocrit", "Hemoglobin", "Mean Corpuscular Hemoglobin (MCH)", "Mean Corpuscular Hemoglobin Concentration (MCHC)", "Mean Corpuscular Volume (MCV)", "Mean Platelet Volume (MPV)", "Platelet Count", "Red Blood Cell (RBC) Count", "Red Cell Distribution Width (RDW)"
-      ]
-    },
-    {
-      "title": "Men's Health Test",
-      "slug": "mens-health-test",
-      "product_type": "panel",
-      "price_cents": 24900,
-      "markers": ["Cortisol", "DHEA", "Estradiol", "Total Testosterone"]
-    },
-    {
-      "title": "Women's Health Test",
-      "slug": "womens-health-test",
-      "product_type": "panel",
-      "price_cents": 24900,
-      "markers": ["Estradiol", "Progesterone", "Luteinizing Hormone (LH)", "Follicle-Stimulating Hormone (FSH)", "DHEA", "Cortisol", "Thyroid-Stimulating Hormone (TSH)", "Free T4", "Total Testosterone", "Thyroid Peroxidase Antibodies"]
-    },
-    {
-      "title": "Women's Fertility Test",
-      "slug": "womens-fertility-test",
-      "product_type": "ala-carte",
-      "price_cents": 14900,
-      "markers": ["Estradiol", "Luteinizing hormone (LH)", "Follicle-stimulating hormone (FSH)", "Thyroid-stimulating hormone (TSH)", "Total Testosterone"]
-    },
-    {
-      "title": "Cholesterol and Lipids Test",
-      "slug": "cholesterol-and-lipids-test",
-      "product_type": "ala-carte",
-      "price_cents": 4900,
-      "markers": ["Total Cholesterol", "HDL", "Calculated LDL", "Triglycerides"]
-    },
-    {
-      "title": "Cortisol and Stress Test",
-      "slug": "cortisol-and-stress-test",
-      "product_type": "ala-carte",
-      "price_cents": 9900,
-      "markers": ["Cortisol", "Total Testosterone", "Thyroid-Stimulating Hormone (TSH)"]
-    },
-    {
-      "title": "Testosterone Test",
-      "slug": "testosterone-test",
-      "product_type": "ala-carte",
-      "price_cents": 6900,
-      "markers": ["Total Testosterone"]
-    },
-    {
-      "title": "Thyroid Test",
-      "slug": "thyroid-test",
-      "product_type": "ala-carte",
-      "price_cents": 14900,
-      "markers": ["TSH (Thyroid-Stimulating Hormone)", "Free T3", "Free T4", "TPO Ab (Thyroid Peroxidase Antibodies)"]
-    },
-    {
-      "title": "Heart Health Test",
-      "slug": "heart-health-test",
-      "product_type": "ala-carte",
-      "price_cents": 9900,
-      "markers": ["Total Cholesterol", "HDL", "Calculated LDL", "Triglycerides", "HbA1c"]
-    },
-    {
-      "title": "Vitamin D and Inflammation Test",
-      "slug": "vitamin-d-and-inflammation-test",
-      "product_type": "ala-carte",
-      "price_cents": 9900,
-      "markers": ["25-OH D (Vitamin D)", "hsCRP (high-sensitivity C-reactive protein)"]
-    },
-    {
-      "title": "Food Sensitivity Comprehensive Test",
-      "slug": "food-sensitivity-comprehensive-test",
-      "product_type": "panel",
-      "price_cents": 29900,
-      "markers": ["IgG Food Sensitivity Panel (204 foods, full per-food list not itemized on public page)"]
-    },
-    {
-      "title": "Celiac Disease Screening Test",
-      "slug": "celiac-disease-screening-test",
-      "product_type": "ala-carte",
-      "price_cents": 11900,
-      "markers": ["tTG-IgA (tissue transglutaminase immunoglobulin)", "Total IgA"]
-    },
-    {
-      "title": "FIT Colon Cancer Screening Test",
-      "slug": "fit-colon-cancer-screening-test",
-      "product_type": "ala-carte",
-      "price_cents": 4900,
-      "markers": ["Fecal Occult Blood (FIT)"]
-    },
-    {
-      "title": "Jona Gut Microbiome Test",
-      "slug": "jona-gut-microbiome-test",
-      "product_type": "panel",
-      "price_cents": 48500,
-      "markers": ["Gut Microbiome DNA Panel (170,000+ organisms, bacteria/fungi/viruses/archaea/parasites, full list not itemized on public page)"]
-    },
-    {
-      "title": "Galleri Multi-Cancer Early Detection Test",
-      "slug": "galleri-cancer-screening-test",
-      "product_type": "panel",
-      "price_cents": 94900,
-      "markers": ["Cell-Free DNA Methylation Cancer Signal (50+ cancer types, proprietary signature, not an itemized biomarker list)"]
-    },
-    {
-      "title": "STD Test (5-Panel)",
-      "slug": "at-home-std-test",
-      "product_type": "ala-carte",
-      "price_cents": 16900,
-      "markers": ["Chlamydia", "Gonorrhea", "Hepatitis C", "Syphilis", "Trichomoniasis"]
-    },
-    {
-      "title": "STD In-Person Test (Basic)",
-      "slug": "std-in-person-test-basic",
-      "product_type": "ala-carte",
-      "price_cents": 11900,
-      "markers": ["Chlamydia", "Gonorrhea", "HIV", "Syphilis"]
-    },
-    {
-      "title": "Chlamydia & Gonorrhea Test",
-      "slug": "chlamydia-gonorrhea-test",
-      "product_type": "ala-carte",
-      "price_cents": 6900,
-      "markers": ["Chlamydia", "Gonorrhea"]
-    },
-    {
-      "title": "Chlamydia & Gonorrhea In-Person Test",
-      "slug": "chlamydia-gonorrhea-in-person-test",
-      "product_type": "ala-carte",
-      "price_cents": 9400,
-      "markers": ["Chlamydia", "Gonorrhea"]
-    },
-    {
-      "title": "Hepatitis C Test",
-      "slug": "hepatitis-c-test",
-      "product_type": "ala-carte",
-      "price_cents": 6900,
-      "markers": ["Hepatitis C"]
-    },
-    {
-      "title": "Syphilis Test",
-      "slug": "syphilis-test",
-      "product_type": "ala-carte",
-      "price_cents": 6900,
-      "markers": ["Syphilis"]
-    },
-    {
-      "title": "Trichomoniasis Test",
-      "slug": "trichomoniasis-test",
-      "product_type": "ala-carte",
-      "price_cents": 6900,
-      "markers": ["Trichomoniasis"]
-    },
-    {
-      "title": "HIV In-Person Test",
-      "slug": "hiv-in-person-test",
-      "product_type": "ala-carte",
-      "price_cents": 7600,
-      "markers": ["HIV"]
-    },
-    {
-      "title": "OraQuick At-Home HIV Test Kit",
-      "slug": "oraquick-at-home-hiv-test-kit",
-      "product_type": "ala-carte",
-      "price_cents": 4900,
-      "markers": ["HIV"]
-    },
-    {
-      "title": "Visby Sexual Health Test",
-      "slug": "visby-sexual-health-test",
-      "product_type": "ala-carte",
-      "price_cents": 14900,
-      "markers": ["Chlamydia", "Gonorrhea", "Trichomoniasis"]
-    }
-  ]
+ "vendor_slug": "everlywell",
+ "source_notes": "2026-12-19: added Everlywell's clinician-ordered lab catalog (every /products/* page in ecommerce-sitemap.xml with a \"Collection\" field; supplements, coaching and category landing pages excluded): 485 tests incl. ~320 allergy IgE tests, single labs, and panels like Complete Health Panel ($629, 78 markers) and Metabolic & GLP-1 Monitoring ($159). Markers = each page's \"What does this test measure?\" items (the line two above each \"Why it's measured\"). 6 pages showed no price and were skipped. Existing 25 kit products re-checked: prices current; 360 moved to /360-full-body-test/. Extracted from everlywell.com product pages, 2026-07-13, via WebFetch on each /products/<slug>/ page found in the ecommerce sitemap (https://www.everlywell.com/ecommerce-sitemap.xml). Everlywell 360 confirmed unchanged at $399/83 biomarkers (matches pre-migration DB exactly, no drift this time). The pre-migration DB's second row, 'Everlywell+ (general membership)' ($39/mo, 1 free test/month + 20% off), is a discount club layered on top of the à la carte catalog, not a real bundle -- excluded entirely, same treatment as Marek's/Vitals Vault's checkout-only ambiguous add-ons. Excluded 'womens-health-test-landing-page' as a duplicate marketing page for 'womens-health-test' (same product, confirmed by URL naming). Merged 'mens-health-test' and 'mens-testosterone-performance-test' into one product -- both are $249 with the exact same 4-marker list (Cortisol, DHEA, Estradiol, Total Testosterone), confirmed identical via direct comparison, kept the 'Men's Health Test' title as canonical. All other apparently-overlapping pairs (chlamydia-gonorrhea-test $69 at-home vs. chlamydia-gonorrhea-in-person-test $94 in-person; std-in-person-test-basic $119 vs. at-home-std-test $169 vs. visby-sexual-health-test $149) were verified via each page's own content to be genuinely different products (different pathogen coverage and/or collection method/turnaround), so all kept as separate SKUs. Everlywell also sells non-blood-biomarker telehealth/prescription items (e.g. acyclovir for cold sores) which are entirely excluded -- not part of the blood-test business this migration covers. Three products (Food Sensitivity Comprehensive, Jona Gut Microbiome, Galleri) have no itemizable individual biomarker list on their public pages (204 unlisted foods, 170,000+ unlisted microorganisms, and a proprietary DNA methylation signature respectively) -- represented with a single summary raw-marker string each per their own page description, since none would ever match our tracked blood-chemistry/hormone biomarkers table regardless of itemization. Reclassified three products from the initially-assumed category based on actual page content: Celiac Disease Screening (2 markers) and FIT Colon Cancer Screening (1 marker) are ala-carte-shaped despite being screening 'tests' in name, and Women's Fertility Test / Heart Health Test are ala-carte (single-focus, few-marker tests) rather than broad panels. All infectious-disease/STD tests are ala-carte with each screened pathogen listed as its own raw marker string (decomposed, same convention as Marek's multi-component combo tests).",
+ "products": [
+  {
+   "title": "Everlywell 360",
+   "slug": "360-full-body-test",
+   "product_type": "panel",
+   "price_cents": 39900,
+   "markers": [
+    "Calcium",
+    "Magnesium",
+    "Zinc",
+    "Vitamin D",
+    "Vitamin B12",
+    "Ferritin",
+    "Iron",
+    "Iron % Saturation",
+    "Iron Binding Capacity",
+    "Carbon Dioxide (CO2)",
+    "Chloride",
+    "Potassium",
+    "Sodium",
+    "Anti-Mullerian Hormone (AMH)",
+    "Estradiol (E2)",
+    "Follicle Stimulating Hormone (FSH)",
+    "Luteinizing Hormone (LH)",
+    "Cortisol",
+    "DHEA-Sulfate",
+    "Thyroid-Stimulating Hormone (TSH)",
+    "Thyroxine (T4) Free",
+    "Triiodothyronine (T3) Free",
+    "Prostate Specific Antigen (PSA) % Free",
+    "Prostate Specific Antigen (PSA) Free",
+    "Prostate Specific Antigen (PSA) Total",
+    "Testosterone Total",
+    "Cholesterol/HDL Ratio",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "Non-HDL Cholesterol",
+    "Total Cholesterol",
+    "Triglycerides",
+    "Lipoprotein (a)",
+    "Homocysteine",
+    "Glucose",
+    "Hemoglobin A1c (HbA1c)",
+    "Insulin",
+    "Uric Acid",
+    "Antinuclear Antibodies (ANA)",
+    "High-Sensitivity C-Reactive Protein (hsCRP)",
+    "Thyroglobulin Antibodies (TgAb)",
+    "Thyroid Peroxidase Antibodies (TPO)",
+    "Alanine Aminotransferase (ALT)",
+    "Aspartate Transaminase (AST)",
+    "Alkaline Phosphatase (ALP)",
+    "Gamma-glutamyl Transferase (GGT)",
+    "Total Bilirubin",
+    "Total Protein",
+    "Albumin",
+    "Globulin",
+    "Albumin/Globulin Ratio",
+    "Blood Urea Nitrogen (BUN)",
+    "Urine Appearance",
+    "Urine Bacteria",
+    "Urine Bilirubin",
+    "Urine Color",
+    "Urine Glucose",
+    "Urine Hyaline Casts",
+    "Urine Ketones",
+    "Urine Leukocytes",
+    "Urine Nitrites",
+    "Urine Occult Blood",
+    "Urine pH",
+    "Urine Protein",
+    "Urine Red Blood Cell (RBC)",
+    "Urine Specific Gravity",
+    "Urine Squamous Epithelial Cells",
+    "Urine White Blood Cell (WBC)",
+    "BUN/Creatinine Ratio",
+    "Creatinine",
+    "Estimated Glomerular Filtration Rate (eGFR)",
+    "White Blood Cell (WBC) Count",
+    "Basophils (% and Absolute)",
+    "Eosinophils (% and Absolute)",
+    "Lymphocytes (% and Absolute)",
+    "Monocytes (% and Absolute)",
+    "Neutrophils (% and Absolute)",
+    "Hematocrit",
+    "Hemoglobin",
+    "Mean Corpuscular Hemoglobin (MCH)",
+    "Mean Corpuscular Hemoglobin Concentration (MCHC)",
+    "Mean Corpuscular Volume (MCV)",
+    "Mean Platelet Volume (MPV)",
+    "Platelet Count",
+    "Red Blood Cell (RBC) Count",
+    "Red Cell Distribution Width (RDW)"
+   ]
+  },
+  {
+   "title": "Men's Health Test",
+   "slug": "mens-health-test",
+   "product_type": "panel",
+   "price_cents": 24900,
+   "markers": [
+    "Cortisol",
+    "DHEA",
+    "Estradiol",
+    "Total Testosterone"
+   ]
+  },
+  {
+   "title": "Women's Health Test",
+   "slug": "womens-health-test",
+   "product_type": "panel",
+   "price_cents": 24900,
+   "markers": [
+    "Estradiol",
+    "Progesterone",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "DHEA",
+    "Cortisol",
+    "Thyroid-Stimulating Hormone (TSH)",
+    "Free T4",
+    "Total Testosterone",
+    "Thyroid Peroxidase Antibodies"
+   ]
+  },
+  {
+   "title": "Women's Fertility Test",
+   "slug": "womens-fertility-test",
+   "product_type": "ala-carte",
+   "price_cents": 14900,
+   "markers": [
+    "Estradiol",
+    "Luteinizing hormone (LH)",
+    "Follicle-stimulating hormone (FSH)",
+    "Thyroid-stimulating hormone (TSH)",
+    "Total Testosterone"
+   ]
+  },
+  {
+   "title": "Cholesterol and Lipids Test",
+   "slug": "cholesterol-and-lipids-test",
+   "product_type": "ala-carte",
+   "price_cents": 4900,
+   "markers": [
+    "Total Cholesterol",
+    "HDL",
+    "Calculated LDL",
+    "Triglycerides"
+   ]
+  },
+  {
+   "title": "Cortisol and Stress Test",
+   "slug": "cortisol-and-stress-test",
+   "product_type": "ala-carte",
+   "price_cents": 9900,
+   "markers": [
+    "Cortisol",
+    "Total Testosterone",
+    "Thyroid-Stimulating Hormone (TSH)"
+   ]
+  },
+  {
+   "title": "Testosterone Test",
+   "slug": "testosterone-test",
+   "product_type": "ala-carte",
+   "price_cents": 6900,
+   "markers": [
+    "Total Testosterone"
+   ]
+  },
+  {
+   "title": "Thyroid Test",
+   "slug": "thyroid-test",
+   "product_type": "ala-carte",
+   "price_cents": 14900,
+   "markers": [
+    "TSH (Thyroid-Stimulating Hormone)",
+    "Free T3",
+    "Free T4",
+    "TPO Ab (Thyroid Peroxidase Antibodies)"
+   ]
+  },
+  {
+   "title": "Heart Health Test",
+   "slug": "heart-health-test",
+   "product_type": "ala-carte",
+   "price_cents": 9900,
+   "markers": [
+    "Total Cholesterol",
+    "HDL",
+    "Calculated LDL",
+    "Triglycerides",
+    "HbA1c"
+   ]
+  },
+  {
+   "title": "Vitamin D and Inflammation Test",
+   "slug": "vitamin-d-and-inflammation-test",
+   "product_type": "ala-carte",
+   "price_cents": 9900,
+   "markers": [
+    "25-OH D (Vitamin D)",
+    "hsCRP (high-sensitivity C-reactive protein)"
+   ]
+  },
+  {
+   "title": "Food Sensitivity Comprehensive Test",
+   "slug": "food-sensitivity-comprehensive-test",
+   "product_type": "panel",
+   "price_cents": 29900,
+   "markers": [
+    "IgG Food Sensitivity Panel (204 foods, full per-food list not itemized on public page)"
+   ]
+  },
+  {
+   "title": "Celiac Disease Screening Test",
+   "slug": "celiac-disease-screening-test",
+   "product_type": "ala-carte",
+   "price_cents": 11900,
+   "markers": [
+    "tTG-IgA (tissue transglutaminase immunoglobulin)",
+    "Total IgA"
+   ]
+  },
+  {
+   "title": "FIT Colon Cancer Screening Test",
+   "slug": "fit-colon-cancer-screening-test",
+   "product_type": "ala-carte",
+   "price_cents": 4900,
+   "markers": [
+    "Fecal Occult Blood (FIT)"
+   ]
+  },
+  {
+   "title": "Jona Gut Microbiome Test",
+   "slug": "jona-gut-microbiome-test",
+   "product_type": "panel",
+   "price_cents": 48500,
+   "markers": [
+    "Gut Microbiome DNA Panel (170,000+ organisms, bacteria/fungi/viruses/archaea/parasites, full list not itemized on public page)"
+   ]
+  },
+  {
+   "title": "Galleri Multi-Cancer Early Detection Test",
+   "slug": "galleri-cancer-screening-test",
+   "product_type": "panel",
+   "price_cents": 94900,
+   "markers": [
+    "Cell-Free DNA Methylation Cancer Signal (50+ cancer types, proprietary signature, not an itemized biomarker list)"
+   ]
+  },
+  {
+   "title": "STD Test (5-Panel)",
+   "slug": "at-home-std-test",
+   "product_type": "ala-carte",
+   "price_cents": 16900,
+   "markers": [
+    "Chlamydia",
+    "Gonorrhea",
+    "Hepatitis C",
+    "Syphilis",
+    "Trichomoniasis"
+   ]
+  },
+  {
+   "title": "STD In-Person Test (Basic)",
+   "slug": "std-in-person-test-basic",
+   "product_type": "ala-carte",
+   "price_cents": 11900,
+   "markers": [
+    "Chlamydia",
+    "Gonorrhea",
+    "HIV",
+    "Syphilis"
+   ]
+  },
+  {
+   "title": "Chlamydia & Gonorrhea Test",
+   "slug": "chlamydia-gonorrhea-test",
+   "product_type": "ala-carte",
+   "price_cents": 6900,
+   "markers": [
+    "Chlamydia",
+    "Gonorrhea"
+   ]
+  },
+  {
+   "title": "Chlamydia & Gonorrhea In-Person Test",
+   "slug": "chlamydia-gonorrhea-in-person-test",
+   "product_type": "ala-carte",
+   "price_cents": 9400,
+   "markers": [
+    "Chlamydia",
+    "Gonorrhea"
+   ]
+  },
+  {
+   "title": "Hepatitis C Test",
+   "slug": "hepatitis-c-test",
+   "product_type": "ala-carte",
+   "price_cents": 6900,
+   "markers": [
+    "Hepatitis C"
+   ]
+  },
+  {
+   "title": "Syphilis Test",
+   "slug": "syphilis-test",
+   "product_type": "ala-carte",
+   "price_cents": 6900,
+   "markers": [
+    "Syphilis"
+   ]
+  },
+  {
+   "title": "Trichomoniasis Test",
+   "slug": "trichomoniasis-test",
+   "product_type": "ala-carte",
+   "price_cents": 6900,
+   "markers": [
+    "Trichomoniasis"
+   ]
+  },
+  {
+   "title": "HIV In-Person Test",
+   "slug": "hiv-in-person-test",
+   "product_type": "ala-carte",
+   "price_cents": 7600,
+   "markers": [
+    "HIV"
+   ]
+  },
+  {
+   "title": "OraQuick At-Home HIV Test Kit",
+   "slug": "oraquick-at-home-hiv-test-kit",
+   "product_type": "ala-carte",
+   "price_cents": 4900,
+   "markers": [
+    "HIV"
+   ]
+  },
+  {
+   "title": "Visby Sexual Health Test",
+   "slug": "visby-sexual-health-test",
+   "product_type": "ala-carte",
+   "price_cents": 14900,
+   "markers": [
+    "Chlamydia",
+    "Gonorrhea",
+    "Trichomoniasis"
+   ]
+  },
+  {
+   "slug": "acremonium-kiliense-c-acremonium-allergy-ige",
+   "title": "Acremonium kiliense (C. acremonium) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Acremonium kiliense-specific IgE"
+   ]
+  },
+  {
+   "slug": "acarus-siro-allergy-ige",
+   "title": "Acarus siro Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Acarus siro-specific IgE (d70)"
+   ]
+  },
+  {
+   "slug": "acacia-pollen-allergy-ige",
+   "title": "Acacia Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Acacia pollen-specific IgE (t19)"
+   ]
+  },
+  {
+   "slug": "abalone-allergy-ige",
+   "title": "Abalone Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Abalone-specific IgE (f346)"
+   ]
+  },
+  {
+   "slug": "advanced-heart-panel",
+   "title": "Advanced Heart Panel",
+   "product_type": "panel",
+   "price_cents": 31900,
+   "markers": [
+    "Total cholesterol",
+    "HDL cholesterol",
+    "Triglycerides",
+    "VLDL cholesterol (calculated)",
+    "Apolipoprotein B (ApoB)",
+    "High-sensitivity C-reactive protein (hs-CRP)",
+    "LDL particle number",
+    "LDL small",
+    "LDL medium",
+    "HDL large",
+    "LDL pattern",
+    "LDL peak size",
+    "Homocysteine"
+   ]
+  },
+  {
+   "slug": "albumin",
+   "title": "Albumin",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Albumin"
+   ]
+  },
+  {
+   "slug": "alfalfa-pollen-allergy-ige",
+   "title": "Alfalfa Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Alfalfa pollen-specific IgE (w45)"
+   ]
+  },
+  {
+   "slug": "alder-pollen-allergy-ige",
+   "title": "Alder Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Alder pollen-specific IgE (t2)"
+   ]
+  },
+  {
+   "slug": "alkaline-phosphatase-alp",
+   "title": "Alkaline Phosphatase (ALP)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Alkaline phosphatase (ALP)"
+   ]
+  },
+  {
+   "slug": "allergy-evaluation-southwest",
+   "title": "Allergy Evaluation (Southwest)",
+   "product_type": "ala-carte",
+   "price_cents": 15000,
+   "markers": [
+    "Allergy Evaluation (Southwest)"
+   ]
+  },
+  {
+   "slug": "alpha-lactalbumin-allergy-ige",
+   "title": "Alpha-lactalbumin Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Alpha-lactalbumin-specific IgE (f76)"
+   ]
+  },
+  {
+   "slug": "almond-allergy-ige",
+   "title": "Almond Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Almond-specific IgE (f20)"
+   ]
+  },
+  {
+   "slug": "alt",
+   "title": "ALT",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Alanine aminotransferase (ALT)"
+   ]
+  },
+  {
+   "slug": "american-cockroach-allergy-ige",
+   "title": "American Cockroach Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "American cockroach-specific IgE (i206)"
+   ]
+  },
+  {
+   "slug": "alternaria-alternata-allergy-ige",
+   "title": "Alternaria alternata Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Alternaria alternata-specific IgE (m6)"
+   ]
+  },
+  {
+   "slug": "amoxicillin-allergy-ige",
+   "title": "Amoxicillin Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Amoxicillin-specific IgE (c6)"
+   ]
+  },
+  {
+   "slug": "anchovy-allergy-ige",
+   "title": "Anchovy Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Anchovy-specific IgE (f313)"
+   ]
+  },
+  {
+   "slug": "anise-allergy-ige",
+   "title": "Anise Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Anise-specific IgE (f271)"
+   ]
+  },
+  {
+   "slug": "apolipoprotein-b-apob",
+   "title": "Apolipoprotein B (ApoB)",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Apolipoprotein B (ApoB)"
+   ]
+  },
+  {
+   "slug": "apple-allergy-ige",
+   "title": "Apple Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Apple-specific IgE (f49)"
+   ]
+  },
+  {
+   "slug": "apricot-allergy-ige",
+   "title": "Apricot Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Apricot-specific IgE (f237)"
+   ]
+  },
+  {
+   "slug": "ascaris-allergy-ige",
+   "title": "Ascaris Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Ascaris-specific IgE (p1)"
+   ]
+  },
+  {
+   "slug": "asparagus-allergy-ige",
+   "title": "Asparagus Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Asparagus-specific IgE (f261)"
+   ]
+  },
+  {
+   "slug": "arizona-cypress-cupressus-arizonica-allergy-ige",
+   "title": "Arizona Cypress (Cupressus arizonica) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Arizona cypress pollen-specific IgE (t222)"
+   ]
+  },
+  {
+   "slug": "aspergillus-fumigatus-allergy-ige",
+   "title": "Aspergillus fumigatus Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Aspergillus fumigatus-specific IgE (m3)"
+   ]
+  },
+  {
+   "slug": "aspergillus-niger-allergy-ige",
+   "title": "Aspergillus niger Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Aspergillus niger-specific IgE"
+   ]
+  },
+  {
+   "slug": "aureobasidium-pullulans-allergy-ige",
+   "title": "Aureobasidium pullulans Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Aureobasidium pullulans-specific IgE (m12)"
+   ]
+  },
+  {
+   "slug": "ast",
+   "title": "AST",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Aspartate aminotransferase (AST)"
+   ]
+  },
+  {
+   "slug": "australian-pine-allergy-ige",
+   "title": "Australian Pine Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Australian pine pollen-specific IgE (t73)"
+   ]
+  },
+  {
+   "slug": "avocado-allergy-ige",
+   "title": "Avocado Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Avocado-specific IgE (f96)"
+   ]
+  },
+  {
+   "slug": "bahia-grass-allergy-ige",
+   "title": "Bahia Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Bahia grass pollen-specific IgE (g17)"
+   ]
+  },
+  {
+   "slug": "baker-s-yeast-allergy-ige",
+   "title": "Baker's Yeast Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Baker’s yeast-specific IgE (f45)"
+   ]
+  },
+  {
+   "slug": "bald-cypress-t-distichum-allergy-ige",
+   "title": "Bald Cypress (t. Distichum) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Bald cypress pollen-specific IgE (t37)"
+   ]
+  },
+  {
+   "slug": "banana-allergy-ige",
+   "title": "Banana Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Banana-specific IgE (f92)"
+   ]
+  },
+  {
+   "slug": "barley-grain-allergy-ige",
+   "title": "Barley (Grain) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Barley-specific IgE (f6)"
+   ]
+  },
+  {
+   "slug": "barley-pollen-allergy-ige",
+   "title": "Barley Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Barley pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "basic-metabolic-panel-bmp",
+   "title": "Basic Metabolic Panel (BMP)",
+   "product_type": "panel",
+   "price_cents": 4000,
+   "markers": [
+    "Glucose",
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)",
+    "Calcium"
+   ]
+  },
+  {
+   "slug": "basil-allergy-ige",
+   "title": "Basil Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Basil-specific IgE (f269)"
+   ]
+  },
+  {
+   "slug": "bayberry-m-cerifera-allergy-ige",
+   "title": "Bayberry (m. Cerifera) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Bayberry pollen-specific IgE (t56)"
+   ]
+  },
+  {
+   "slug": "beech-pollen-allergy-ige",
+   "title": "Beech Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Beech pollen-specific IgE (t5)"
+   ]
+  },
+  {
+   "slug": "beef-allergy-ige",
+   "title": "Beef Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Beef-specific IgE (f27)"
+   ]
+  },
+  {
+   "slug": "beetroot-beta-vulgaris-allergy-ige",
+   "title": "Beetroot (Beta vulgaris) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Beetroot-specific IgE (f319)"
+   ]
+  },
+  {
+   "slug": "bermuda-grass-allergy-ige",
+   "title": "Bermuda Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Bermuda grass pollen-specific IgE (g2)"
+   ]
+  },
+  {
+   "slug": "beta-lactoglobulin-allergy-ige",
+   "title": "Beta-lactoglobulin Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Beta-lactoglobulin-specific IgE (f77)"
+   ]
+  },
+  {
+   "slug": "bilirubin-direct",
+   "title": "Bilirubin, Direct",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Bilirubin, direct"
+   ]
+  },
+  {
+   "slug": "bilirubin-total",
+   "title": "Bilirubin, Total",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Bilirubin, total"
+   ]
+  },
+  {
+   "slug": "bilirubin-total-plus-direct",
+   "title": "Bilirubin, Total + Direct",
+   "product_type": "panel",
+   "price_cents": 5000,
+   "markers": [
+    "Bilirubin, total",
+    "Bilirubin, direct",
+    "Bilirubin, indirect (calculated)"
+   ]
+  },
+  {
+   "slug": "birch-pollen-allergy-ige",
+   "title": "Birch Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Birch pollen-specific IgE (t3)"
+   ]
+  },
+  {
+   "slug": "black-olive-allergy-ige",
+   "title": "Black Olive Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Black olive-specific IgE"
+   ]
+  },
+  {
+   "slug": "black-pepper-allergy-ige",
+   "title": "Black Pepper Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Black pepper-specific IgE"
+   ]
+  },
+  {
+   "slug": "blackberry-allergy-ige",
+   "title": "Blackberry Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Blackberry-specific IgE (f211)"
+   ]
+  },
+  {
+   "slug": "blood-type-abo-plus-rh",
+   "title": "Blood Type (ABO + Rh)",
+   "product_type": "panel",
+   "price_cents": 3100,
+   "markers": [
+    "ABO blood group",
+    "Rh factor (Rh type)"
+   ]
+  },
+  {
+   "slug": "blue-mussel-allergy-ige",
+   "title": "Blue Mussel Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Blue mussel-specific IgE (f37)"
+   ]
+  },
+  {
+   "slug": "blueberry-allergy-ige",
+   "title": "Blueberry Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Blueberry-specific IgE (f288)"
+   ]
+  },
+  {
+   "slug": "botrytis-cinerea-allergy-ige",
+   "title": "Botrytis cinerea Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Botrytis cinerea-specific IgE (m7)"
+   ]
+  },
+  {
+   "slug": "brazil-nut-allergy-ige",
+   "title": "Brazil Nut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Brazil nut-specific IgE (f18)"
+   ]
+  },
+  {
+   "slug": "brazil-nut-allergy-ige-with-component-reflex",
+   "title": "Brazil Nut Allergy (IgE) with Component Reflex",
+   "product_type": "panel",
+   "price_cents": 4300,
+   "markers": [
+    "Brazil nut-specific IgE (f18)",
+    "Ber e 1-specific IgE (f354)"
+   ]
+  },
+  {
+   "slug": "brazil-nut-component-ber-e-1",
+   "title": "Brazil Nut Component (Ber e 1)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Ber e 1-specific IgE (f354)"
+   ]
+  },
+  {
+   "slug": "broccoli-allergy-ige",
+   "title": "Broccoli Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Broccoli-specific IgE (f260)"
+   ]
+  },
+  {
+   "slug": "brome-grass-allergy-ige",
+   "title": "Brome Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Brome grass pollen-specific IgE (g11)"
+   ]
+  },
+  {
+   "slug": "brussel-sprouts-allergy-ige",
+   "title": "Brussel Sprouts Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Brussel Sprouts Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "buckwheat-allergy-ige",
+   "title": "Buckwheat Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Buckwheat-specific IgE (f11)"
+   ]
+  },
+  {
+   "slug": "bumble-bee-venom-bombus-terrestris-venom-allergy-ige",
+   "title": "Bumble Bee Venom (Bombus terrestris) Venom Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Bumble Bee Venom (Bombus terrestris) Venom Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "bun-creatinine-ratio",
+   "title": "BUN/Creatinine Ratio",
+   "product_type": "panel",
+   "price_cents": 4300,
+   "markers": [
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio"
+   ]
+  },
+  {
+   "slug": "bun-urea-nitrogen",
+   "title": "BUN (Urea Nitrogen)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Blood urea nitrogen (BUN)"
+   ]
+  },
+  {
+   "slug": "cabbage-allergy-ige",
+   "title": "Cabbage Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cabbage-specific IgE (f216)"
+   ]
+  },
+  {
+   "slug": "calcium",
+   "title": "Calcium",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Calcium"
+   ]
+  },
+  {
+   "slug": "canary-bird-feathers-allergy-ige",
+   "title": "Canary Bird Feathers Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Canary feathers-specific IgE"
+   ]
+  },
+  {
+   "slug": "canary-grass-allergy-ige",
+   "title": "Canary Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Canary grass pollen-specific IgE (g71)"
+   ]
+  },
+  {
+   "slug": "candida-albicans-allergy-ige",
+   "title": "Candida albicans Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Candida albicans-specific IgE (m5)"
+   ]
+  },
+  {
+   "slug": "caraway-carum-carvi-allergy-ige",
+   "title": "Caraway (carum Carvi) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Caraway-specific IgE (f265)"
+   ]
+  },
+  {
+   "slug": "carbon-dioxide-co2",
+   "title": "Carbon Dioxide (CO2)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Carbon dioxide (CO2, bicarbonate)"
+   ]
+  },
+  {
+   "slug": "carob-allergy-ige",
+   "title": "Carob Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Carob-specific IgE (f296)"
+   ]
+  },
+  {
+   "slug": "cashew-component-ana-o-3",
+   "title": "Cashew Component (Ana o 3)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Ana o 3-specific IgE (f443)"
+   ]
+  },
+  {
+   "slug": "cashew-nut-allergy-ige",
+   "title": "Cashew Nut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cashew-specific IgE (f202)"
+   ]
+  },
+  {
+   "slug": "cashew-nut-allergy-ige-with-component-reflex",
+   "title": "Cashew Nut Allergy (IgE) with Component Reflex",
+   "product_type": "panel",
+   "price_cents": 4300,
+   "markers": [
+    "Cashew-specific IgE (f202)",
+    "Ana o 3-specific IgE (f443)"
+   ]
+  },
+  {
+   "slug": "cat-dander-allergy-ige",
+   "title": "Cat Dander Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cat dander-specific IgE (e1)"
+   ]
+  },
+  {
+   "slug": "cat-serum-albumin-allergy-ige",
+   "title": "Cat Serum Albumin Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cat serum albumin-specific IgE"
+   ]
+  },
+  {
+   "slug": "catfish-allergy-ige",
+   "title": "Catfish Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Catfish-specific IgE (f369)"
+   ]
+  },
+  {
+   "slug": "cauliflower-allergy-ige",
+   "title": "Cauliflower Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cauliflower-specific IgE (f291)"
+   ]
+  },
+  {
+   "slug": "cbc-with-differential",
+   "title": "CBC with Differential",
+   "product_type": "panel",
+   "price_cents": 2000,
+   "markers": [
+    "White blood cell count (WBC)",
+    "Red blood cell count (RBC)",
+    "Hemoglobin",
+    "Hematocrit",
+    "Mean corpuscular volume (MCV)",
+    "Mean corpuscular hemoglobin (MCH)",
+    "Mean corpuscular hemoglobin concentration (MCHC)",
+    "Red cell distribution width (RDW)",
+    "Platelet count",
+    "Mean platelet volume (MPV)",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils"
+   ]
+  },
+  {
+   "slug": "cbc-without-differential",
+   "title": "CBC without Differential",
+   "product_type": "panel",
+   "price_cents": 2000,
+   "markers": [
+    "White blood cell count (WBC)",
+    "Red blood cell count (RBC)",
+    "Hemoglobin",
+    "Hematocrit",
+    "Mean corpuscular volume (MCV)",
+    "Mean corpuscular hemoglobin (MCH)",
+    "Mean corpuscular hemoglobin concentration (MCHC)",
+    "Red cell distribution width (RDW)",
+    "Platelet count"
+   ]
+  },
+  {
+   "slug": "cedar-libocedrus-decurrens-allergy-ige",
+   "title": "Cedar (Libocedrus decurrens) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Incense cedar pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "chaetomium-globosum-allergy-ige",
+   "title": "Chaetomium globosum Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Chaetomium globosum-specific IgE (m208)"
+   ]
+  },
+  {
+   "slug": "celery-allergy-ige",
+   "title": "Celery Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Celery-specific IgE (f85)"
+   ]
+  },
+  {
+   "slug": "cheddar-cheese-allergy-ige",
+   "title": "Cheddar Cheese Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cheddar cheese-specific IgE"
+   ]
+  },
+  {
+   "slug": "cheese-mold-type-allergy-ige",
+   "title": "Cheese Mold Type Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mold-type cheese-specific IgE (f82)"
+   ]
+  },
+  {
+   "slug": "cherry-allergy-ige",
+   "title": "Cherry Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cherry-specific IgE (f242)"
+   ]
+  },
+  {
+   "slug": "chestnut-tree-pollen-allergy-ige",
+   "title": "Chestnut Tree Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Chestnut tree pollen-specific IgE (t206)"
+   ]
+  },
+  {
+   "slug": "chick-pea-allergy-ige",
+   "title": "Chick Pea Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Chickpea-specific IgE"
+   ]
+  },
+  {
+   "slug": "chicken-feathers-allergy-ige",
+   "title": "Chicken Feathers Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Chicken feathers-specific IgE"
+   ]
+  },
+  {
+   "slug": "chickenpox-immunity-varicella-igg",
+   "title": "Chickenpox Immunity (Varicella IgG)",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "Varicella-zoster virus (chickenpox) IgG"
+   ]
+  },
+  {
+   "slug": "chicken-meat-allergy-ige",
+   "title": "Chicken Meat Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Chicken-specific IgE (f83)"
+   ]
+  },
+  {
+   "slug": "chlamydia-plus-gonorrhea-urine",
+   "title": "Chlamydia + Gonorrhea, Urine",
+   "product_type": "panel",
+   "price_cents": 9400,
+   "markers": [
+    "Chlamydia trachomatis RNA",
+    "Neisseria gonorrhoeae RNA"
+   ]
+  },
+  {
+   "slug": "chlamydia-urine",
+   "title": "Chlamydia, Urine",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "markers": [
+    "Chlamydia trachomatis RNA"
+   ]
+  },
+  {
+   "slug": "chloride",
+   "title": "Chloride",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Chloride"
+   ]
+  },
+  {
+   "slug": "chub-mackerel-allergy-ige",
+   "title": "Chub Mackerel Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Chub mackerel-specific IgE"
+   ]
+  },
+  {
+   "slug": "cladosporium-herbarum-allergy-ige",
+   "title": "Cladosporium herbarum Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cladosporium herbarum-specific IgE (m2)"
+   ]
+  },
+  {
+   "slug": "cinnamon-allergy-ige",
+   "title": "Cinnamon Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cinnamon-specific IgE (f220)"
+   ]
+  },
+  {
+   "slug": "clam-allergy-ige",
+   "title": "Clam Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Clam-specific IgE (f207)"
+   ]
+  },
+  {
+   "slug": "clove-allergy-ige",
+   "title": "Clove Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Clove-specific IgE (f268)"
+   ]
+  },
+  {
+   "slug": "cochineal-extract-dactylopius-coccus-allergy-ige",
+   "title": "Cochineal Extract (Dactylopius coccus) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cochineal-specific IgE"
+   ]
+  },
+  {
+   "slug": "cocklebur-allergy-ige",
+   "title": "Cocklebur Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cocklebur pollen-specific IgE (w13)"
+   ]
+  },
+  {
+   "slug": "cockroach-allergy-ige",
+   "title": "Cockroach Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cockroach-specific IgE (i6)"
+   ]
+  },
+  {
+   "slug": "coconut-allergy-ige",
+   "title": "Coconut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Coconut-specific IgE (f36)"
+   ]
+  },
+  {
+   "slug": "cocoa-allergy-ige",
+   "title": "Cocoa Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cocoa-specific IgE (f93)"
+   ]
+  },
+  {
+   "slug": "codfish-allergy-ige",
+   "title": "Codfish Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Codfish-specific IgE (f3)"
+   ]
+  },
+  {
+   "slug": "coffee-allergy-ige",
+   "title": "Coffee Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Coffee-specific IgE (f221)"
+   ]
+  },
+  {
+   "slug": "common-millet-allergy-ige",
+   "title": "Common Millet Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Common millet-specific IgE"
+   ]
+  },
+  {
+   "slug": "common-ragweed-short-allergy-ige",
+   "title": "Common Ragweed (Short) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Short ragweed pollen-specific IgE (w1)"
+   ]
+  },
+  {
+   "slug": "common-reed-allergy-ige",
+   "title": "Common Reed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Common reed pollen-specific IgE (g7)"
+   ]
+  },
+  {
+   "slug": "complete-health-panel-mens",
+   "title": "Complete Health Panel (Men's)",
+   "product_type": "panel",
+   "price_cents": 62900,
+   "markers": [
+    "Gamma-glutamyl transferase (GGT)",
+    "Glucose",
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)",
+    "Calcium",
+    "Total protein",
+    "Albumin",
+    "Globulin (calculated)",
+    "Albumin/globulin (A/G) ratio",
+    "Bilirubin, total",
+    "Alkaline phosphatase (ALP)",
+    "Aspartate aminotransferase (AST)",
+    "Alanine aminotransferase (ALT)",
+    "White blood cell count (WBC)",
+    "Red blood cell count (RBC)",
+    "Hemoglobin",
+    "Hematocrit",
+    "Mean corpuscular volume (MCV)",
+    "Mean corpuscular hemoglobin (MCH)",
+    "Mean corpuscular hemoglobin concentration (MCHC)",
+    "Red cell distribution width (RDW)",
+    "Platelet count",
+    "Mean platelet volume (MPV)",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils",
+    "Thyroid peroxidase (TPO) antibodies",
+    "Thyroglobulin antibodies",
+    "Thyroid-stimulating hormone (TSH)",
+    "Free thyroxine (free T4)",
+    "Free triiodothyronine (free T3)",
+    "Iron",
+    "Total iron-binding capacity (TIBC)",
+    "Transferrin saturation (calculated)",
+    "Ferritin",
+    "Total cholesterol",
+    "HDL cholesterol",
+    "Triglycerides",
+    "LDL cholesterol (calculated)",
+    "Non-HDL cholesterol (calculated)",
+    "Cholesterol/HDL ratio (calculated)",
+    "Testosterone, total",
+    "Color and appearance",
+    "Specific gravity",
+    "pH",
+    "Protein",
+    "Ketones",
+    "Bilirubin",
+    "Blood (occult)",
+    "Nitrite",
+    "Leukocyte esterase",
+    "Microscopic exam: white cells, red cells, epithelial cells",
+    "Microscopic exam: casts and crystals",
+    "Microscopic exam: bacteria and yeast",
+    "Cortisol, total",
+    "DHEA sulfate (DHEA-S)",
+    "Glycated hemoglobin (HbA1c)",
+    "High-sensitivity C-reactive protein (hs-CRP)",
+    "Homocysteine",
+    "Insulin (fasting)",
+    "Lipoprotein(a), Lp(a)",
+    "Magnesium",
+    "Uric acid",
+    "25-hydroxyvitamin D",
+    "Zinc",
+    "Vitamin B12",
+    "Prostate-specific antigen (PSA), total",
+    "PSA, free",
+    "PSA, percent free (calculated)"
+   ]
+  },
+  {
+   "slug": "complete-health-panel-womens",
+   "title": "Complete Health Panel (Women's)",
+   "product_type": "panel",
+   "price_cents": 62900,
+   "markers": [
+    "Gamma-glutamyl transferase (GGT)",
+    "Glucose",
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)",
+    "Calcium",
+    "Total protein",
+    "Albumin",
+    "Globulin (calculated)",
+    "Albumin/globulin (A/G) ratio",
+    "Bilirubin, total",
+    "Alkaline phosphatase (ALP)",
+    "Aspartate aminotransferase (AST)",
+    "Alanine aminotransferase (ALT)",
+    "White blood cell count (WBC)",
+    "Red blood cell count (RBC)",
+    "Hemoglobin",
+    "Hematocrit",
+    "Mean corpuscular volume (MCV)",
+    "Mean corpuscular hemoglobin (MCH)",
+    "Mean corpuscular hemoglobin concentration (MCHC)",
+    "Red cell distribution width (RDW)",
+    "Platelet count",
+    "Mean platelet volume (MPV)",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils",
+    "Thyroid peroxidase (TPO) antibodies",
+    "Thyroglobulin antibodies",
+    "Thyroid-stimulating hormone (TSH)",
+    "Free thyroxine (free T4)",
+    "Free triiodothyronine (free T3)",
+    "Iron",
+    "Total iron-binding capacity (TIBC)",
+    "Transferrin saturation (calculated)",
+    "Ferritin",
+    "Total cholesterol",
+    "HDL cholesterol",
+    "Triglycerides",
+    "LDL cholesterol (calculated)",
+    "Non-HDL cholesterol (calculated)",
+    "Cholesterol/HDL ratio (calculated)",
+    "Testosterone, total",
+    "Color and appearance",
+    "Specific gravity",
+    "pH",
+    "Protein",
+    "Ketones",
+    "Bilirubin",
+    "Blood (occult)",
+    "Nitrite",
+    "Leukocyte esterase",
+    "Microscopic exam: white cells, red cells, epithelial cells",
+    "Microscopic exam: casts and crystals",
+    "Microscopic exam: bacteria and yeast",
+    "Cortisol, total",
+    "DHEA sulfate (DHEA-S)",
+    "Glycated hemoglobin (HbA1c)",
+    "High-sensitivity C-reactive protein (hs-CRP)",
+    "Homocysteine",
+    "Insulin (fasting)",
+    "Lipoprotein(a), Lp(a)",
+    "Magnesium",
+    "Uric acid",
+    "25-hydroxyvitamin D",
+    "Zinc",
+    "Vitamin B12",
+    "Anti-Mullerian hormone (AMH)",
+    "Estradiol, ultrasensitive (LC/MS)",
+    "Estrone",
+    "Follicle-stimulating hormone (FSH)",
+    "Luteinizing hormone (LH)"
+   ]
+  },
+  {
+   "slug": "complete-thyroid-panel",
+   "title": "Complete Thyroid Panel",
+   "product_type": "panel",
+   "price_cents": 22900,
+   "markers": [
+    "Thyroid-stimulating hormone (TSH)",
+    "Free thyroxine (free T4)",
+    "Free triiodothyronine (free T3)",
+    "Thyroid peroxidase (TPO) antibodies",
+    "Thyroglobulin antibodies"
+   ]
+  },
+  {
+   "slug": "comprehensive-metabolic-panel-cmp",
+   "title": "Comprehensive Metabolic Panel (CMP)",
+   "product_type": "panel",
+   "price_cents": 4000,
+   "markers": [
+    "Glucose",
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)",
+    "Calcium",
+    "Total protein",
+    "Albumin",
+    "Globulin (calculated)",
+    "Albumin/globulin (A/G) ratio",
+    "Bilirubin, total",
+    "Alkaline phosphatase (ALP)",
+    "Aspartate aminotransferase (AST)",
+    "Alanine aminotransferase (ALT)"
+   ]
+  },
+  {
+   "slug": "comprehensive-wellness-panel-womens",
+   "title": "Comprehensive Wellness Panel (Women's)",
+   "product_type": "panel",
+   "price_cents": 32400,
+   "markers": [
+    "White blood cell count (WBC)",
+    "Red blood cell count (RBC)",
+    "Hemoglobin",
+    "Hematocrit",
+    "Mean corpuscular volume (MCV)",
+    "Mean corpuscular hemoglobin (MCH)",
+    "Mean corpuscular hemoglobin concentration (MCHC)",
+    "Red cell distribution width (RDW)",
+    "Platelet count",
+    "Mean platelet volume (MPV)",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils",
+    "Glucose",
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)",
+    "Calcium",
+    "Total protein",
+    "Albumin",
+    "Globulin (calculated)",
+    "Albumin/globulin (A/G) ratio",
+    "Bilirubin, total",
+    "Alkaline phosphatase (ALP)",
+    "Aspartate aminotransferase (AST)",
+    "Alanine aminotransferase (ALT)",
+    "Total cholesterol",
+    "HDL cholesterol",
+    "Triglycerides",
+    "VLDL cholesterol (calculated)",
+    "Color and appearance",
+    "Specific gravity",
+    "pH",
+    "Protein",
+    "Ketones",
+    "Bilirubin",
+    "Blood (occult)",
+    "Nitrite",
+    "Leukocyte esterase",
+    "Microscopic exam: white cells, red cells, epithelial cells",
+    "Microscopic exam: casts and crystals",
+    "Microscopic exam: bacteria and yeast",
+    "Glycated hemoglobin (HbA1c)",
+    "Thyroid-stimulating hormone (TSH)",
+    "High-sensitivity C-reactive protein (hs-CRP)",
+    "25-hydroxyvitamin D"
+   ]
+  },
+  {
+   "slug": "coriander-cilantro-allergy-ige",
+   "title": "Coriander/cilantro Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Coriander-specific IgE"
+   ]
+  },
+  {
+   "slug": "corn-grass-allergy-ige",
+   "title": "Corn, Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Corn, Grass Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "corn-smut-tilletia-tritici-allergy-ige",
+   "title": "Corn Smut, Tilletia tritici Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Tilletia tritici-specific IgE (m201)"
+   ]
+  },
+  {
+   "slug": "cortisol-afternoon",
+   "title": "Cortisol, Afternoon",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "markers": [
+    "Cortisol, afternoon"
+   ]
+  },
+  {
+   "slug": "cortisol-morning",
+   "title": "Cortisol, Morning",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "markers": [
+    "Cortisol, morning"
+   ]
+  },
+  {
+   "slug": "cotton-seed-allergy-ige",
+   "title": "Cotton Seed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cottonseed-specific IgE (k83)"
+   ]
+  },
+  {
+   "slug": "cotton-fiber-allergy-ige",
+   "title": "Cotton Fiber Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cotton fiber-specific IgE (o1)"
+   ]
+  },
+  {
+   "slug": "cottonwood-pollen-allergy-ige",
+   "title": "Cottonwood Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cottonwood pollen-specific IgE (t14)"
+   ]
+  },
+  {
+   "slug": "cow-dander-allergy-ige",
+   "title": "Cow Dander Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cow dander-specific IgE (e4)"
+   ]
+  },
+  {
+   "slug": "cow-s-milk-allergy-ige",
+   "title": "Cow's Milk Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cow’s milk-specific IgE (f2)"
+   ]
+  },
+  {
+   "slug": "cow-s-milk-refl-allergy-ige",
+   "title": "Cow's Milk (refl) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cow's Milk (refl) Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "cow-s-milk-with-reflex-to-milk-component-panel-allergy-ige",
+   "title": "Cow's Milk with Reflex to Milk Component Panel Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cow's Milk with Reflex to Milk Component Panel Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "crab-allergy-ige",
+   "title": "Crab Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Crab-specific IgE (f23)"
+   ]
+  },
+  {
+   "slug": "cranberry-allergy-ige",
+   "title": "Cranberry Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cranberry-specific IgE"
+   ]
+  },
+  {
+   "slug": "crayfish-allergy-ige",
+   "title": "Crayfish Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Crayfish-specific IgE"
+   ]
+  },
+  {
+   "slug": "creatinine",
+   "title": "Creatinine",
+   "product_type": "panel",
+   "price_cents": 4300,
+   "markers": [
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)"
+   ]
+  },
+  {
+   "slug": "creatinine-urine-spot",
+   "title": "Creatinine, Urine (Spot)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Creatinine, urine"
+   ]
+  },
+  {
+   "slug": "crp",
+   "title": "CRP",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "C-reactive protein (CRP)"
+   ]
+  },
+  {
+   "slug": "cucumber-allergy-ige",
+   "title": "Cucumber Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cucumber-specific IgE (f244)"
+   ]
+  },
+  {
+   "slug": "cultivated-rye-grass-pollen-allergy-ige",
+   "title": "Cultivated Rye Grass Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cultivated rye grass pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "cultivated-wheat-pollen-allergy-ige",
+   "title": "Cultivated Wheat Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Cultivated wheat pollen-specific IgE (g15)"
+   ]
+  },
+  {
+   "slug": "curvularia-lunata-allergy-ige",
+   "title": "Curvularia lunata Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Curvularia lunata-specific IgE (m16)"
+   ]
+  },
+  {
+   "slug": "dandelion-allergy-ige",
+   "title": "Dandelion Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Dandelion pollen-specific IgE (w8)"
+   ]
+  },
+  {
+   "slug": "date-fruit-allergy-ige",
+   "title": "Date (Fruit) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Date-specific IgE (f289)"
+   ]
+  },
+  {
+   "slug": "dermatophagoides-farinae-allergy-ige",
+   "title": "Dermatophagoides farinae Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "D. farinae-specific IgE (d2)"
+   ]
+  },
+  {
+   "slug": "dhea-sulfate",
+   "title": "DHEA Sulfate",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "DHEA sulfate (DHEA-S)"
+   ]
+  },
+  {
+   "slug": "dill-allergy-ige",
+   "title": "Dill Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Dill-specific IgE (f277)"
+   ]
+  },
+  {
+   "slug": "dog-dander-allergy-ige",
+   "title": "Dog Dander Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Dog dander-specific IgE (e5)"
+   ]
+  },
+  {
+   "slug": "dog-fennel-allergy-ige",
+   "title": "Dog Fennel Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Dog fennel pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "dog-serum-albumin-allergy-ige",
+   "title": "Dog Serum Albumin Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Dog serum albumin-specific IgE"
+   ]
+  },
+  {
+   "slug": "duck-feathers-allergy-ige",
+   "title": "Duck Feathers Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Duck feathers-specific IgE (e86)"
+   ]
+  },
+  {
+   "slug": "dust-mite-allergy-blomia-tropicalis-ige",
+   "title": "Dust Mite Allergy (Blomia tropicalis, IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Blomia tropicalis-specific IgE"
+   ]
+  },
+  {
+   "slug": "dust-mite-allergy-dermatophagoides-pteronyssinus-ige",
+   "title": "Dust Mite Allergy (Dermatophagoides pteronyssinus, IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "D. pteronyssinus-specific IgE (d1)"
+   ]
+  },
+  {
+   "slug": "egg-mix-yolk-white-allergy-ige",
+   "title": "Egg Mix (Yolk White) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Whole egg-specific IgE (f245)"
+   ]
+  },
+  {
+   "slug": "egg-white-allergy-ige",
+   "title": "Egg White Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Egg white-specific IgE (f1)"
+   ]
+  },
+  {
+   "slug": "egg-white-refl-allergy-ige",
+   "title": "Egg White (refl) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Egg White (refl) Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "egg-white-with-reflex-to-egg-component-panel-allergy-ige",
+   "title": "Egg White with Reflex to Egg Component Panel Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Egg White with Reflex to Egg Component Panel Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "egg-yolk-allergy-ige",
+   "title": "Egg Yolk Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Egg yolk-specific IgE (f75)"
+   ]
+  },
+  {
+   "slug": "egg-yolk-refl-allergy-ige",
+   "title": "Egg Yolk (refl) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Egg Yolk (refl) Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "eggplant-allergy-ige",
+   "title": "Eggplant Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Eggplant-specific IgE (f262)"
+   ]
+  },
+  {
+   "slug": "eldertree-allergy-ige",
+   "title": "Eldertree Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Elder pollen-specific IgE (t205)"
+   ]
+  },
+  {
+   "slug": "electrolyte-panel",
+   "title": "Electrolyte Panel",
+   "product_type": "panel",
+   "price_cents": 5000,
+   "markers": [
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)"
+   ]
+  },
+  {
+   "slug": "elm-pollen-allergy-ige",
+   "title": "Elm Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Elm pollen-specific IgE (t8)"
+   ]
+  },
+  {
+   "slug": "energy-nutrients-panel",
+   "title": "Energy & Nutrients Panel",
+   "product_type": "panel",
+   "price_cents": 31900,
+   "markers": [
+    "25-hydroxyvitamin D",
+    "Vitamin B12",
+    "Folate",
+    "Ferritin",
+    "Magnesium",
+    "Thyroid-stimulating hormone (TSH)"
+   ]
+  },
+  {
+   "slug": "english-plantain-allergy-ige",
+   "title": "English plantain Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "English plantain pollen-specific IgE (w9)"
+   ]
+  },
+  {
+   "slug": "epicoccum-purpurascens-allergy-ige",
+   "title": "Epicoccum purpurascens Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Epicoccum purpurascens-specific IgE"
+   ]
+  },
+  {
+   "slug": "essential-wellness-panel-mens",
+   "title": "Essential Wellness Panel (Men's)",
+   "product_type": "panel",
+   "price_cents": 22900,
+   "markers": [
+    "White blood cell count (WBC)",
+    "Red blood cell count (RBC)",
+    "Hemoglobin",
+    "Hematocrit",
+    "Mean corpuscular volume (MCV)",
+    "Mean corpuscular hemoglobin (MCH)",
+    "Mean corpuscular hemoglobin concentration (MCHC)",
+    "Red cell distribution width (RDW)",
+    "Platelet count",
+    "Mean platelet volume (MPV)",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils",
+    "Glucose",
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)",
+    "Calcium",
+    "Total protein",
+    "Albumin",
+    "Globulin (calculated)",
+    "Albumin/globulin (A/G) ratio",
+    "Bilirubin, total",
+    "Alkaline phosphatase (ALP)",
+    "Aspartate aminotransferase (AST)",
+    "Alanine aminotransferase (ALT)",
+    "Total cholesterol",
+    "HDL cholesterol",
+    "Triglycerides",
+    "VLDL cholesterol (calculated)",
+    "Color and appearance",
+    "Specific gravity",
+    "pH",
+    "Protein",
+    "Ketones",
+    "Bilirubin",
+    "Blood (occult)",
+    "Nitrite",
+    "Leukocyte esterase",
+    "Microscopic exam: white cells, red cells, epithelial cells",
+    "Microscopic exam: casts and crystals",
+    "Microscopic exam: bacteria and yeast",
+    "Glycated hemoglobin (HbA1c)",
+    "Prostate-specific antigen (PSA), total"
+   ]
+  },
+  {
+   "slug": "essential-wellness-panel-womens",
+   "title": "Essential Wellness Panel (Women's)",
+   "product_type": "panel",
+   "price_cents": 22900,
+   "markers": [
+    "White blood cell count (WBC)",
+    "Red blood cell count (RBC)",
+    "Hemoglobin",
+    "Hematocrit",
+    "Mean corpuscular volume (MCV)",
+    "Mean corpuscular hemoglobin (MCH)",
+    "Mean corpuscular hemoglobin concentration (MCHC)",
+    "Red cell distribution width (RDW)",
+    "Platelet count",
+    "Mean platelet volume (MPV)",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils",
+    "Glucose",
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)",
+    "Calcium",
+    "Total protein",
+    "Albumin",
+    "Globulin (calculated)",
+    "Albumin/globulin (A/G) ratio",
+    "Bilirubin, total",
+    "Alkaline phosphatase (ALP)",
+    "Aspartate aminotransferase (AST)",
+    "Alanine aminotransferase (ALT)",
+    "Total cholesterol",
+    "HDL cholesterol",
+    "Triglycerides",
+    "VLDL cholesterol (calculated)",
+    "Color and appearance",
+    "Specific gravity",
+    "pH",
+    "Protein",
+    "Ketones",
+    "Bilirubin",
+    "Blood (occult)",
+    "Nitrite",
+    "Leukocyte esterase",
+    "Microscopic exam: white cells, red cells, epithelial cells",
+    "Microscopic exam: casts and crystals",
+    "Microscopic exam: bacteria and yeast",
+    "Glycated hemoglobin (HbA1c)",
+    "Thyroid-stimulating hormone (TSH)"
+   ]
+  },
+  {
+   "slug": "estradiol",
+   "title": "Estradiol",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "Estradiol"
+   ]
+  },
+  {
+   "slug": "ethylene-oxide-allergy-ige",
+   "title": "Ethylene Oxide Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Ethylene oxide-specific IgE (k78)"
+   ]
+  },
+  {
+   "slug": "eucalyptus-allergy-ige",
+   "title": "Eucalyptus Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Eucalyptus pollen-specific IgE (t18)"
+   ]
+  },
+  {
+   "slug": "false-ragweed-allergy-ige",
+   "title": "False Ragweed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "False ragweed pollen-specific IgE (w4)"
+   ]
+  },
+  {
+   "slug": "ferret-epithelium-allergy-ige",
+   "title": "Ferret Epithelium Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Ferret epithelium-specific IgE"
+   ]
+  },
+  {
+   "slug": "ferritin",
+   "title": "Ferritin",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Ferritin"
+   ]
+  },
+  {
+   "slug": "ficus-species-allergy-ige",
+   "title": "Ficus Species Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Ficus (weeping fig)-specific IgE"
+   ]
+  },
+  {
+   "slug": "fig-ficus-carica-allergy-ige",
+   "title": "Fig (ficus Carica) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Fig-specific IgE (f328)"
+   ]
+  },
+  {
+   "slug": "finch-feathers-allergy-ige",
+   "title": "Finch Feathers Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Finch feathers-specific IgE"
+   ]
+  },
+  {
+   "slug": "fire-ant-venom-allergy-ige",
+   "title": "Fire Ant Venom Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Fire ant venom-specific IgE (i70)"
+   ]
+  },
+  {
+   "slug": "firebush-allergy-ige",
+   "title": "Firebush Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Firebush pollen-specific IgE (w17)"
+   ]
+  },
+  {
+   "slug": "flaxseed-allergy-ige",
+   "title": "Flaxseed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Flaxseed-specific IgE"
+   ]
+  },
+  {
+   "slug": "folate",
+   "title": "Folate",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "Folate"
+   ]
+  },
+  {
+   "slug": "food-panel-refl-allergy-ige",
+   "title": "Food Panel (refl) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 18000,
+   "markers": [
+    "Food Panel (refl) Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "formaldehyde-formalin-allergy-ige",
+   "title": "Formaldehyde/Formalin Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Formaldehyde-specific IgE (k80)"
+   ]
+  },
+  {
+   "slug": "free-t3",
+   "title": "Free T3",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Free triiodothyronine (free T3)"
+   ]
+  },
+  {
+   "slug": "fsh",
+   "title": "FSH",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "Follicle-stimulating hormone (FSH)"
+   ]
+  },
+  {
+   "slug": "free-t4",
+   "title": "Free T4",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Free thyroxine (free T4)"
+   ]
+  },
+  {
+   "slug": "fsh-plus-lh",
+   "title": "FSH + LH",
+   "product_type": "panel",
+   "price_cents": 6300,
+   "markers": [
+    "Follicle-stimulating hormone (FSH)",
+    "Luteinizing hormone (LH)"
+   ]
+  },
+  {
+   "slug": "fusarium-moniliforme-allergy-ige",
+   "title": "Fusarium moniliforme Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Fusarium moniliforme-specific IgE"
+   ]
+  },
+  {
+   "slug": "garlic-allergy-ige",
+   "title": "Garlic Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Garlic-specific IgE (f47)"
+   ]
+  },
+  {
+   "slug": "gelatin-bovine-allergy-ige",
+   "title": "Gelatin, Bovine Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Bovine gelatin-specific IgE (c74)"
+   ]
+  },
+  {
+   "slug": "gerbil-allergy-ige",
+   "title": "Gerbil Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Gerbil-specific IgE (e209)"
+   ]
+  },
+  {
+   "slug": "ggt",
+   "title": "GGT",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Gamma-glutamyl transferase (GGT)"
+   ]
+  },
+  {
+   "slug": "giant-ragweed-tall-allergy-ige",
+   "title": "Giant Ragweed (Tall) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Giant ragweed pollen-specific IgE (w3)"
+   ]
+  },
+  {
+   "slug": "ginger-allergy-ige",
+   "title": "Ginger Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Ginger-specific IgE (f270)"
+   ]
+  },
+  {
+   "slug": "glucose",
+   "title": "Glucose",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "Glucose"
+   ]
+  },
+  {
+   "slug": "gluten-allergy-ige",
+   "title": "Gluten Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Gluten-specific IgE (f79)"
+   ]
+  },
+  {
+   "slug": "goat-epithelia-allergy-ige",
+   "title": "Goat Epithelia Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Goat epithelia-specific IgE (e80)"
+   ]
+  },
+  {
+   "slug": "goat-milk-allergy-ige",
+   "title": "Goat Milk Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Goat milk-specific IgE (f300)"
+   ]
+  },
+  {
+   "slug": "glycyphagus-domesticus-allergy-ige",
+   "title": "Glycyphagus domesticus Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Glycyphagus-specific IgE"
+   ]
+  },
+  {
+   "slug": "goldenrod-allergy-ige",
+   "title": "Goldenrod Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Goldenrod pollen-specific IgE (w12)"
+   ]
+  },
+  {
+   "slug": "goose-feathers-allergy-ige",
+   "title": "Goose Feathers Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Goose feathers-specific IgE"
+   ]
+  },
+  {
+   "slug": "grape-allergy-ige",
+   "title": "Grape Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Grape-specific IgE (f259)"
+   ]
+  },
+  {
+   "slug": "gonorrhea-urine",
+   "title": "Gonorrhea, Urine",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "markers": [
+    "Neisseria gonorrhoeae RNA"
+   ]
+  },
+  {
+   "slug": "grapefruit-allergy-ige",
+   "title": "Grapefruit Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Grapefruit-specific IgE (f209)"
+   ]
+  },
+  {
+   "slug": "green-pepper-unripe-allergy-ige",
+   "title": "Green Pepper (Unripe) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Green pepper-specific IgE"
+   ]
+  },
+  {
+   "slug": "green-bean-allergy-ige",
+   "title": "Green Bean Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Green bean-specific IgE (f315)"
+   ]
+  },
+  {
+   "slug": "guar-bean-gum-allergy-ige",
+   "title": "Guar Bean Gum Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Guar gum-specific IgE"
+   ]
+  },
+  {
+   "slug": "guinea-pig-epithelia-allergy-ige",
+   "title": "Guinea Pig Epithelia Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Guinea pig epithelia-specific IgE"
+   ]
+  },
+  {
+   "slug": "gulf-flounder-allergy-ige",
+   "title": "Gulf Flounder Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Gulf flounder-specific IgE (f147)"
+   ]
+  },
+  {
+   "slug": "gum-arabic-allergy-ige",
+   "title": "Gum Arabic Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Gum arabic-specific IgE (f297)"
+   ]
+  },
+  {
+   "slug": "hackberry-allergy-ige",
+   "title": "Hackberry Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Hackberry pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "haddock-allergy-ige",
+   "title": "Haddock Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Haddock-specific IgE (f42)"
+   ]
+  },
+  {
+   "slug": "halibut-allergy-ige",
+   "title": "Halibut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Halibut-specific IgE (f303)"
+   ]
+  },
+  {
+   "slug": "hazel-tree-pollen-allergy-ige",
+   "title": "Hazel Tree Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Hazel pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "hamster-epithelia-allergy-ige",
+   "title": "Hamster Epithelia Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Hamster epithelia-specific IgE"
+   ]
+  },
+  {
+   "slug": "hazelnut-allergy-ige",
+   "title": "Hazelnut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Hazelnut-specific IgE (f17)"
+   ]
+  },
+  {
+   "slug": "hazelnut-allergy-ige-with-component-reflex",
+   "title": "Hazelnut Allergy (IgE) with Component Reflex",
+   "product_type": "panel",
+   "price_cents": 4300,
+   "markers": [
+    "Hazelnut-specific IgE (f17)",
+    "Cor a 1-specific IgE (f428)",
+    "Cor a 8-specific IgE (f425)",
+    "Cor a 9-specific IgE (f440)",
+    "Cor a 14-specific IgE (f439)"
+   ]
+  },
+  {
+   "slug": "hazelnut-component-panel",
+   "title": "Hazelnut Component Panel",
+   "product_type": "panel",
+   "price_cents": 11600,
+   "markers": [
+    "Cor a 1-specific IgE (f428)",
+    "Cor a 8-specific IgE (f425)",
+    "Cor a 9-specific IgE (f440)",
+    "Cor a 14-specific IgE (f439)"
+   ]
+  },
+  {
+   "slug": "hdl-cholesterol",
+   "title": "HDL Cholesterol",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "HDL cholesterol"
+   ]
+  },
+  {
+   "slug": "healthcare-student-panel",
+   "title": "Healthcare Student Panel",
+   "product_type": "panel",
+   "price_cents": 49900,
+   "markers": [
+    "Measles (rubeola) IgG",
+    "Mumps IgG",
+    "Rubella IgG",
+    "Varicella-zoster virus (chickenpox) IgG",
+    "Hepatitis B surface antibody (anti-HBs), qualitative",
+    "QuantiFERON-TB Gold Plus (interferon-gamma release assay)"
+   ]
+  },
+  {
+   "slug": "heart-health-panel",
+   "title": "Heart Health Panel",
+   "product_type": "panel",
+   "price_cents": 15900,
+   "markers": [
+    "Total cholesterol",
+    "HDL cholesterol",
+    "Triglycerides",
+    "VLDL cholesterol (calculated)",
+    "Apolipoprotein B (ApoB)",
+    "High-sensitivity C-reactive protein (hs-CRP)"
+   ]
+  },
+  {
+   "slug": "helminthosporium-halodes-allergy-ige",
+   "title": "Helminthosporium halodes Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Helminthosporium halodes-specific IgE (m8)"
+   ]
+  },
+  {
+   "slug": "hemoglobin-plus-hematocrit",
+   "title": "Hemoglobin + Hematocrit",
+   "product_type": "panel",
+   "price_cents": 2000,
+   "markers": [
+    "Hemoglobin",
+    "Hematocrit"
+   ]
+  },
+  {
+   "slug": "hemoglobin-a1c",
+   "title": "Hemoglobin A1c",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "Glycated hemoglobin (HbA1c)"
+   ]
+  },
+  {
+   "slug": "hepatitis-a-antibody-igm",
+   "title": "Hepatitis A Antibody (IgM)",
+   "product_type": "ala-carte",
+   "price_cents": 5300,
+   "markers": [
+    "Hepatitis A IgM antibody"
+   ]
+  },
+  {
+   "slug": "hepatitis-b-core-antibody-igm",
+   "title": "Hepatitis B Core Antibody (IgM)",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "Hepatitis B core antibody, IgM"
+   ]
+  },
+  {
+   "slug": "hepatitis-b-core-antibody-with-reflex",
+   "title": "Hepatitis B Core Antibody (with Reflex)",
+   "product_type": "panel",
+   "price_cents": 5600,
+   "markers": [
+    "Hepatitis B core antibody (anti-HBc), total",
+    "Hepatitis B core antibody, IgM (if total is reactive)"
+   ]
+  },
+  {
+   "slug": "hepatitis-b-surface-antigen-with-reflex-confirmation-allergy-ige",
+   "title": "Hepatitis B Surface Antigen with Reflex Confirmation",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "Hepatitis B Surface Antigen with Reflex Confirmation"
+   ]
+  },
+  {
+   "slug": "hepatitis-b-immunity-surface-antibody",
+   "title": "Hepatitis B Immunity (Surface Antibody)",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "Hepatitis B surface antibody (anti-HBs), qualitative"
+   ]
+  },
+  {
+   "slug": "hepatitis-c-test-with-confirmation",
+   "title": "Hepatitis C Test (with Confirmation)",
+   "product_type": "panel",
+   "price_cents": 5300,
+   "markers": [
+    "Hepatitis C antibody",
+    "Hepatitis C virus RNA (if antibody is reactive)"
+   ]
+  },
+  {
+   "slug": "herpes-type-1-hsv-1-antibody",
+   "title": "Herpes Type 1 (HSV-1) Antibody",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "markers": [
+    "Herpes simplex virus type 1 (HSV-1) IgG"
+   ]
+  },
+  {
+   "slug": "herring-allergy-ige",
+   "title": "Herring Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Herring-specific IgE (f205)"
+   ]
+  },
+  {
+   "slug": "herpes-type-2-hsv-2-antibody",
+   "title": "Herpes Type 2 (HSV-2) Antibody",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "markers": [
+    "Herpes simplex virus type 2 (HSV-2) IgG"
+   ]
+  },
+  {
+   "slug": "hickory-pecan-tree-pollen-allergy-ige",
+   "title": "Hickory/Pecan Tree Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Hickory and pecan pollen-specific IgE (t22)"
+   ]
+  },
+  {
+   "slug": "hickory-white-pollen-allergy-ige",
+   "title": "Hickory White Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "White hickory pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "homocysteine",
+   "title": "Homocysteine",
+   "product_type": "ala-carte",
+   "price_cents": 6600,
+   "markers": [
+    "Homocysteine"
+   ]
+  },
+  {
+   "slug": "hiv-test-4th-generation",
+   "title": "HIV Test (4th Generation)",
+   "product_type": "ala-carte",
+   "price_cents": 7600,
+   "markers": [
+    "HIV-1/2 antigen and antibodies (4th generation)"
+   ]
+  },
+  {
+   "slug": "honey-bee-venom-allergy-ige",
+   "title": "Honey Bee Venom Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Honey bee venom-specific IgE (i1)"
+   ]
+  },
+  {
+   "slug": "house-dust-greer-allergy-ige",
+   "title": "House Dust (Greer) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "House dust extract-specific IgE (h1)"
+   ]
+  },
+  {
+   "slug": "horse-dander-allergy-ige",
+   "title": "Horse Dander Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Horse dander-specific IgE (e3)"
+   ]
+  },
+  {
+   "slug": "house-dust-hollister-stier-allergy-ige",
+   "title": "House Dust (Hollister-Stier) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "House dust extract-specific IgE (h2)"
+   ]
+  },
+  {
+   "slug": "hs-crp",
+   "title": "hs-CRP",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "High-sensitivity C-reactive protein (hs-CRP)"
+   ]
+  },
+  {
+   "slug": "immunity-titer-panel",
+   "title": "Immunity Titer Panel",
+   "product_type": "panel",
+   "price_cents": 22900,
+   "markers": [
+    "Measles (rubeola) IgG",
+    "Mumps IgG",
+    "Rubella IgG",
+    "Varicella-zoster virus (chickenpox) IgG",
+    "Hepatitis B surface antibody (anti-HBs), qualitative"
+   ]
+  },
+  {
+   "slug": "indoor-panel-allergy-ige",
+   "title": "Indoor Panel Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 14700,
+   "markers": [
+    "Indoor Panel Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "insect-venom-panel-allergy-ige",
+   "title": "Insect Venom Panel Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 11600,
+   "markers": [
+    "Insect Venom Panel Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "insulin",
+   "title": "Insulin",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Insulin (fasting)"
+   ]
+  },
+  {
+   "slug": "insulin-resistance-check",
+   "title": "Blood Sugar & Insulin Panel",
+   "product_type": "panel",
+   "price_cents": 10900,
+   "markers": [
+    "Glycated hemoglobin (HbA1c)",
+    "Insulin (fasting)",
+    "Glucose"
+   ]
+  },
+  {
+   "slug": "insulin-human-allergy-ige",
+   "title": "Insulin, Human Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Human insulin-specific IgE (c73)"
+   ]
+  },
+  {
+   "slug": "iron-anemia-panel",
+   "title": "Iron & Anemia Panel",
+   "product_type": "panel",
+   "price_cents": 22900,
+   "markers": [
+    "Ferritin",
+    "Iron",
+    "Total iron-binding capacity (TIBC)",
+    "Transferrin saturation (calculated)",
+    "White blood cell count (WBC)",
+    "Red blood cell count (RBC)",
+    "Hemoglobin",
+    "Hematocrit",
+    "Mean corpuscular volume (MCV)",
+    "Mean corpuscular hemoglobin (MCH)",
+    "Mean corpuscular hemoglobin concentration (MCHC)",
+    "Red cell distribution width (RDW)",
+    "Platelet count",
+    "Mean platelet volume (MPV)",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils",
+    "Vitamin B12",
+    "Folate"
+   ]
+  },
+  {
+   "slug": "iron-check",
+   "title": "Iron Check",
+   "product_type": "panel",
+   "price_cents": 10900,
+   "markers": [
+    "Ferritin",
+    "Iron",
+    "Total iron-binding capacity (TIBC)",
+    "Transferrin saturation (calculated)"
+   ]
+  },
+  {
+   "slug": "iron-total",
+   "title": "Iron, Total",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Iron"
+   ]
+  },
+  {
+   "slug": "iron-plus-tibc",
+   "title": "Iron + TIBC",
+   "product_type": "panel",
+   "price_cents": 5000,
+   "markers": [
+    "Iron",
+    "Total iron-binding capacity (TIBC)",
+    "Transferrin saturation (calculated)"
+   ]
+  },
+  {
+   "slug": "isocyanate-hdi-allergy-ige",
+   "title": "Isocyanate HDI Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Isocyanate HDI-specific IgE (k77)"
+   ]
+  },
+  {
+   "slug": "isocyanate-mdi-allergy-ige",
+   "title": "Isocyanate MDI Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Isocyanate MDI-specific IgE (k76)"
+   ]
+  },
+  {
+   "slug": "ispaghula-psyllium-allergy-ige",
+   "title": "Ispaghula (Psyllium) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Psyllium-specific IgE (k72)"
+   ]
+  },
+  {
+   "slug": "isocyanate-tdi-allergy-ige",
+   "title": "Isocyanate TDI Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Isocyanate TDI-specific IgE (k75)"
+   ]
+  },
+  {
+   "slug": "italian-cypress-allergy-ige",
+   "title": "Italian Cypress Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Italian cypress pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "japanese-cedar-allergy-ige",
+   "title": "Japanese Cedar Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Japanese cedar pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "jack-mackerel-scad-allergy-ige",
+   "title": "Jack Mackerel/scad Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Jack mackerel-specific IgE"
+   ]
+  },
+  {
+   "slug": "johnson-grass-allergy-ige",
+   "title": "Johnson Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Johnson grass pollen-specific IgE (g10)"
+   ]
+  },
+  {
+   "slug": "june-grass-kentucky-blue-allergy-ige",
+   "title": "June Grass (Kentucky Blue) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "June grass pollen-specific IgE (g8)"
+   ]
+  },
+  {
+   "slug": "kiwi-allergy-ige",
+   "title": "Kiwi Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Kiwi-specific IgE (f84)"
+   ]
+  },
+  {
+   "slug": "lamb-s-quarters-goose-foot-allergy-ige",
+   "title": "Lamb's Quarters (Goose Foot) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lamb’s quarters pollen-specific IgE (w10)"
+   ]
+  },
+  {
+   "slug": "lamb-allergy-ige",
+   "title": "Lamb Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lamb-specific IgE (f88)"
+   ]
+  },
+  {
+   "slug": "latex-allergy-ige",
+   "title": "Latex Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Latex-specific IgE (k82)"
+   ]
+  },
+  {
+   "slug": "lemon-allergy-ige",
+   "title": "Lemon Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lemon-specific IgE (f208)"
+   ]
+  },
+  {
+   "slug": "lentils-allergy-ige",
+   "title": "Lentils Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lentil-specific IgE (f235)"
+   ]
+  },
+  {
+   "slug": "lettuce-allergy-ige",
+   "title": "Lettuce Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lettuce-specific IgE (f215)"
+   ]
+  },
+  {
+   "slug": "lh",
+   "title": "LH",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "Luteinizing hormone (LH)"
+   ]
+  },
+  {
+   "slug": "lima-bean-allergy-ige",
+   "title": "Lima Bean Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lima bean-specific IgE"
+   ]
+  },
+  {
+   "slug": "lime-allergy-ige",
+   "title": "Lime Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lime-specific IgE (f306)"
+   ]
+  },
+  {
+   "slug": "lipoprotein-fractionation-ion-mobility",
+   "title": "Lipoprotein Fractionation (Ion Mobility)",
+   "product_type": "panel",
+   "price_cents": 7600,
+   "markers": [
+    "LDL particle number",
+    "LDL small",
+    "LDL medium",
+    "HDL large",
+    "LDL pattern",
+    "LDL peak size"
+   ]
+  },
+  {
+   "slug": "liver-function-panel",
+   "title": "Liver Function Panel",
+   "product_type": "panel",
+   "price_cents": 11000,
+   "markers": [
+    "Total protein",
+    "Albumin",
+    "Globulin (calculated)",
+    "Albumin/globulin (A/G) ratio",
+    "Bilirubin, total",
+    "Bilirubin, direct",
+    "Bilirubin, indirect (calculated)",
+    "Alkaline phosphatase (ALP)",
+    "Aspartate aminotransferase (AST)",
+    "Alanine aminotransferase (ALT)"
+   ]
+  },
+  {
+   "slug": "lobster-allergy-ige",
+   "title": "Lobster Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lobster-specific IgE (f80)"
+   ]
+  },
+  {
+   "slug": "lobster-spiny-allergy-ige",
+   "title": "Lobster, Spiny Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Spiny lobster-specific IgE"
+   ]
+  },
+  {
+   "slug": "lupine-seed-allergy-ige",
+   "title": "Lupine Seed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lupine seed-specific IgE (f335)"
+   ]
+  },
+  {
+   "slug": "lysozyme-allergy-ige",
+   "title": "Lysozyme Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lysozyme-specific IgE"
+   ]
+  },
+  {
+   "slug": "macadamia-nut-allergy-ige",
+   "title": "Macadamia Nut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Macadamia nut-specific IgE"
+   ]
+  },
+  {
+   "slug": "mackerel-allergy-ige",
+   "title": "Mackerel Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mackerel-specific IgE (f206)"
+   ]
+  },
+  {
+   "slug": "magnesium",
+   "title": "Magnesium",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "Magnesium"
+   ]
+  },
+  {
+   "slug": "maize-corn-allergy-ige",
+   "title": "Maize/Corn Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Corn-specific IgE (f8)"
+   ]
+  },
+  {
+   "slug": "malt-allergy-ige",
+   "title": "Malt Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Malt-specific IgE (f90)"
+   ]
+  },
+  {
+   "slug": "mandarin-tangerine-allergy-ige",
+   "title": "Mandarin (Tangerine) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mandarin-specific IgE (f302)"
+   ]
+  },
+  {
+   "slug": "mango-fruit-allergy-ige",
+   "title": "Mango Fruit Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mango-specific IgE (f91)"
+   ]
+  },
+  {
+   "slug": "maple-box-elder-pollen-allergy-ige",
+   "title": "Maple (Box Elder) Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Box elder maple pollen-specific IgE (t1)"
+   ]
+  },
+  {
+   "slug": "meadow-fescue-allergy-ige",
+   "title": "Meadow Fescue Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Meadow fescue pollen-specific IgE (g4)"
+   ]
+  },
+  {
+   "slug": "meadow-foxtail-allergy-ige",
+   "title": "Meadow Foxtail Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Meadow foxtail pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "measles-immunity-igg",
+   "title": "Measles Immunity (IgG)",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "Measles (rubeola) IgG"
+   ]
+  },
+  {
+   "slug": "melaleuca-allergy-ige",
+   "title": "Melaleuca Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Melaleuca pollen-specific IgE (t21)"
+   ]
+  },
+  {
+   "slug": "mens-hormone-panel",
+   "title": "Men's Hormone Panel",
+   "product_type": "panel",
+   "price_cents": 49900,
+   "markers": [
+    "Testosterone, total",
+    "Testosterone, free",
+    "Estradiol",
+    "DHEA sulfate (DHEA-S)",
+    "Luteinizing hormone (LH)",
+    "Follicle-stimulating hormone (FSH)",
+    "Prolactin"
+   ]
+  },
+  {
+   "slug": "melons-allergy-ige",
+   "title": "Melons Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Melon-specific IgE (f87)"
+   ]
+  },
+  {
+   "slug": "mesquite-tree-pollen-allergy-ige",
+   "title": "Mesquite Tree Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mesquite pollen-specific IgE (t20)"
+   ]
+  },
+  {
+   "slug": "metabolic-glp-1-monitoring-panel",
+   "title": "Metabolic & GLP-1 Monitoring Panel",
+   "product_type": "panel",
+   "price_cents": 15900,
+   "markers": [
+    "Glycated hemoglobin (HbA1c)",
+    "Insulin (fasting)",
+    "Glucose",
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)",
+    "Calcium",
+    "Total protein",
+    "Albumin",
+    "Globulin (calculated)",
+    "Albumin/globulin (A/G) ratio",
+    "Bilirubin, total",
+    "Alkaline phosphatase (ALP)",
+    "Aspartate aminotransferase (AST)",
+    "Alanine aminotransferase (ALT)",
+    "Total cholesterol",
+    "HDL cholesterol",
+    "Triglycerides",
+    "VLDL cholesterol (calculated)"
+   ]
+  },
+  {
+   "slug": "mid-atlantic-regional-panel-dc-de-md-nc-va-wv-allergy-ige",
+   "title": "Mid-atlantic Regional Panel (dc, De, Md, Nc, Va, Wv) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 15000,
+   "markers": [
+    "Mid-atlantic Regional Panel (dc, De, Md, Nc, Va, Wv) Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "mint-mentha-piperita-allergy-ige",
+   "title": "Mint (Mentha piperita) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mint-specific IgE (f332)"
+   ]
+  },
+  {
+   "slug": "mosquito-allergy-ige",
+   "title": "Mosquito Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mosquito-specific IgE (i71)"
+   ]
+  },
+  {
+   "slug": "mountain-cedar-allergy-ige",
+   "title": "Mountain Cedar Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mountain cedar pollen-specific IgE (t6)"
+   ]
+  },
+  {
+   "slug": "mouse-allergy-ige",
+   "title": "Mouse Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mouse-specific IgE (e88)"
+   ]
+  },
+  {
+   "slug": "mouse-epithelia-allergy-ige",
+   "title": "Mouse Epithelia Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mouse epithelia-specific IgE (e71)"
+   ]
+  },
+  {
+   "slug": "mouse-serum-proteins-allergy-ige",
+   "title": "Mouse Serum Proteins Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mouse serum proteins-specific IgE (e76)"
+   ]
+  },
+  {
+   "slug": "mouse-urine-proteins-allergy-ige",
+   "title": "Mouse Urine Proteins Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mouse urine proteins-specific IgE"
+   ]
+  },
+  {
+   "slug": "mucor-racemosus-allergy-ige",
+   "title": "Mucor racemosus Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mucor racemosus-specific IgE (m4)"
+   ]
+  },
+  {
+   "slug": "mugwort-allergy-ige",
+   "title": "Mugwort Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mugwort pollen-specific IgE (w6)"
+   ]
+  },
+  {
+   "slug": "mumps-immunity-igg",
+   "title": "Mumps Immunity (IgG)",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "Mumps IgG"
+   ]
+  },
+  {
+   "slug": "mushroom-allergy-ige",
+   "title": "Mushroom Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mushroom-specific IgE (f212)"
+   ]
+  },
+  {
+   "slug": "mustard-allergy-ige",
+   "title": "Mustard Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Mustard-specific IgE (f89)"
+   ]
+  },
+  {
+   "slug": "nettle-allergy-ige",
+   "title": "Nettle Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Nettle pollen-specific IgE (w20)"
+   ]
+  },
+  {
+   "slug": "nutmeg-allergy-ige",
+   "title": "Nutmeg Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Nutmeg-specific IgE (f282)"
+   ]
+  },
+  {
+   "slug": "oak-pollen-allergy-ige",
+   "title": "Oak Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Oak pollen-specific IgE (t7)"
+   ]
+  },
+  {
+   "slug": "oat-grain-allergy-ige",
+   "title": "Oat (Grain) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Oat-specific IgE (f7)"
+   ]
+  },
+  {
+   "slug": "octopus-allergy-ige",
+   "title": "Octopus Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Octopus-specific IgE (f59)"
+   ]
+  },
+  {
+   "slug": "olive-tree-pollen-allergy-ige",
+   "title": "Olive Tree Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Olive tree pollen-specific IgE (t9)"
+   ]
+  },
+  {
+   "slug": "onion-allergy-ige",
+   "title": "Onion Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Onion-specific IgE (f48)"
+   ]
+  },
+  {
+   "slug": "orange-allergy-ige",
+   "title": "Orange Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Orange-specific IgE (f33)"
+   ]
+  },
+  {
+   "slug": "orchard-grass-cocksfoot-allergy-ige",
+   "title": "Orchard Grass (Cocksfoot) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Orchard grass pollen-specific IgE (g3)"
+   ]
+  },
+  {
+   "slug": "ovalbumin-allergy-ige",
+   "title": "Ovalbumin Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Ovalbumin-specific IgE (f232)"
+   ]
+  },
+  {
+   "slug": "oregano-allergy-ige",
+   "title": "Oregano Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Oregano-specific IgE (f283)"
+   ]
+  },
+  {
+   "slug": "ovomucoid-allergy-ige",
+   "title": "Ovomucoid Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Ovomucoid-specific IgE (f233)"
+   ]
+  },
+  {
+   "slug": "oxeye-daisy-allergy-ige",
+   "title": "Oxeye Daisy Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Oxeye daisy pollen-specific IgE (w7)"
+   ]
+  },
+  {
+   "slug": "oyster-allergy-ige",
+   "title": "Oyster Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Oyster-specific IgE (f290)"
+   ]
+  },
+  {
+   "slug": "pacific-squid-allergy-ige",
+   "title": "Pacific Squid Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pacific squid-specific IgE"
+   ]
+  },
+  {
+   "slug": "papaya-allergy-ige",
+   "title": "Papaya Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Papaya-specific IgE (f293)"
+   ]
+  },
+  {
+   "slug": "paper-wasp-allergy-ige",
+   "title": "Paper Wasp Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Paper wasp venom-specific IgE (i4)"
+   ]
+  },
+  {
+   "slug": "parrot-parakeet-droppings-allergy-ige",
+   "title": "Parrot/Parakeet Droppings Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Parrot droppings-specific IgE (e77)"
+   ]
+  },
+  {
+   "slug": "paprika-sweet-pepper-allergy-ige",
+   "title": "Paprika/sweet Pepper Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Paprika-specific IgE (f218)"
+   ]
+  },
+  {
+   "slug": "parrot-parakeet-feathers-allergy-ige",
+   "title": "Parrot/Parakeet Feathers Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Parrot feathers-specific IgE"
+   ]
+  },
+  {
+   "slug": "parsley-allergy-ige",
+   "title": "Parsley Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Parsley-specific IgE (f86)"
+   ]
+  },
+  {
+   "slug": "pea-allergy-ige",
+   "title": "Pea Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pea-specific IgE (f12)"
+   ]
+  },
+  {
+   "slug": "passion-fruit-allergy-ige",
+   "title": "Passion Fruit Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Passion fruit-specific IgE"
+   ]
+  },
+  {
+   "slug": "peach-allergy-ige",
+   "title": "Peach Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Peach-specific IgE (f95)"
+   ]
+  },
+  {
+   "slug": "peanut-allergy-ige",
+   "title": "Peanut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Peanut-specific IgE (f13)"
+   ]
+  },
+  {
+   "slug": "peanut-allergy-ige-with-component-reflex",
+   "title": "Peanut Allergy (IgE) with Component Reflex",
+   "product_type": "panel",
+   "price_cents": 4300,
+   "markers": [
+    "Peanut-specific IgE (f13)",
+    "Ara h 1-specific IgE (f422)",
+    "Ara h 2-specific IgE (f423)",
+    "Ara h 3-specific IgE (f424)",
+    "Ara h 6-specific IgE (f447)",
+    "Ara h 8-specific IgE (f352)",
+    "Ara h 9-specific IgE (f427)"
+   ]
+  },
+  {
+   "slug": "peanut-component-panel",
+   "title": "Peanut Component Panel",
+   "product_type": "panel",
+   "price_cents": 12300,
+   "markers": [
+    "Ara h 1-specific IgE (f422)",
+    "Ara h 2-specific IgE (f423)",
+    "Ara h 3-specific IgE (f424)",
+    "Ara h 6-specific IgE (f447)",
+    "Ara h 8-specific IgE (f352)",
+    "Ara h 9-specific IgE (f427)"
+   ]
+  },
+  {
+   "slug": "pear-allergy-ige",
+   "title": "Pear Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pear-specific IgE (f94)"
+   ]
+  },
+  {
+   "slug": "pecan-nut-allergy-ige",
+   "title": "Pecan Nut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pecan-specific IgE (f201)"
+   ]
+  },
+  {
+   "slug": "penicillium-glabrum-p-frequentans-allergy-ige",
+   "title": "Penicillium glabrum (P. frequentans) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Penicillium glabrum-specific IgE"
+   ]
+  },
+  {
+   "slug": "penicillin-allergy-panel-ige",
+   "title": "Penicillin Allergy Panel (IgE)",
+   "product_type": "panel",
+   "price_cents": 7000,
+   "markers": [
+    "Penicilloyl G-specific IgE (c1)",
+    "Penicilloyl V-specific IgE (c2)"
+   ]
+  },
+  {
+   "slug": "penicillium-notatum-allergy-ige",
+   "title": "Penicillium notatum Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Penicillium notatum-specific IgE (m1)"
+   ]
+  },
+  {
+   "slug": "penicilloyl-g-allergy-ige",
+   "title": "Penicilloyl G Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Penicilloyl G-specific IgE (c1)"
+   ]
+  },
+  {
+   "slug": "peppertree-pollen-allergy-ige",
+   "title": "Peppertree Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Peppertree pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "penicilloyl-v-allergy-ige",
+   "title": "Penicilloyl V Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Penicilloyl V-specific IgE (c2)"
+   ]
+  },
+  {
+   "slug": "perennial-rye-grass-pollen-allergy-ige",
+   "title": "Perennial Rye Grass Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Perennial rye grass pollen-specific IgE (g5)"
+   ]
+  },
+  {
+   "slug": "perimenopause-check",
+   "title": "Perimenopause Check",
+   "product_type": "panel",
+   "price_cents": 22900,
+   "markers": [
+    "Estradiol",
+    "Follicle-stimulating hormone (FSH)",
+    "Thyroid-stimulating hormone (TSH)"
+   ]
+  },
+  {
+   "slug": "persimmon-kaki-fruit-allergy-ige",
+   "title": "Persimmon (kaki Fruit) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Persimmon-specific IgE (f301)"
+   ]
+  },
+  {
+   "slug": "phoma-betae-allergy-ige",
+   "title": "Phoma betae Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Phoma betae-specific IgE (m13)"
+   ]
+  },
+  {
+   "slug": "phosphate",
+   "title": "Phosphate",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Phosphate (phosphorus)"
+   ]
+  },
+  {
+   "slug": "phthalic-anhydride-allergy-ige",
+   "title": "Phthalic Anhydride Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Phthalic anhydride-specific IgE"
+   ]
+  },
+  {
+   "slug": "pigeon-feathers-allergy-ige",
+   "title": "Pigeon Feathers Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pigeon feathers-specific IgE (e215)"
+   ]
+  },
+  {
+   "slug": "pine-allergy-ige",
+   "title": "Pine Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pine pollen-specific IgE (t213)"
+   ]
+  },
+  {
+   "slug": "pine-nut-allergy-ige",
+   "title": "Pine Nut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pine nut-specific IgE (f253)"
+   ]
+  },
+  {
+   "slug": "pineapple-allergy-ige",
+   "title": "Pineapple Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pineapple-specific IgE (f210)"
+   ]
+  },
+  {
+   "slug": "platelet-count",
+   "title": "Platelet Count",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Platelet count"
+   ]
+  },
+  {
+   "slug": "pistachio-allergy-ige",
+   "title": "Pistachio Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pistachio-specific IgE (f203)"
+   ]
+  },
+  {
+   "slug": "plum-allergy-ige",
+   "title": "Plum Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Plum-specific IgE (f255)"
+   ]
+  },
+  {
+   "slug": "poppy-seed-allergy-ige",
+   "title": "Poppy Seed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Poppy seed-specific IgE (f224)"
+   ]
+  },
+  {
+   "slug": "pork-allergy-ige",
+   "title": "Pork Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pork-specific IgE (f26)"
+   ]
+  },
+  {
+   "slug": "potassium",
+   "title": "Potassium",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Potassium"
+   ]
+  },
+  {
+   "slug": "potato-allergy-ige",
+   "title": "Potato Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Potato-specific IgE (f35)"
+   ]
+  },
+  {
+   "slug": "pregnancy-test-hcg-quantitative",
+   "title": "Pregnancy Test (hCG, Quantitative)",
+   "product_type": "ala-carte",
+   "price_cents": 4600,
+   "markers": [
+    "Human chorionic gonadotropin (hCG), quantitative"
+   ]
+  },
+  {
+   "slug": "privet-allergy-ige",
+   "title": "Privet Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Privet pollen-specific IgE (t210)"
+   ]
+  },
+  {
+   "slug": "progesterone",
+   "title": "Progesterone",
+   "product_type": "ala-carte",
+   "price_cents": 8000,
+   "markers": [
+    "Progesterone"
+   ]
+  },
+  {
+   "slug": "prolactin",
+   "title": "Prolactin",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "Prolactin"
+   ]
+  },
+  {
+   "slug": "prothrombin-time-pt-inr",
+   "title": "Prothrombin Time (PT/INR)",
+   "product_type": "panel",
+   "price_cents": 3300,
+   "markers": [
+    "Prothrombin time (PT)",
+    "International normalized ratio (INR)"
+   ]
+  },
+  {
+   "slug": "psa-prostate-specific-antigen",
+   "title": "PSA (Prostate-Specific Antigen)",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "Prostate-specific antigen (PSA), total"
+   ]
+  },
+  {
+   "slug": "pumpkin-allergy-ige",
+   "title": "Pumpkin Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pumpkin-specific IgE (f225)"
+   ]
+  },
+  {
+   "slug": "pumpkin-seed-allergy-ige",
+   "title": "Pumpkin Seed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Pumpkin seed-specific IgE"
+   ]
+  },
+  {
+   "slug": "queen-palm-allergy-ige",
+   "title": "Queen Palm Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Queen palm pollen-specific IgE (t72)"
+   ]
+  },
+  {
+   "slug": "quinoa-allergy-ige",
+   "title": "Quinoa Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Quinoa-specific IgE"
+   ]
+  },
+  {
+   "slug": "rabbit-dander-allergy-ige",
+   "title": "Rabbit Dander Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Rabbit-specific IgE"
+   ]
+  },
+  {
+   "slug": "rabbit-epithelium-allergy-ige",
+   "title": "Rabbit Epithelium Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Rabbit epithelium-specific IgE"
+   ]
+  },
+  {
+   "slug": "rape-seed-allergy-ige",
+   "title": "Rape Seed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Rapeseed-specific IgE"
+   ]
+  },
+  {
+   "slug": "rape-weed-allergy-ige",
+   "title": "Rape Weed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Rape weed pollen-specific IgE (w203)"
+   ]
+  },
+  {
+   "slug": "raspberry-allergy-ige",
+   "title": "Raspberry Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Raspberry-specific IgE"
+   ]
+  },
+  {
+   "slug": "rat-allergy-ige",
+   "title": "Rat Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Rat-specific IgE (e87)"
+   ]
+  },
+  {
+   "slug": "rat-epithelia-allergy-ige",
+   "title": "Rat Epithelia Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Rat epithelia-specific IgE (e73)"
+   ]
+  },
+  {
+   "slug": "red-cedar-allergy-ige",
+   "title": "Red Cedar Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Red cedar pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "red-kidney-bean-allergy-ige",
+   "title": "Red Kidney Bean Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Red kidney bean-specific IgE"
+   ]
+  },
+  {
+   "slug": "red-top-grass-allergy-ige",
+   "title": "Red Top Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Redtop grass pollen-specific IgE (g9)"
+   ]
+  },
+  {
+   "slug": "renal-function-panel",
+   "title": "Renal Function Panel",
+   "product_type": "panel",
+   "price_cents": 10100,
+   "markers": [
+    "Glucose",
+    "Blood urea nitrogen (BUN)",
+    "Creatinine",
+    "Estimated glomerular filtration rate (eGFR)",
+    "BUN/creatinine ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon dioxide (CO2, bicarbonate)",
+    "Calcium",
+    "Phosphate (phosphorus)",
+    "Albumin"
+   ]
+  },
+  {
+   "slug": "rh-type",
+   "title": "Rh Type",
+   "product_type": "ala-carte",
+   "price_cents": 3100,
+   "markers": [
+    "Rh factor (Rh type)"
+   ]
+  },
+  {
+   "slug": "rhizopus-nigricans-allergy-ige",
+   "title": "Rhizopus nigricans Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Rhizopus nigricans-specific IgE (m11)"
+   ]
+  },
+  {
+   "slug": "rice-allergy-ige",
+   "title": "Rice Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Rice-specific IgE (f9)"
+   ]
+  },
+  {
+   "slug": "rocky-mountain-states-panel-az-co-mt-nm-ut-wy-allergy-ige",
+   "title": "Rocky Mountain States Panel (az, Co, Mt, Nm, Ut, Wy) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 15000,
+   "markers": [
+    "Rocky Mountain States Panel (az, Co, Mt, Nm, Ut, Wy) Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "russian-thistle-allergy-ige",
+   "title": "Russian Thistle Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Russian thistle pollen-specific IgE (w11)"
+   ]
+  },
+  {
+   "slug": "rye-grain-allergy-ige",
+   "title": "Rye (Grain) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Rye-specific IgE (f5)"
+   ]
+  },
+  {
+   "slug": "salmon-allergy-ige",
+   "title": "Salmon Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Salmon-specific IgE (f41)"
+   ]
+  },
+  {
+   "slug": "sardine-pilchard-allergy-ige",
+   "title": "Sardine/pilchard Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sardine-specific IgE"
+   ]
+  },
+  {
+   "slug": "scale-saltbush-pollen-allergy-ige",
+   "title": "Scale (Saltbush) Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Saltbush pollen-specific IgE (w15)"
+   ]
+  },
+  {
+   "slug": "scallop-allergy-ige",
+   "title": "Scallop Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Scallop-specific IgE (f338)"
+   ]
+  },
+  {
+   "slug": "sed-rate-esr",
+   "title": "Sed Rate (ESR)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Erythrocyte sedimentation rate (ESR)"
+   ]
+  },
+  {
+   "slug": "sesame-seed-allergy-ige",
+   "title": "Sesame Seed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sesame-specific IgE (f10)"
+   ]
+  },
+  {
+   "slug": "sexual-health-panel",
+   "title": "Sexual Health Panel",
+   "product_type": "panel",
+   "price_cents": 11900,
+   "markers": [
+    "Chlamydia",
+    "Gonorrhea",
+    "Syphilis",
+    "HIV"
+   ]
+  },
+  {
+   "slug": "sexual-health-panel-expanded",
+   "title": "Sexual Health Panel, Expanded",
+   "product_type": "panel",
+   "price_cents": 18900,
+   "markers": [
+    "Chlamydia",
+    "Gonorrhea",
+    "Trichomoniasis",
+    "Syphilis",
+    "HIV",
+    "Hepatitis B",
+    "Hepatitis C"
+   ]
+  },
+  {
+   "slug": "sheep-epithelia-allergy-ige",
+   "title": "Sheep Epithelia Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sheep epithelia-specific IgE (e81)"
+   ]
+  },
+  {
+   "slug": "sheep-milk-allergy-ige",
+   "title": "Sheep Milk Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sheep milk-specific IgE"
+   ]
+  },
+  {
+   "slug": "sheep-sorrel-allergy-ige",
+   "title": "Sheep Sorrel Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sheep sorrel pollen-specific IgE (w18)"
+   ]
+  },
+  {
+   "slug": "shrimp-allergy-ige",
+   "title": "Shrimp Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Shrimp-specific IgE (f24)"
+   ]
+  },
+  {
+   "slug": "snail-allergy-ige",
+   "title": "Snail Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Snail-specific IgE (f314)"
+   ]
+  },
+  {
+   "slug": "sodium",
+   "title": "Sodium",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sodium"
+   ]
+  },
+  {
+   "slug": "southern-plains-panel-ar-ok-tx-allergy-ige",
+   "title": "Southern Plains Panel (ar, Ok, Tx) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 15000,
+   "markers": [
+    "Southern Plains Panel (ar, Ok, Tx) Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "sole-allergy-ige",
+   "title": "Sole Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sole-specific IgE"
+   ]
+  },
+  {
+   "slug": "southern-regional-panel-al-fl-ga-la-ms-sc-allergy-ige",
+   "title": "Southern Regional Panel (al, Fl, Ga, La, Ms, Sc) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 15000,
+   "markers": [
+    "Southern Regional Panel (al, Fl, Ga, La, Ms, Sc) Allergy (IgE)"
+   ]
+  },
+  {
+   "slug": "soybean-allergy-ige",
+   "title": "Soybean Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Soybean-specific IgE (f14)"
+   ]
+  },
+  {
+   "slug": "spruce-allergy-ige",
+   "title": "Spruce Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Spruce pollen-specific IgE (t201)"
+   ]
+  },
+  {
+   "slug": "spinach-allergy-ige",
+   "title": "Spinach Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Spinach-specific IgE (f214)"
+   ]
+  },
+  {
+   "slug": "squid-allergy-ige",
+   "title": "Squid Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Squid-specific IgE (f258)"
+   ]
+  },
+  {
+   "slug": "stachybotrys-chartarum-atra-allergy-ige",
+   "title": "Stachybotrys chartarum/atra Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Stachybotrys chartarum-specific IgE"
+   ]
+  },
+  {
+   "slug": "stemphylium-botryosum-allergy-ige",
+   "title": "Stemphylium botryosum Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Stemphylium botryosum-specific IgE (m10)"
+   ]
+  },
+  {
+   "slug": "staphylococcal-enterotoxin-a-ige",
+   "title": "Staphylococcal Enterotoxin A (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Staphylococcal enterotoxin A-specific IgE (m80)"
+   ]
+  },
+  {
+   "slug": "storage-mite-allergy-ige",
+   "title": "Storage Mite Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Lepidoglyphus-specific IgE (d71)"
+   ]
+  },
+  {
+   "slug": "strawberry-allergy-ige",
+   "title": "Strawberry Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Strawberry-specific IgE (f44)"
+   ]
+  },
+  {
+   "slug": "sugar-beet-seed-allergy-ige",
+   "title": "Sugar-beet Seed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sugar-beet seed-specific IgE"
+   ]
+  },
+  {
+   "slug": "sunflower-pollen-allergy-ige",
+   "title": "Sunflower Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sunflower pollen-specific IgE (w204)"
+   ]
+  },
+  {
+   "slug": "sunflower-seed-allergy-ige",
+   "title": "Sunflower Seed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sunflower seed-specific IgE"
+   ]
+  },
+  {
+   "slug": "sweet-chestnut-food-allergy-ige",
+   "title": "Sweet Chestnut (Food) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sweet chestnut-specific IgE (f299)"
+   ]
+  },
+  {
+   "slug": "sweet-potato-allergy-ige",
+   "title": "Sweet Potato Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sweet potato-specific IgE (f54)"
+   ]
+  },
+  {
+   "slug": "sweet-gum-allergy-ige",
+   "title": "Sweet Gum Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sweet gum pollen-specific IgE (t211)"
+   ]
+  },
+  {
+   "slug": "sweet-vernal-grass-allergy-ige",
+   "title": "Sweet Vernal Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sweet vernal grass pollen-specific IgE (g1)"
+   ]
+  },
+  {
+   "slug": "swine-epithelia-allergy-ige",
+   "title": "Swine Epithelia Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Swine epithelia-specific IgE (e83)"
+   ]
+  },
+  {
+   "slug": "swordfish-allergy-ige",
+   "title": "Swordfish Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Swordfish-specific IgE (f312)"
+   ]
+  },
+  {
+   "slug": "sycamore-pollen-allergy-ige",
+   "title": "Sycamore Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Sycamore pollen-specific IgE (t11)"
+   ]
+  },
+  {
+   "slug": "syphilis-test-rpr-with-confirmation",
+   "title": "Syphilis Test (RPR with Confirmation)",
+   "product_type": "panel",
+   "price_cents": 4300,
+   "markers": [
+    "Rapid plasma reagin (RPR)",
+    "Treponema pallidum antibodies (if RPR is reactive)"
+   ]
+  },
+  {
+   "slug": "t-spot-tb-test",
+   "title": "T-SPOT TB Test",
+   "product_type": "ala-carte",
+   "price_cents": 14000,
+   "markers": [
+    "T-SPOT.TB (interferon-gamma release assay)"
+   ]
+  },
+  {
+   "slug": "tarragon-allergy-ige",
+   "title": "Tarragon Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Tarragon-specific IgE (f272)"
+   ]
+  },
+  {
+   "slug": "tea-allergy-ige",
+   "title": "Tea Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Tea-specific IgE (f222)"
+   ]
+  },
+  {
+   "slug": "testosterone-free-dialysis-plus-total",
+   "title": "Testosterone, Free (Dialysis) + Total",
+   "product_type": "panel",
+   "price_cents": 11000,
+   "markers": [
+    "Testosterone, total",
+    "Testosterone, free"
+   ]
+  },
+  {
+   "slug": "testosterone-panel",
+   "title": "Testosterone Panel",
+   "product_type": "panel",
+   "price_cents": 31900,
+   "markers": [
+    "Testosterone, total",
+    "Testosterone, free",
+    "Estradiol",
+    "Luteinizing hormone (LH)"
+   ]
+  },
+  {
+   "slug": "thyme-allergy-ige",
+   "title": "Thyme Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Thyme-specific IgE (f273)"
+   ]
+  },
+  {
+   "slug": "thyroglobulin-antibody",
+   "title": "Thyroglobulin Antibody",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "Thyroglobulin antibodies"
+   ]
+  },
+  {
+   "slug": "thyroid-panel",
+   "title": "Thyroid Panel",
+   "product_type": "panel",
+   "price_cents": 22900,
+   "markers": [
+    "Thyroid-stimulating hormone (TSH)",
+    "Free thyroxine (free T4)",
+    "Free triiodothyronine (free T3)",
+    "Thyroid peroxidase (TPO) antibodies"
+   ]
+  },
+  {
+   "slug": "thyroid-peroxidase-tpo-antibody",
+   "title": "Thyroid Peroxidase (TPO) Antibody",
+   "product_type": "ala-carte",
+   "price_cents": 5600,
+   "markers": [
+    "Thyroid peroxidase (TPO) antibodies"
+   ]
+  },
+  {
+   "slug": "timothy-grass-allergy-ige",
+   "title": "Timothy Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Timothy grass pollen-specific IgE (g6)"
+   ]
+  },
+  {
+   "slug": "tomato-allergy-ige",
+   "title": "Tomato Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Tomato-specific IgE (f25)"
+   ]
+  },
+  {
+   "slug": "total-cholesterol",
+   "title": "Total Cholesterol",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "Total cholesterol"
+   ]
+  },
+  {
+   "slug": "total-protein",
+   "title": "Total Protein",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Total protein"
+   ]
+  },
+  {
+   "slug": "total-protein-plus-albumin",
+   "title": "Total Protein + Albumin",
+   "product_type": "panel",
+   "price_cents": 5000,
+   "markers": [
+    "Total protein",
+    "Albumin",
+    "Globulin (calculated)",
+    "Albumin/globulin (A/G) ratio"
+   ]
+  },
+  {
+   "slug": "total-t3",
+   "title": "Total T3",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Total T3"
+   ]
+  },
+  {
+   "slug": "total-t4",
+   "title": "Total T4",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Total T4"
+   ]
+  },
+  {
+   "slug": "total-testosterone-lc-ms",
+   "title": "Total Testosterone (LC/MS)",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "Testosterone, total"
+   ]
+  },
+  {
+   "slug": "tree-allergy-panel-region-4",
+   "title": "Tree Allergy Panel (Region 4)",
+   "product_type": "panel",
+   "price_cents": 14700,
+   "markers": [
+    "Cottonwood pollen-specific IgE (t14)",
+    "Elm pollen-specific IgE (t8)",
+    "Hickory and pecan pollen-specific IgE (t22)",
+    "Box elder maple pollen-specific IgE (t1)",
+    "Walnut tree pollen-specific IgE (t10)"
+   ]
+  },
+  {
+   "slug": "trichoderma-viride-allergy-ige",
+   "title": "Trichoderma viride Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Trichoderma viride-specific IgE (m15)"
+   ]
+  },
+  {
+   "slug": "trichomoniasis-urine",
+   "title": "Trichomoniasis, Urine",
+   "product_type": "ala-carte",
+   "price_cents": 11100,
+   "markers": [
+    "Trichomonas vaginalis RNA (male urine)"
+   ]
+  },
+  {
+   "slug": "trichophyton-mentagrophytes-allergy-ige",
+   "title": "Trichophyton mentagrophytes Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Trichophyton mentagrophytes-specific IgE"
+   ]
+  },
+  {
+   "slug": "trichophyton-rubrum-allergy-ige",
+   "title": "Trichophyton rubrum Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Trichophyton rubrum-specific IgE (m205)"
+   ]
+  },
+  {
+   "slug": "triglycerides",
+   "title": "Triglycerides",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "Triglycerides"
+   ]
+  },
+  {
+   "slug": "trout-allergy-ige",
+   "title": "Trout Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Trout-specific IgE (f204)"
+   ]
+  },
+  {
+   "slug": "tsh",
+   "title": "TSH",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Thyroid-stimulating hormone (TSH)"
+   ]
+  },
+  {
+   "slug": "tsh-pregnancy",
+   "title": "TSH (Pregnancy)",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Thyroid-stimulating hormone (TSH), pregnancy"
+   ]
+  },
+  {
+   "slug": "tsh-with-reflex-to-free-t4",
+   "title": "TSH with Reflex to Free T4",
+   "product_type": "panel",
+   "price_cents": 4000,
+   "markers": [
+    "Thyroid-stimulating hormone (TSH)",
+    "Free thyroxine (free T4), if TSH is out of range"
+   ]
+  },
+  {
+   "slug": "tuberculosis-blood-test-quantiferon",
+   "title": "Tuberculosis Blood Test (QuantiFERON)",
+   "product_type": "ala-carte",
+   "price_cents": 14000,
+   "markers": [
+    "QuantiFERON-TB Gold Plus (interferon-gamma release assay)"
+   ]
+  },
+  {
+   "slug": "tuna-allergy-ige",
+   "title": "Tuna Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Tuna-specific IgE (f40)"
+   ]
+  },
+  {
+   "slug": "turkey-feathers-allergy-ige",
+   "title": "Turkey Feathers Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Turkey feathers-specific IgE"
+   ]
+  },
+  {
+   "slug": "turkey-meat-allergy-ige",
+   "title": "Turkey Meat Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Turkey-specific IgE (f284)"
+   ]
+  },
+  {
+   "slug": "tyrophagus-putrescentiae-allergy-ige",
+   "title": "Tyrophagus putrescentiae Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Tyrophagus-specific IgE"
+   ]
+  },
+  {
+   "slug": "uric-acid",
+   "title": "Uric Acid",
+   "product_type": "ala-carte",
+   "price_cents": 3300,
+   "markers": [
+    "Uric acid"
+   ]
+  },
+  {
+   "slug": "urinalysis-complete",
+   "title": "Urinalysis (Complete)",
+   "product_type": "panel",
+   "price_cents": 3100,
+   "markers": [
+    "Color and appearance",
+    "Specific gravity",
+    "pH",
+    "Protein",
+    "Glucose",
+    "Ketones",
+    "Bilirubin",
+    "Blood (occult)",
+    "Nitrite",
+    "Leukocyte esterase",
+    "Microscopic exam: white cells, red cells, epithelial cells",
+    "Microscopic exam: casts and crystals",
+    "Microscopic exam: bacteria and yeast"
+   ]
+  },
+  {
+   "slug": "urinalysis-microscopic-only",
+   "title": "Urinalysis (Microscopic Only)",
+   "product_type": "panel",
+   "price_cents": 4300,
+   "markers": [
+    "Microscopic exam: white cells, red cells, epithelial cells",
+    "Microscopic exam: casts and crystals",
+    "Microscopic exam: bacteria and yeast"
+   ]
+  },
+  {
+   "slug": "urinalysis-with-reflex-to-culture",
+   "title": "Urinalysis with Reflex to Culture",
+   "product_type": "panel",
+   "price_cents": 8000,
+   "markers": [
+    "Color and appearance",
+    "Specific gravity",
+    "pH",
+    "Protein",
+    "Glucose",
+    "Ketones",
+    "Bilirubin",
+    "Blood (occult)",
+    "Nitrite",
+    "Leukocyte esterase",
+    "Microscopic exam: white cells, red cells, epithelial cells",
+    "Microscopic exam: casts and crystals",
+    "Microscopic exam: bacteria and yeast",
+    "Urine culture (if urinalysis meets set criteria)"
+   ]
+  },
+  {
+   "slug": "urine-culture",
+   "title": "Urine Culture",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "markers": [
+    "Urine culture"
+   ]
+  },
+  {
+   "slug": "urine-microalbumin-spot",
+   "title": "Urine Microalbumin (Spot)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Albumin, urine (microalbumin)"
+   ]
+  },
+  {
+   "slug": "vanilla-allergy-ige",
+   "title": "Vanilla Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Vanilla-specific IgE (f234)"
+   ]
+  },
+  {
+   "slug": "velvet-grass-allergy-ige",
+   "title": "Velvet Grass Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Velvet grass pollen-specific IgE (g13)"
+   ]
+  },
+  {
+   "slug": "virginia-live-oak-allergy-ige",
+   "title": "Virginia Live Oak Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Virginia live oak pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "vitamin-b12",
+   "title": "Vitamin B12",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Vitamin B12"
+   ]
+  },
+  {
+   "slug": "vitamin-d-25-oh-total",
+   "title": "Vitamin D (25-OH, Total)",
+   "product_type": "ala-carte",
+   "price_cents": 6600,
+   "markers": [
+    "25-hydroxyvitamin D"
+   ]
+  },
+  {
+   "slug": "vldl-cholesterol",
+   "title": "VLDL Cholesterol",
+   "product_type": "panel",
+   "price_cents": 3000,
+   "markers": [
+    "Triglycerides",
+    "VLDL cholesterol (calculated)"
+   ]
+  },
+  {
+   "slug": "wall-pellitory-parietaria-judaica-allergy-ige",
+   "title": "Wall Pellitory (Parietaria judaica) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Parietaria judaica pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "wall-pellitory-parietaria-officinalis-allergy-ige",
+   "title": "Wall Pellitory (Parietaria officinalis) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Parietaria officinalis pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "walnut-allergy-ige",
+   "title": "Walnut Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Walnut-specific IgE (f256)"
+   ]
+  },
+  {
+   "slug": "walnut-allergy-ige-with-component-reflex",
+   "title": "Walnut Allergy (IgE) with Component Reflex",
+   "product_type": "panel",
+   "price_cents": 4300,
+   "markers": [
+    "Walnut-specific IgE (f256)",
+    "Jug r 1-specific IgE (f441)",
+    "Jug r 3-specific IgE (f442)"
+   ]
+  },
+  {
+   "slug": "walnut-component-panel",
+   "title": "Walnut Component Panel",
+   "product_type": "panel",
+   "price_cents": 7000,
+   "markers": [
+    "Jug r 1-specific IgE (f441)",
+    "Jug r 3-specific IgE (f442)"
+   ]
+  },
+  {
+   "slug": "walnut-tree-pollen-allergy-ige",
+   "title": "Walnut Tree Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Walnut tree pollen-specific IgE (t10)"
+   ]
+  },
+  {
+   "slug": "watermelon-allergy-ige",
+   "title": "Watermelon Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Watermelon-specific IgE"
+   ]
+  },
+  {
+   "slug": "western-ragweed-allergy-ige",
+   "title": "Western Ragweed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Western ragweed pollen-specific IgE (w2)"
+   ]
+  },
+  {
+   "slug": "wheat-grain-allergy-ige",
+   "title": "Wheat (Grain) Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Wheat-specific IgE (f4)"
+   ]
+  },
+  {
+   "slug": "whey-allergy-ige",
+   "title": "Whey Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Whey-specific IgE (f236)"
+   ]
+  },
+  {
+   "slug": "white-ash-pollen-allergy-ige",
+   "title": "White Ash Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "White ash pollen-specific IgE (t15)"
+   ]
+  },
+  {
+   "slug": "white-bean-allergy-ige",
+   "title": "White Bean Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "White bean-specific IgE (f15)"
+   ]
+  },
+  {
+   "slug": "white-blood-cell-count-with-differential",
+   "title": "White Blood Cell Count with Differential",
+   "product_type": "panel",
+   "price_cents": 2000,
+   "markers": [
+    "White blood cell count (WBC)",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils"
+   ]
+  },
+  {
+   "slug": "white-faced-hornet-venom-allergy-ige",
+   "title": "White-Faced Hornet Venom Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "White-faced hornet venom-specific IgE (i2)"
+   ]
+  },
+  {
+   "slug": "white-mulberry-pollen-allergy-ige",
+   "title": "White Mulberry Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "White mulberry pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "white-pine-pollen-allergy-ige",
+   "title": "White Pine Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "White pine pollen-specific IgE (t16)"
+   ]
+  },
+  {
+   "slug": "wild-rye-grass-pollen-allergy-ige",
+   "title": "Wild Rye Grass Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Wild rye grass pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "willow-pollen-allergy-ige",
+   "title": "Willow Pollen Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Willow pollen-specific IgE (t12)"
+   ]
+  },
+  {
+   "slug": "womens-hormone-panel",
+   "title": "Women's Hormone Panel",
+   "product_type": "panel",
+   "price_cents": 49900,
+   "markers": [
+    "Estradiol",
+    "Progesterone",
+    "Follicle-stimulating hormone (FSH)",
+    "Luteinizing hormone (LH)",
+    "DHEA sulfate (DHEA-S)",
+    "Testosterone, total",
+    "Thyroid-stimulating hormone (TSH)",
+    "Prolactin"
+   ]
+  },
+  {
+   "slug": "wormwood-allergy-ige",
+   "title": "Wormwood Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Wormwood pollen-specific IgE (w5)"
+   ]
+  },
+  {
+   "slug": "yellow-dock-weed-allergy-ige",
+   "title": "Yellow Dock Weed Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Yellow dock pollen-specific IgE"
+   ]
+  },
+  {
+   "slug": "yellow-hornet-venom-allergy-ige",
+   "title": "Yellow Hornet Venom Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Yellow hornet venom-specific IgE (i5)"
+   ]
+  },
+  {
+   "slug": "yellow-jacket-allergy-ige",
+   "title": "Yellow Jacket Allergy (IgE)",
+   "product_type": "ala-carte",
+   "price_cents": 4300,
+   "markers": [
+    "Yellow jacket venom-specific IgE (i3)"
+   ]
+  }
+ ]
 }

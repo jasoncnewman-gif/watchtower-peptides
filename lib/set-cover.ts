@@ -6,6 +6,17 @@ export interface CoverProduct {
   biomarkerIds: string[]
   /** Every raw marker name this product reports, including ones we don't track as canonical biomarkers. */
   rawMarkerNames: string[]
+  /**
+   * Products that can't share one order (e.g. Goodlabs' separate Quest / Labcorp /
+   * BioReference / At-home catalogs — an order goes to one lab). A cart only ever
+   * combines products with the same group; ungrouped products form one group.
+   */
+  group?: string
+  /**
+   * Add-ons: ids of the base products (a membership or any plan) one of which must be in
+   * any cart containing this product. If none is, the cheapest is added.
+   */
+  requiresAnyOf?: string[]
 }
 
 export type SetCoverMode = 'targeted' | 'value'
@@ -20,6 +31,8 @@ export interface SetCoverResult {
   totalCents: number
   coveredBiomarkerIds: string[]
   missingBiomarkerIds: string[]
+  /** Set by groupedSetCover when products carry groups: the one group this cart uses. */
+  group?: string
 }
 
 /**
@@ -44,13 +57,22 @@ export interface SetCoverResult {
 export function greedySetCover(
   targetBiomarkerIds: string[],
   products: CoverProduct[],
-  mode: SetCoverMode = 'targeted'
+  mode: SetCoverMode = 'targeted',
+  preselected: CoverProduct[] = []
 ): SetCoverResult {
   const remaining = new Set(targetBiomarkerIds)
   const acquiredRawNames = new Set<string>()
   const selected: CoverSelection[] = []
   let totalCents = 0
-  const candidates = [...products]
+  // Products forced into the cart up front (e.g. a membership an add-on requires).
+  for (const p of preselected) {
+    selected.push({ product: p, newMarkersCovered: p.biomarkerIds.filter((id) => remaining.has(id)) })
+    totalCents += p.priceCents
+    for (const id of p.biomarkerIds) remaining.delete(id)
+    for (const r of p.rawMarkerNames) acquiredRawNames.add(r)
+  }
+  const preselectedIds = new Set(preselected.map((p) => p.id))
+  const candidates = products.filter((p) => !preselectedIds.has(p.id))
 
   while (remaining.size > 0) {
     let best: { product: CoverProduct; newMarkers: string[]; newRawCount: number; costPerMarker: number } | null = null
@@ -168,4 +190,60 @@ export function greedySetCover(
     coveredBiomarkerIds: targetBiomarkerIds.filter((id) => !remaining.has(id)),
     missingBiomarkerIds: [...remaining],
   }
+}
+
+/**
+ * Runs greedySetCover separately within each product group and returns the best
+ * single-group cart: most target markers covered, then lowest total. With no groups
+ * (every product ungrouped) this is exactly greedySetCover.
+ */
+export function groupedSetCover(
+  targetBiomarkerIds: string[],
+  products: CoverProduct[],
+  mode: SetCoverMode = 'targeted'
+): SetCoverResult {
+  const groups = new Map<string | undefined, CoverProduct[]>()
+  for (const p of products) {
+    const list = groups.get(p.group) ?? []
+    list.push(p)
+    groups.set(p.group, list)
+  }
+  if (groups.size <= 1) return withRequirements(targetBiomarkerIds, products, mode)
+
+  let best: SetCoverResult | null = null
+  for (const [group, list] of groups) {
+    const r = { ...withRequirements(targetBiomarkerIds, list, mode), group }
+    if (
+      !best ||
+      r.coveredBiomarkerIds.length > best.coveredBiomarkerIds.length ||
+      (r.coveredBiomarkerIds.length === best.coveredBiomarkerIds.length && r.totalCents < best.totalCents)
+    ) best = r
+  }
+  return best!
+}
+
+/**
+ * greedySetCover, but if the cart picks an add-on whose base product (membership or
+ * plan, `requiresAnyOf`) isn't in it, re-solve with the cheapest base placed in the cart
+ * first -- so the base's own markers count and the total is what you'd actually pay.
+ */
+function withRequirements(targetBiomarkerIds: string[], products: CoverProduct[], mode: SetCoverMode): SetCoverResult {
+  const byId = new Map(products.map((p) => [p.id, p]))
+  let forced: CoverProduct[] = []
+  let r = greedySetCover(targetBiomarkerIds, products, mode)
+  for (let i = 0; i < 3; i++) {
+    const ids = new Set(r.selected.map((s) => s.product.id))
+    const unmet = r.selected.find(
+      (s) => s.product.requiresAnyOf?.length && !s.product.requiresAnyOf.some((id) => ids.has(id))
+    )
+    if (!unmet) break
+    const cheapestBase = unmet.product.requiresAnyOf!
+      .map((id) => byId.get(id))
+      .filter((p): p is CoverProduct => !!p)
+      .sort((a, b) => a.priceCents - b.priceCents)[0]
+    if (!cheapestBase) break
+    forced = [...forced, cheapestBase]
+    r = greedySetCover(targetBiomarkerIds, products, mode, forced)
+  }
+  return r
 }

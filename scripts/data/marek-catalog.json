@@ -1,479 +1,5839 @@
 {
-  "vendor_slug": "marek-diagnostics",
-  "source_notes": "Extracted from marekdiagnostics.com product pages + collections/all listing + sitemap_products_1.xml, 2026-07-13. Excluded: Marek Diagnostics Gift Card (all denominations), 'Comprehensive Panel + Lab Review GIFT' (digital gift-card wrapper around the Comprehensive panel, not a real orderable test), Venipuncture Lab Draw Fee (service fee), and 6 apparel items (Flannel - Black & Grey, Marek Health Original Tee, MH Trucker Hat, Never Settle Tee, Seek Growth Hoodie, University Crew). Prices are the current sale price where a sale price exists. product_type classification: 'panel' = the vendor's named multi-marker packages/bundles marketed as a discrete panel purchase; 'ala-carte' = single-marker tests AND small 2-3 marker combo tests ordered as one SKU (e.g. 'LH & FSH', 'ADMA & SDMA') which are priced/sold as a la carte add-ons rather than marketed panels. This classification boundary is a judgment call - see report to parent for the borderline cases (OmegaCheck, Heavy Metal Testing, CBC/CMP/Lipid Panel/Iron Panel sold individually).",
-  "products": [
-    {
-      "title": "Base Lab Panel",
-      "slug": "basic-male-panel-package",
-      "product_type": "panel",
-      "price_cents": 25000,
-      "markers": [
-        "Total Testosterone (ECLIA)", "Free Testosterone (Calc)", "Sex-Hormone Binding Globulin", "Estradiol, Standard (ECLIA)",
-        "Luteinizing Hormone", "Follicle Stimulating Hormone", "Progesterone (Female Only)", "Hba1c", "Fasting Insulin",
-        "Thyroid Stimulating Hormone", "Free T4", "Total Cholesterol", "HDL Cholesterol", "LDL Cholesterol", "LDL:HDL Ratio",
-        "VLDL Cholesterol", "Triglycerides", "AST", "ALT", "BUN", "Bilirubin, Total", "γ-Glutamyl Transferase (GGT)",
-        "Creatinine w/ eGFR", "Glucose", "Blood Urea Nitrogen (BUN)", "Creatinine", "eGFR", "BUN/Creatinine Ratio",
-        "Sodium", "Potassium", "Chloride", "Carbon Dioxide, total", "Calcium", "Protein, total", "Albumin",
-        "Globulin, total", "Albumin/Globulin (A/G) Ratio", "Alkaline Phosphatase (ALP)", "White Blood Count (WBC)",
-        "Red Blood Count (RBC)", "Hemoglobin (Hbg)", "Hematocrit (HCT)", "MCV", "MCH", "MCHC",
-        "Red Cell Distribution Width (RDW)", "Platelets", "Neutrophils", "Neutrophils (Absolute)", "Lymphocytes",
-        "Lymphocytes (Absolute)", "Neutrophil/Lymphocyte Ratio", "Monocytes", "Monocytes (Absolute)", "Eosinophils",
-        "Eosinophils (Absolute)", "Basophils", "Basophils (Absolute)", "Immature Cells", "Immature Granulocytes",
-        "Immature Granulocytes (Absolute)", "NRBC", "Prostate Specific Antigen (PSA)"
-      ]
-    },
-    {
-      "title": "Basic Hair Loss Panel",
-      "slug": "basic-hair-panel",
-      "product_type": "panel",
-      "price_cents": 22500,
-      "markers": [
-        "Total Testosterone (LCMS)", "Free Testosterone (Equilibrium Dialysis)", "DHEA-S", "Prolactin", "TSH",
-        "Free T4 (FT4)", "Free T3 (FT3)", "Iron", "Iron Binding Capacity", "Iron Saturation %", "Ferritin",
-        "Vitamin D (25OHD)", "Zinc, Plasma",
-        "Glucose", "Blood Urea Nitrogen (BUN)", "Creatinine", "eGFR", "BUN/Creatinine Ratio", "Sodium", "Potassium",
-        "Chloride", "Carbon Dioxide, total", "Calcium", "Protein, total", "Albumin", "Globulin, total",
-        "Albumin/Globulin (A/G) Ratio", "Alkaline Phosphatase (ALP)", "AST", "ALT",
-        "White Blood Count (WBC)", "Red Blood Count (RBC)", "Hemoglobin (Hbg)", "Hematocrit (HCT)", "MCV", "MCH",
-        "MCHC", "Red Cell Distribution Width (RDW)", "Platelets", "Neutrophils", "Lymphocytes", "Monocytes",
-        "Eosinophils", "Basophils"
-      ],
-      "notes": "Page listed 'Comprehensive Metabolic Panel (CMP)' and 'Complete Blood Count (CBC with Differential & Platelets)' as grouped line items; expanded here into their constituent markers using this vendor's own CMP/CBC product pages for consistency."
-    },
-    {
-      "title": "Hair Panel - Comprehensive",
-      "slug": "hair-panel-comprehensive-1",
-      "product_type": "panel",
-      "price_cents": 52500,
-      "markers": [
-        "Total DHT (LC/MS)", "Free DHT (Equilibrium Dialysis)", "Total Testosterone (LC/MS)",
-        "Free Testosterone (Equilibrium Dialysis)", "SHBG", "DHEA-S", "Estradiol (Sensitive / Ultrasensitive LC/MS)",
-        "Prolactin", "Cortisol", "Luteinizing Hormone (LH)", "Follicle-Stimulating Hormone (FSH)",
-        "Thyroid Stimulating Hormone (TSH)", "Free T3", "Free T4", "Thyroid Peroxidase Antibody (TPOab)",
-        "Thyroglobulin Antibody (TgAB)", "Vitamin B12", "Vitamin B9 (Folate, RBC)", "Vitamin D (25-OHD)",
-        "Copper, RBC", "Zinc", "Iron", "Transferrin Saturation", "TIBC", "UIBC", "Ferritin", "Blood Glucose",
-        "Fasting Insulin", "HbA1c", "High Sensitivity C-Reactive Protein (hsCRP)", "AST", "ALT", "Bilirubin, Total",
-        "BUN", "Creatinine", "eGFR",
-        "Glucose", "Blood Urea Nitrogen (BUN)", "BUN/Creatinine Ratio", "Sodium", "Potassium", "Chloride",
-        "Carbon Dioxide, total", "Calcium", "Protein, total", "Albumin", "Globulin, total",
-        "Albumin/Globulin (A/G) Ratio", "Alkaline Phosphatase (ALP)",
-        "White Blood Count (WBC)", "Red Blood Count (RBC)", "Hemoglobin (Hbg)", "Hematocrit (HCT)", "MCV", "MCH",
-        "MCHC", "Red Cell Distribution Width (RDW)", "Platelets", "Neutrophils", "Lymphocytes", "Monocytes",
-        "Eosinophils", "Basophils"
-      ],
-      "notes": "Page listed 'Comprehensive Metabolic Panel (CMP)' and 'Complete Blood Count (CBC) with Differential' as grouped line items; expanded into constituents same as Basic Hair Loss Panel."
-    },
-    {
-      "title": "Testosterone Panel (Pre-TRT)",
-      "slug": "testosterone-panel-pre-trt-1",
-      "product_type": "panel",
-      "price_cents": 59500,
-      "markers": [
-        "Total Testosterone (LC/MS)", "Free Testosterone (Equilibrium Dialysis)", "Estradiol, Ultrasensitive (LC/MS)",
-        "Sex Hormone Binding Globulin (SHBG)", "Prolactin", "Cortisol", "Luteinizing Hormone (LH)",
-        "Follicle-Stimulating Hormone (FSH)", "Dehydroepiandrosterone Sulfate (DHEA-S)", "PSA, Total", "PSA, Free",
-        "TSH", "Free T3 (FT3)", "Free T4 (FT4)", "Thyroid Peroxidase Antibodies (TPOab)",
-        "Insulin-Like Growth Factor I (IGF-1)", "ApoB", "Lipoprotein(a)", "Total Cholesterol", "HDL Cholesterol",
-        "LDL Cholesterol", "Cholesterol/HDL Ratio", "Non-HDL Cholesterol", "Triglycerides",
-        "Red Blood Cell Count", "White Blood Cell Count", "Hematocrit", "Hemoglobin",
-        "Mean Corpuscular Volume (MCV)", "Mean Corpuscular Hemoglobin (MCH)",
-        "Mean Corpuscular Hemoglobin Concentration (MCHC)", "Red Cell Distribution Width (RDW)", "Platelet Count",
-        "Albumin, Serum", "Alkaline Phosphatase, Serum", "Bilirubin, Total", "Calcium, Serum",
-        "Carbon Dioxide, Total", "Chloride, Serum", "Globulin, Total", "Potassium, Serum", "Protein, Total, Serum",
-        "Sodium, Serum", "Albumin:Globulin (A:G) Ratio", "BUN:Creatinine Ratio", "Insulin", "HbA1c",
-        "γ-Glutamyl Transferase (GGT)", "hs-CRP", "Iron", "Transferrin Saturation / Iron Saturation", "TIBC",
-        "UIBC", "Ferritin", "Vitamin D (25OHD)", "Magnesium, RBC"
-      ]
-    },
-    {
-      "title": "Bone Health Panel",
-      "slug": "bone-health-panel-1",
-      "product_type": "panel",
-      "price_cents": 25000,
-      "markers": ["C-Telopeptide (Serum CTx)", "Intact N-Terminal Propeptide of Type 1 Procollagen (P1NP)"]
-    },
-    {
-      "title": "Essential Lab Panel",
-      "slug": "essential-lab-panel",
-      "product_type": "panel",
-      "price_cents": 15000,
-      "markers": [
-        "Total Testosterone (LCMS)", "Free Testosterone (Equilibrium Dialysis)", "TSH", "Fasting Insulin", "Hba1c",
-        "Glucose", "Blood Urea Nitrogen (BUN)", "Creatinine", "eGFR", "BUN/Creatinine Ratio", "Sodium", "Potassium",
-        "Chloride", "Carbon Dioxide, total", "Calcium", "Protein, total", "Albumin", "Globulin, total",
-        "Albumin/Globulin (A/G) Ratio", "Alkaline Phosphatase (ALP)", "AST", "ALT", "Total Cholesterol",
-        "HDL Cholesterol", "LDL Cholesterol", "LDL:HDL Ratio", "VLDL Cholesterol", "Triglycerides",
-        "White Blood Count (WBC)", "Red Blood Count (RBC)", "Hemoglobin (Hbg)", "Hematocrit (HCT)", "MCV", "MCH",
-        "MCHC", "Red Cell Distribution Width (RDW)", "Platelets", "Neutrophils", "Neutrophils (Absolute)",
-        "Lymphocytes", "Lymphocytes (Absolute)", "Neutrophil/Lymphocyte Ratio", "Monocytes", "Monocytes (Absolute)",
-        "Eosinophils", "Eosinophils (Absolute)", "Basophils", "Basophils (Absolute)", "Immature Cells",
-        "Immature Granulocytes", "Immature Granulocytes (Absolute)", "NRBC"
-      ]
-    },
-    {
-      "title": "Heavy Metal Testing",
-      "slug": "heavy-metal-testing-2",
-      "product_type": "panel",
-      "price_cents": 20000,
-      "markers": ["Lead", "Arsenic", "Mercury", "Cadmium"]
-    },
-    {
-      "title": "Complete Microbiome Analysis",
-      "slug": "complete-microbiome-analysis",
-      "product_type": "panel",
-      "price_cents": 85000,
-      "markers": [
-        "Pancreatic Elastase-1", "H.pylori Antigen", "Fecal Fats", "Valerate", "Isobutyrate", "Isovalerate",
-        "Triglycerides", "Long-Chain Fatty Acids", "Cholesterol", "Phospholipids", "Calprotectin",
-        "Eosinophil Protein X", "Fecal Secretory IgA", "Fecal Occult Blood", "Short-Chain Fatty Acids", "Acetate",
-        "Propionate", "n-Butyrate", "Beta-Glucuronidase", "pH", "Akkermansia muciniphila",
-        "Faecalibacterium prausnitzii", "Bacteroidetes", "Firmicutes", "Actinobacteria", "Proteobacteria",
-        "Bacteroides vulgatus", "Bifidobacterium longum", "Bifidobacterium spp.", "Lactobacillus spp.",
-        "Lactobacillus rhamnosus", "Prevotella spp.", "Roseburia spp.", "Ruminococcus spp.", "Escherichia coli",
-        "Clostridium spp.", "Collinsella aerofaciens", "Desulfovibrio piger", "Fusobacterium spp.",
-        "Methanobrevibacter smithii", "Oxalobacter formigenes", "Blastocystis spp.",
-        "Cryptosporidium parvum/hominis", "Cyclospora cayetanensis", "Dientamoeba fragilis",
-        "Entamoeba histolytica", "Giardia", "Salmonella", "Shigella", "Campylobacter", "Aeromonas",
-        "Plesiomonas", "Yersinia", "Vibrio", "Candida albicans", "Candida spp.", "Geotrichum", "Rhodotorula"
-      ],
-      "notes": "Stool/microbiome specimen, not blood. Almost none of these markers will match the biomarkers table (which is blood-biomarker-focused) - expect biomarker_id null across nearly all rows here, same as intended by the products model design."
-    },
-    {
-      "title": "Performance Check-Up Panel",
-      "slug": "performance-check-up-panel",
-      "product_type": "panel",
-      "price_cents": 27500,
-      "markers": [
-        "Total Testosterone (ECLIA)", "Free Testosterone", "Estradiol, Sensitive", "Sex Hormone Binding Globulin (SHBG)",
-        "Prolactin", "Dehydroepiandrosterone Sulfate (DHEA-S)", "Luteinizing Hormone (LH)",
-        "Follicle Stimulating Hormone (FSH)", "Progesterone, LC/MS", "TSH", "Free T3", "Free T4", "Total Cholesterol",
-        "HDL-Cholesterol", "LDL-Cholesterol", "HDL/LDL Ratio", "Triglycerides", "Hematocrit", "Hemoglobin",
-        "Mean Corpuscular Volume (MCV)", "Mean Corpuscular Hemoglobin (MCH)",
-        "Mean Corpuscular Hemoglobin Concentration (MCHC)", "Red Cell Distribution Width (RDW)",
-        "Red Blood Cell Count (RBC)", "White Blood Cell Count (WBC)", "Platelet Count", "Albumin", "Globulin",
-        "Albumin:Globulin Ratio", "Alkaline Phosphatase", "Bilirubin, Total", "Blood Urea Nitrogen (BUN)",
-        "BUN:Creatinine Ratio", "Calcium", "Carbon Dioxide, Total", "Chloride", "Potassium", "Protein, Total",
-        "Sodium", "Blood Glucose", "Fasting Insulin", "HbA1c", "AST", "ALT", "Creatinine with eGFR",
-        "Cystatin-C with eGFR", "Vitamin D (25-hydroxy)", "Ferritin"
-      ]
-    },
-    {
-      "title": "J3U Optimization Package",
-      "slug": "j3u-optimization-package",
-      "product_type": "panel",
-      "price_cents": 50500,
-      "markers": [
-        "Total Testosterone (LC/MS-MS)", "Free Testosterone (Calc)", "Estradiol, Sensitive (LC/MS-MS)",
-        "Sex Hormone-Binding Globulin (SHBG)", "Albumin", "Progesterone", "Prolactin",
-        "Prostate Specific Antigen (PSA)", "Follicle-stimulating hormone (FSH)", "Luteinizing hormone (LH)", "TSH",
-        "Free T4", "Free T3", "Dehydroepiandrosterone Sulfate (DHEA-S)", "LDL", "HDL", "Triglycerides",
-        "Total Cholesterol", "HDL/LDL Ratio", "ApoB", "Lipoprotein(a)", "IGF-1",
-        "White Blood Count (WBC)", "Red Blood Count (RBC)", "Hemoglobin (Hbg)", "Hematocrit (HCT)", "MCV", "MCH",
-        "MCHC", "Red Cell Distribution Width (RDW)", "Platelets", "Neutrophils", "Lymphocytes", "Monocytes",
-        "Eosinophils", "Basophils",
-        "Glucose", "Blood Urea Nitrogen (BUN)", "Creatinine", "eGFR", "BUN/Creatinine Ratio", "Sodium",
-        "Potassium", "Chloride", "Carbon Dioxide, total", "Calcium", "Protein, total", "Globulin, total",
-        "Albumin/Globulin (A/G) Ratio", "Alkaline Phosphatase (ALP)", "AST", "ALT",
-        "Fasting Insulin", "Vitamin D, 25 Hydroxy", "Iron serum", "TIBC", "Ferritin",
-        "High Sensitivity C-Reactive Protein", "Cortisol", "GGT", "HBa1c", "Basic Urinalysis"
-      ],
-      "notes": "Page listed 'CBC with differential' and 'Comprehensive Metabolic Panel (14 components)' as grouped line items; expanded into constituents same as the two Hair panels above. Excluded 'Venipuncture LabCorp Draw Fee' line (service fee, not a marker)."
-    },
-    {
-      "title": "Total Health Panel - Comprehensive",
-      "slug": "total-health-panel-comprehensive",
-      "product_type": "panel",
-      "price_cents": 49500,
-      "markers": [
-        "Total Testosterone [LC/MS]", "Free Testosterone [Equilibrium Dialysis]", "Estradiol, Sensitive [LC/MS-MS]",
-        "Sex Hormone Binding Globulin (SHBG)", "Progesterone [LC/MS] (Female panel)", "HCG-Beta Subunit [Quant] (Female panel)",
-        "Prolactin", "Cortisol", "DHEA-S", "Luteinizing Hormone (LH)", "Follicle-Stimulating Hormone (FSH)",
-        "Insulin-Like Growth Factor I (IGF-1) [LC/MS]", "Thyroid Stimulating Hormone (TSH)", "Free T4", "Free T3",
-        "Thyroid Peroxidase Antibody (TPOab)", "C-Reactive Protein, High Sensitivity (hsCRP)",
-        "Apolipoprotein-B (ApoB)", "Lipoprotein(a) (Lp(a))", "Total Cholesterol", "HDL Cholesterol",
-        "LDL Cholesterol", "LDL:HDL Ratio", "VLDL Cholesterol", "Triglycerides", "Blood Glucose", "Fasting Insulin",
-        "HbA1c", "AST", "ALT", "BUN", "Bilirubin, Total", "γ-Glutamyl Transferase (GGT)", "Creatinine w/ eGFR",
-        "Prostate-Specific Antigen (PSA), Total", "Prostate-Specific Antigen (PSA), Free %", "Magnesium, RBC",
-        "Vitamin D, 25-OHD (25-Hydroxy)", "Vitamin D2 (1,25(OH)₂D)", "Vitamin D3 (1,25(OH)₂D₃)", "Iron",
-        "Transferrin Saturation", "Iron Saturation", "TIBC", "UIBC", "Ferritin",
-        "Glucose", "Blood Urea Nitrogen (BUN)", "Creatinine", "eGFR", "BUN/Creatinine Ratio", "Sodium", "Potassium",
-        "Chloride", "Carbon Dioxide, total", "Calcium", "Protein, total", "Albumin", "Globulin, total",
-        "Albumin/Globulin (A/G) Ratio", "Alkaline Phosphatase (ALP)",
-        "White Blood Count (WBC)", "Red Blood Count (RBC)", "Hemoglobin (Hbg)", "Hematocrit (HCT)", "MCV", "MCH",
-        "MCHC", "Red Cell Distribution Width (RDW)", "Platelets", "Neutrophils", "Neutrophils (Absolute)",
-        "Lymphocytes", "Lymphocytes (Absolute)", "Neutrophil/Lymphocyte Ratio", "Monocytes", "Monocytes (Absolute)",
-        "Eosinophils", "Eosinophils (Absolute)", "Basophils", "Basophils (Absolute)", "Immature Cells",
-        "Immature Granulocytes", "Immature Granulocytes (Absolute)", "NRBC", "w/ Reflex for Immature Cells"
-      ]
-    },
-    {
-      "title": "Total Health Panel - Complete",
-      "slug": "total-health-panel-complete",
-      "product_type": "panel",
-      "price_cents": 89500,
-      "markers": [
-        "Total Testosterone [LC/MS]", "Free Testosterone [Equilibrium Dialysis]", "Estradiol, Ultrasensitive [LC/MS]",
-        "Sex Hormone Binding Globulin (SHBG)", "Prolactin", "Cortisol", "DHEA-S", "Pregnenolone [LC/MS]",
-        "Luteinizing Hormone (LH)", "Follicle-Stimulating Hormone (FSH)", "Insulin-Like Growth Factor I (IGF-1) [LC/MS]",
-        "DHT, Total [LC/MS]", "DHT, Free [Equilibrium Dialysis]", "Progesterone [LC/MS]", "17-OH Progesterone [LC/MS]",
-        "hCG-Beta Subunit [Quant]", "Anti-Müllerian Hormone (AMH)", "Thyroid Stimulating Hormone (TSH)", "Free T3",
-        "Free T4", "Reverse T3 [LC/MS]", "Thyroglobulin Antibody (tgAb)", "Thyroid Peroxidase Antibody (TPOab)",
-        "C-Reactive Protein, High Sensitivity (hsCRP)", "Apolipoprotein-B (ApoB)", "Homocysteine",
-        "Lipoprotein(a) (Lp(a))", "Total Cholesterol", "HDL Cholesterol", "LDL Cholesterol", "LDL:HDL Ratio",
-        "VLDL Cholesterol", "Triglycerides", "AST", "ALT", "BUN", "Bilirubin, Total",
-        "γ-Glutamyl Transferase (GGT)", "Creatinine w/ eGFR", "Cystatin-C", "Glucose",
-        "Blood Urea Nitrogen (BUN)", "Creatinine", "eGFR", "BUN/Creatinine Ratio", "Sodium", "Potassium",
-        "Chloride", "Carbon Dioxide, total", "Calcium", "Protein, total", "Albumin", "Globulin, total",
-        "Albumin/Globulin (A/G) Ratio", "Alkaline Phosphatase (ALP)", "Specific Gravity", "pH", "Urine-Color",
-        "Appearance", "WBC Esterase", "Protein", "Ketones", "Occult Blood", "Bilirubin", "Urobilinogen, Semi-Qn",
-        "Nitrite, Urine", "Prostate-Specific Antigen (PSA), Total", "Prostate-Specific Antigen (PSA), Free %",
-        "Blood Glucose", "Fasting Insulin", "HbA1c", "Magnesium, RBC", "Vitamin D, 25-OHD", "Vitamin D2",
-        "Vitamin D3", "Vitamin B12", "Vitamin B9 (Folate)", "Iron", "Transferrin Saturation", "Iron Saturation",
-        "TIBC", "UIBC", "Ferritin",
-        "White Blood Count (WBC)", "Red Blood Count (RBC)", "Hemoglobin (Hbg)", "Hematocrit (HCT)", "MCV", "MCH",
-        "MCHC", "Red Cell Distribution Width (RDW)", "Platelets", "Neutrophils", "Neutrophils (Absolute)",
-        "Lymphocytes", "Lymphocytes (Absolute)", "Neutrophil/Lymphocyte Ratio", "Monocytes", "Monocytes (Absolute)",
-        "Eosinophils", "Eosinophils (Absolute)", "Basophils", "Basophils (Absolute)", "Immature Cells",
-        "Immature Granulocytes", "Immature Granulocytes (Absolute)", "NRBC", "Reticulocyte count"
-      ]
-    },
-    {
-      "title": "Total Health Panel - Executive",
-      "slug": "total-health-panel-executive",
-      "product_type": "panel",
-      "price_cents": 195000,
-      "markers": [
-        "Total Testosterone [LC/MS]", "Free Testosterone [Equilibrium Dialysis]", "Estradiol, Ultrasensitive [LC/MS]",
-        "Sex Hormone Binding Globulin (SHBG)", "Progesterone [LC/MS]", "Prolactin", "Cortisol", "DHEA-S",
-        "Pregnenolone [LC/MS]", "Luteinizing Hormone (LH)", "Follicle-Stimulating Hormone (FSH)",
-        "Insulin-Like Growth Factor I (IGF-1) [LC/MS]", "Thyroid Stimulating Hormone (TSH)", "Free T3", "Free T4",
-        "Reverse T3 [LC/MS]", "Thyroglobulin Antibody (tgAb)", "Thyroid Peroxidase Antibody (TPOab)",
-        "DHT, Total [LC/MS]", "DHT, Free [Equilibrium Dialysis]", "17-OH Progesterone [LC/MS]",
-        "HCG-Beta Subunit [Quant]", "Anti-Müllerian Hormone (AMH)", "C-Reactive Protein, High Sensitivity (hsCRP)",
-        "Apolipoprotein-B (ApoB)", "Apolipoprotein-A1 (ApoA1)", "ApoB:ApoA1 Ratio", "Homocysteine",
-        "Lipoprotein-associated phospholipase A2 (Lp-PLA2)", "Lipoprotein(a) (Lp(a))", "Total Cholesterol",
-        "HDL Cholesterol", "LDL Cholesterol", "LDL:HDL Ratio", "VLDL Cholesterol", "Triglycerides",
-        "Magnesium, RBC", "Vitamin D, 25-OHD", "Vitamin D2", "Vitamin D3", "Vitamin B12", "Vitamin B9 (Folate, RBC)",
-        "Zinc, Plasma", "Ceruloplasmin", "Copper, RBC", "Methylmalonic Acid (MMA)", "EPA [LC/MS]", "DHA [LC/MS]",
-        "DPA [LC/MS]", "Omega-3, Total", "Linoleic Acid (LA) [LC/MS]", "Arachidonic Acid (AA) [LC/MS]",
-        "Omega-6, Total", "Omega-6/Omega-3 Ratio", "Arachidonic Acid/EPA Ratio", "Omega Index™", "Iron",
-        "Transferrin Saturation", "Iron Saturation", "TIBC", "UIBC", "Ferritin",
-        "White Blood Count (WBC)", "Red Blood Count (RBC)", "Hemoglobin (Hbg)", "Hematocrit (HCT)", "MCV", "MCH",
-        "MCHC", "Red Cell Distribution Width (RDW)", "Platelets", "Neutrophils", "Neutrophils (Absolute)",
-        "Lymphocytes", "Lymphocytes (Absolute)", "Neutrophil/Lymphocyte Ratio", "Monocytes", "Monocytes (Absolute)",
-        "Eosinophils", "Eosinophils (Absolute)", "Basophils", "Basophils (Absolute)", "Immature Cells",
-        "Immature Granulocytes", "Immature Granulocytes (Absolute)", "NRBC", "Arsenic", "Mercury", "Lead",
-        "Blood Glucose", "Fasting Insulin", "HbA1c", "Fructosamine", "Uric Acid", "AST", "ALT", "BUN",
-        "Bilirubin, Total", "γ-Glutamyl Transferase (GGT)", "Creatinine w/ eGFR", "Cystatin-C",
-        "BUN/Creatinine Ratio", "Sodium", "Potassium", "Chloride", "Carbon Dioxide, total", "Calcium",
-        "Protein, total", "Albumin", "Globulin, total", "Albumin/Globulin (A/G) Ratio", "Alkaline Phosphatase (ALP)",
-        "Specific Gravity", "pH", "Urine-Color", "Appearance", "WBC Esterase", "Protein", "Glucose", "Ketones",
-        "Occult Blood", "Bilirubin", "Urobilinogen, Semi-Qn", "Nitrite, Urine", "Lipase",
-        "Prostate-Specific Antigen (PSA), Total", "Prostate-Specific Antigen (PSA), Free %", "APOE, DNA Genotyping",
-        "Trimethylamine N-oxide (TMAO) [LCMS]"
-      ]
-    },
-    {
-      "title": "ADMA & SDMA [LC/MS]",
-      "slug": "adma-lc-ms-sdma-lc-ms",
-      "product_type": "ala-carte",
-      "price_cents": 7700,
-      "markers": ["Asymmetric dimethylarginine (ADMA)", "Symmetric dimethylarginine (SDMA)"]
-    },
-    {
-      "title": "Complete Blood Count (CBC) with NLR, Differential, and Platelets",
-      "slug": "complete-blood-count-cbc-with-nlr-differential-and-platelets",
-      "product_type": "ala-carte",
-      "price_cents": 900,
-      "markers": [
-        "White Blood Count (WBC)", "Red Blood Count (RBC)", "Hemoglobin (Hbg)", "Hematocrit (HCT)", "MCV", "MCH",
-        "MCHC", "Red Cell Distribution Width (RDW)", "Platelets", "Neutrophils", "Neutrophils (Absolute)",
-        "Lymphocytes", "Lymphocytes (Absolute)", "Neutrophil/Lymphocyte Ratio", "Monocytes", "Monocytes (Absolute)",
-        "Eosinophils", "Eosinophils (Absolute)", "Basophils", "Basophils (Absolute)", "Immature Cells",
-        "Immature Granulocytes", "Immature Granulocytes (Absolute)", "NRBC", "w/ Reflex for Immature Cells"
-      ]
-    },
-    {
-      "title": "Comprehensive Metabolic Panel (CMP)",
-      "slug": "comprehensive-metabolic-panel-cmp",
-      "product_type": "ala-carte",
-      "price_cents": 900,
-      "markers": [
-        "Glucose", "Blood Urea Nitrogen (BUN)", "Creatinine", "eGFR", "BUN/Creatinine Ratio", "Sodium", "Potassium",
-        "Chloride", "Carbon Dioxide, total", "Calcium", "Protein, total", "Albumin", "Globulin, total",
-        "Albumin/Globulin (A/G) Ratio", "Alkaline Phosphatase (ALP)", "AST", "ALT"
-      ]
-    },
-    {
-      "title": "Lipid Panel (Total Cholesterol, HDL, LDL, VLDL, Triglycerides, HDL/LDL Ratio)",
-      "slug": "lipid-panel-total-cholesterol-hdl-ldl-vldl-triglycerides-hdl-ldl-ratio",
-      "product_type": "ala-carte",
-      "price_cents": 900,
-      "markers": ["Total Cholesterol", "HDL Cholesterol", "LDL Cholesterol", "VLDL Cholesterol (calc)", "Triglycerides", "HDL/LDL Ratio"]
-    },
-    {
-      "title": "Iron Panel (Iron, Transferrin Saturation, TIBC, UIBC)",
-      "slug": "iron-panel-iron-transferrin-saturation-tibc-uibc",
-      "product_type": "ala-carte",
-      "price_cents": 950,
-      "markers": ["Iron", "Iron (Transferrin) Saturation %", "Total Iron-binding Capacity (TIBC)", "Unsaturated Iron-binding Capacity (UIBC)"]
-    },
-    {
-      "title": "Thyroid Antibodies (TgAb & TPOAb)",
-      "slug": "thyroid-antibodies-tgab-tpoab",
-      "product_type": "ala-carte",
-      "price_cents": 4000,
-      "markers": ["Thyroglobulin Antibody (TgAb)", "Thyroid Peroxidase (TPO) Ab (TPOAb)"]
-    },
-    {
-      "title": "Total Testosterone [LC/MS] & Free Testosterone [Equilibrium Dialysis]",
-      "slug": "total-testosterone-lc-ms-free-testosterone-equilibrium-dialysis",
-      "product_type": "ala-carte",
-      "price_cents": 6000,
-      "markers": ["Total Testosterone (LC/MS)", "Free Testosterone (Equilibrium Dialysis)"]
-    },
-    {
-      "title": "Total Testosterone, Standard [ECLIA] & Free Testosterone [Direct]",
-      "slug": "total-testosterone-standard-eclia-free-testosterone-direct",
-      "product_type": "ala-carte",
-      "price_cents": 5500,
-      "markers": ["Total Testosterone, Standard [ECLIA]", "Free Testosterone [Direct]"]
-    },
-    {
-      "title": "Luteinizing Hormone (LH) & Follicle-Stimulating Hormone (FSH)",
-      "slug": "luteinizing-hormone-lh-follicle-stimulating-hormone-fsh",
-      "product_type": "ala-carte",
-      "price_cents": 3500,
-      "markers": ["Luteinizing Hormone (LH)", "Follicle-stimulating hormone (FSH)"]
-    },
-    {
-      "title": "Total DHT [LC/MS] & Free DHT [Equilibrium Dialysis]",
-      "slug": "total-dht-lc-ms-free-dht-dialysis",
-      "product_type": "ala-carte",
-      "price_cents": 9800,
-      "markers": ["Total Dihydrotestosterone (DHT)", "Free Dihydrotestosterone (DHT)"]
-    },
-    {
-      "title": "Vitamin B12 & Folate (Folic Acid), Serum",
-      "slug": "vitamin-b12-folate-folic-acid-serum",
-      "product_type": "ala-carte",
-      "price_cents": 5000,
-      "markers": ["Vitamin B12", "Folate (Folic Acid), Serum"]
-    },
-    {
-      "title": "Parathyroid Hormone (PTH) & Calcium",
-      "slug": "parathyroid-hormone-pth-calcium",
-      "product_type": "ala-carte",
-      "price_cents": 7500,
-      "markers": ["Parathyroid Hormone (PTH)", "Calcium"]
-    },
-    {
-      "title": "OmegaCheck™ (EPA & DPA & DHA) (LC/MS)",
-      "slug": "omega-check",
-      "product_type": "ala-carte",
-      "price_cents": 6000,
-      "markers": ["EPA", "DPA", "DHA", "Omega-3, Total", "Linoleic Acid", "Arachidonic Acid", "Omega-6, Total", "Omega-6/Omega-3 Ratio", "Arachidonic Acid/EPA Ratio"]
-    },
-    {
-      "title": "Prostate Specific Antigen (PSA), Total + Free + % Free",
-      "slug": "prostate-specific-antigen-psa",
-      "product_type": "ala-carte",
-      "price_cents": 3000,
-      "markers": ["Prostate-Specific Antigen (PSA), Total", "Prostate-Specific Antigen (PSA), Free", "Prostate-Specific Antigen (PSA), Free %"]
-    },
-    { "title": "17-OH Progesterone (17-OHP) [LC/MS]", "slug": "17-oh-progesterone-lc-ms", "product_type": "ala-carte", "price_cents": 4000, "markers": ["17-OH Progesterone (17-OHP) [LC/MS]"] },
-    { "title": "ACTH, Plasma", "slug": "acth-plasma", "product_type": "ala-carte", "price_cents": 6000, "markers": ["ACTH, Plasma"] },
-    { "title": "Aldosterone [LC/MS]", "slug": "aldosterone-lc-ms", "product_type": "ala-carte", "price_cents": 6800, "markers": ["Aldosterone [LC/MS]"] },
-    { "title": "Amylase", "slug": "amylase", "product_type": "ala-carte", "price_cents": 1400, "markers": ["Amylase"] },
-    { "title": "Androgen Receptor Sensitivity (CAG Repeat Genetic Test)", "slug": "androgen-receptor-cag-repeat-genetic-test", "product_type": "ala-carte", "price_cents": 50000, "markers": ["Androgen Receptor Sensitivity (CAG Repeat Genetic Test)"] },
-    { "title": "Androstenedione (4-Androstenedione) [LC/MS]", "slug": "androstenedione-4-androstenedione-lc-ms", "product_type": "ala-carte", "price_cents": 9800, "markers": ["Androstenedione (4-Androstenedione) [LC/MS]"] },
-    { "title": "Anti-Mullerian Hormone (AMH)", "slug": "anti-mullerore-amh", "product_type": "ala-carte", "price_cents": 5500, "markers": ["Anti-Mullerian Hormone (AMH)"] },
-    { "title": "Antinuclear Antibodies (ANA), IFA", "slug": "antinuclear-antibodies-ana-ifa", "product_type": "ala-carte", "price_cents": 7000, "markers": ["Antinuclear Antibodies (ANA), IFA"] },
-    { "title": "APOE Genotyping (Alzheimer's Risk)", "slug": "apoe-genotyping-alzheimers-risk", "product_type": "ala-carte", "price_cents": 20000, "markers": ["APOE Genotyping (Alzheimer's Risk)"] },
-    { "title": "Apolipoprotein A-1 (ApoA1)", "slug": "apolipoprotein-a-1-apoa1", "product_type": "ala-carte", "price_cents": 2900, "markers": ["Apolipoprotein A-1 (ApoA1)"] },
-    { "title": "Apolipoprotein B (ApoB)", "slug": "apolipoprotein-b-apob", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Apolipoprotein B (ApoB)"] },
-    { "title": "C-Peptide, Serum", "slug": "c-peptide-serum", "product_type": "ala-carte", "price_cents": 2600, "markers": ["C-Peptide, Serum"] },
-    { "title": "C-Reactive Protein, High Sensitivity (hs-CRP)", "slug": "c-reactive-protein-high-sensitivity-hs-crp", "product_type": "ala-carte", "price_cents": 1850, "markers": ["C-Reactive Protein, High Sensitivity (hs-CRP)"] },
-    { "title": "Calcitonin (Thyrocalcitonin)", "slug": "calcitonin-thyrocalcitonin", "product_type": "ala-carte", "price_cents": 6400, "markers": ["Calcitonin (Thyrocalcitonin)"] },
-    { "title": "Cancer Antigen 125 (CA 125)", "slug": "cancer-antigen-125-ca-125", "product_type": "ala-carte", "price_cents": 3500, "markers": ["Cancer Antigen 125 (CA 125)"] },
-    { "title": "Cancer Antigen 19-9 (CA 19-9)", "slug": "cancer-antigen-19-9-ca-19-9", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Cancer Antigen 19-9 (CA 19-9)"] },
-    { "title": "Carcinoembryonic Antigen (CEA)", "slug": "carcinoembryonic-antigen-cea", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Carcinoembryonic Antigen (CEA)"] },
-    { "title": "Carnitine, Total and Free", "slug": "carnitine-total-and-free", "product_type": "ala-carte", "price_cents": 12000, "markers": ["Carnitine, Total and Free"] },
-    { "title": "Ceruloplasmin", "slug": "ceruloplasmin", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Ceruloplasmin"] },
-    { "title": "Coenzyme Q10 (CoQ10) [LC/MS]", "slug": "coenzyme-q10-total", "product_type": "ala-carte", "price_cents": 8000, "markers": ["Coenzyme Q10 (CoQ10) [LC/MS]"] },
-    { "title": "Copper, RBC [ICP/MS]", "slug": "glucose-6-phosphate-dehydrogenase-g6pd-quantitative-blood-and-hemoglobin", "product_type": "ala-carte", "price_cents": 3200, "markers": ["Copper, RBC [ICP/MS]"], "notes": "Sitemap slug for this product is stale/mislabeled (references a G6PD test that no longer exists at this URL) - current live page content is 'Copper, RBC [ICP/MS]'. There may be a separate current G6PD product under an unlisted slug; not found in this catalog pass." },
-    { "title": "Copper, Serum [ICP/MS]", "slug": "copper-serum", "product_type": "ala-carte", "price_cents": 3400, "markers": ["Copper, Serum [ICP/MS]"] },
-    { "title": "Cortisol", "slug": "cortisol", "product_type": "ala-carte", "price_cents": 1200, "markers": ["Cortisol"] },
-    { "title": "Cystatin C with eGFR", "slug": "cystatin-c-with-egfr", "product_type": "ala-carte", "price_cents": 4000, "markers": ["Cystatin C with eGFR"] },
-    { "title": "D-Dimer", "slug": "d-dimer", "product_type": "ala-carte", "price_cents": 6000, "markers": ["D-Dimer"] },
-    { "title": "Dehydroepiandrosterone Sulfate (DHEA-S)", "slug": "dehydroepiandrosterone-sulfate-dhea-s", "product_type": "ala-carte", "price_cents": 1900, "markers": ["Dehydroepiandrosterone Sulfate (DHEA-S)"] },
-    { "title": "DHEA (Dehydroepiandrosterone) [LC/MS]", "slug": "dhea-dehydroepiandrosterone-lc-ms", "product_type": "ala-carte", "price_cents": 4950, "markers": ["DHEA (Dehydroepiandrosterone) [LC/MS]"] },
-    { "title": "Enhanced Liver Fibrosis (ELF) Test", "slug": "enhanced-liver-fibrosis-elf-test", "product_type": "ala-carte", "price_cents": 25000, "markers": ["Enhanced Liver Fibrosis (ELF) Test"] },
-    { "title": "Erythrocyte Sedimentation Rate (ESR) - Westergren", "slug": "erythrocyte-sedimentation-rate-esr-westergren", "product_type": "ala-carte", "price_cents": 1400, "markers": ["Erythrocyte Sedimentation Rate (ESR) - Westergren"] },
-    { "title": "Estradiol, Sensitive [LC/MS-MS]", "slug": "estradiol-sensitive-lc-ms-ms", "product_type": "ala-carte", "price_cents": 4000, "markers": ["Estradiol, Sensitive [LC/MS-MS]"] },
-    { "title": "Estradiol, Standard (ECLIA)", "slug": "estradiol-standard-eclia", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Estradiol, Standard (ECLIA)"] },
-    { "title": "Estrogens, Total", "slug": "estrogens-total", "product_type": "ala-carte", "price_cents": 5000, "markers": ["Estrogens, Total"] },
-    { "title": "F2-Isoprostane/Creatinine, Urinalysis [LC-MS/MS]", "slug": "f2-isoprostane-creatinine", "product_type": "ala-carte", "price_cents": 12000, "markers": ["F2-Isoprostane/Creatinine, Urinalysis [LC-MS/MS]"] },
-    { "title": "Factor II Activity (Clotting)", "slug": "factor-ii-activity", "product_type": "ala-carte", "price_cents": 8800, "markers": ["Factor II Activity (Clotting)"] },
-    { "title": "Factor V Leiden Mutation, DNA Analysis", "slug": "factor-v-leiden-mutation", "product_type": "ala-carte", "price_cents": 17500, "markers": ["Factor V Leiden Mutation, DNA Analysis"] },
-    { "title": "Ferritin", "slug": "ferritin", "product_type": "ala-carte", "price_cents": 900, "markers": ["Ferritin"] },
-    { "title": "Fibrinogen (Factor I) Activity", "slug": "fibrinogen-factor-i-activity", "product_type": "ala-carte", "price_cents": 5000, "markers": ["Fibrinogen (Factor I) Activity"] },
-    { "title": "Folate (Folic Acid), Serum", "slug": "folate-folic-acid-serum", "product_type": "ala-carte", "price_cents": 2400, "markers": ["Folate (Folic Acid), Serum"] },
-    { "title": "Folate, RBC", "slug": "folate-rbc", "product_type": "ala-carte", "price_cents": 5400, "markers": ["Folate, RBC"] },
-    { "title": "Follicle-Stimulating Hormone (FSH)", "slug": "follicle-stimulating-hormone-fsh-1", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Follicle-Stimulating Hormone (FSH)"] },
-    { "title": "Free Thyroxine (FT4) (Free T4)", "slug": "free-thyroxine-ft4", "product_type": "ala-carte", "price_cents": 1300, "markers": ["Free Thyroxine (FT4) (Free T4)"] },
-    { "title": "Free Triiodothyronine (FT3) (Free T3)", "slug": "free-triiodothyronine-ft3", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Free Triiodothyronine (FT3) (Free T3)"] },
-    { "title": "Fructosamine", "slug": "fructosamine", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Fructosamine"] },
-    { "title": "GGT (γ-Glutamyl Transferase)", "slug": "ggt-%CE%B3-glutamyl-transferase", "product_type": "ala-carte", "price_cents": 700, "markers": ["GGT (γ-Glutamyl Transferase)"] },
-    { "title": "Growth Hormone, Serum", "slug": "growth-hormone-serum", "product_type": "ala-carte", "price_cents": 2950, "markers": ["Growth Hormone, Serum"] },
-    { "title": "HBa1c (Hemoglobin A1c)", "slug": "hba1c-hemoglobin-a1c", "product_type": "ala-carte", "price_cents": 900, "markers": ["HBa1c (Hemoglobin A1c)"] },
-    { "title": "hCG Beta subunit, Qnt, Serum", "slug": "hcg-beta-subunit-qnt-serum", "product_type": "ala-carte", "price_cents": 4500, "markers": ["hCG Beta subunit, Qnt, Serum"] },
-    { "title": "hCG Beta subunit, Qual", "slug": "hcg-beta-subunit-qual", "product_type": "ala-carte", "price_cents": 4000, "markers": ["hCG Beta subunit, Qual"] },
-    { "title": "Hereditary Hemochromatosis (HFE), DNA Analysis", "slug": "hereditary-hemochromatosis-hfe-dna-analysis", "product_type": "ala-carte", "price_cents": 20000, "markers": ["Hereditary Hemochromatosis (HFE), DNA Analysis"] },
-    { "title": "High Sensitive Troponin T (hsTnT)", "slug": "high-sensitive-troponin-t-hstnt", "product_type": "ala-carte", "price_cents": 10800, "markers": ["High Sensitive Troponin T (hsTnT)"] },
-    { "title": "Homocysteine", "slug": "homocysteine", "product_type": "ala-carte", "price_cents": 2045, "markers": ["Homocysteine"] },
-    { "title": "Insulin (Fasting Insulin)", "slug": "insulin", "product_type": "ala-carte", "price_cents": 1000, "markers": ["Insulin (Fasting Insulin)"] },
-    { "title": "Insulin Antibodies (IAA)", "slug": "insulin-antibodies", "product_type": "ala-carte", "price_cents": 6000, "markers": ["Insulin Antibodies (IAA)"] },
-    { "title": "Insulin-like Growth Factor 1 (IGF-1)", "slug": "insulin-like-growth-factor-1-igf-1", "product_type": "ala-carte", "price_cents": 4000, "markers": ["Insulin-like Growth Factor 1 (IGF-1)"] },
-    { "title": "Iodine, Serum [ICP/MS]", "slug": "iodine-serum", "product_type": "ala-carte", "price_cents": 4800, "markers": ["Iodine, Serum [ICP/MS]"] },
-    { "title": "Lipase", "slug": "lipase", "product_type": "ala-carte", "price_cents": 1200, "markers": ["Lipase"] },
-    { "title": "Lithium [ICP/MS]", "slug": "lithium", "product_type": "ala-carte", "price_cents": 1600, "markers": ["Lithium [ICP/MS]"] },
-    { "title": "Lp-PLA2 Activity (Lipoprotein-associated Phospholipase A2 Activity)", "slug": "lp-pla2-activity", "product_type": "ala-carte", "price_cents": 6000, "markers": ["Lp-PLA2 Activity (Lipoprotein-associated Phospholipase A2 Activity)"] },
-    { "title": "Luteinizing Hormone (LH)", "slug": "luteinizing-hormone-lh", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Luteinizing Hormone (LH)"] },
-    { "title": "Magnesium", "slug": "magnesium", "product_type": "ala-carte", "price_cents": 1300, "markers": ["Magnesium"] },
-    { "title": "Magnesium, RBC [ICP/MS]", "slug": "magnesium-rbc-icp-ms", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Magnesium, RBC [ICP/MS]"] },
-    { "title": "Methylmalonic Acid (MMA), Serum", "slug": "methylmalonic-acid-serum", "product_type": "ala-carte", "price_cents": 8000, "markers": ["Methylmalonic Acid (MMA), Serum"] },
-    { "title": "MTHFR, DNA Analysis", "slug": "mthfr-dna-analysis", "product_type": "ala-carte", "price_cents": 22500, "markers": ["MTHFR, DNA Analysis"] },
-    { "title": "Myeloperoxidase (MPO)", "slug": "myeloperoxidase-mpo", "product_type": "ala-carte", "price_cents": 8000, "markers": ["Myeloperoxidase (MPO)"] },
-    { "title": "Osteocalcin, Serum", "slug": "osteocalcin-serum", "product_type": "ala-carte", "price_cents": 10000, "markers": ["Osteocalcin, Serum"] },
-    { "title": "Pregnenolone [LC/MS]", "slug": "pregnenolone-lc-ms", "product_type": "ala-carte", "price_cents": 5500, "markers": ["Pregnenolone [LC/MS]"] },
-    { "title": "Progesterone [LC/MS]", "slug": "progesterone", "product_type": "ala-carte", "price_cents": 1700, "markers": ["Progesterone [LC/MS]"] },
-    { "title": "Prolactin", "slug": "prolactin", "product_type": "ala-carte", "price_cents": 900, "markers": ["Prolactin"] },
-    { "title": "pTau-217 (AD-Detect®) (Phosphorylated tau217)", "slug": "phosphorylated-tau-217-ptau-217-plasma", "product_type": "ala-carte", "price_cents": 30000, "markers": ["pTau-217 (AD-Detect®) (Phosphorylated tau217)"] },
-    { "title": "Reverse T3 [LC/MS]", "slug": "reverse-t3-lc-ms", "product_type": "ala-carte", "price_cents": 4500, "markers": ["Reverse T3 [LC/MS]"] },
-    { "title": "Rheumatoid Factor (RF)", "slug": "rheumatoid-factor-rf-1", "product_type": "ala-carte", "price_cents": 1400, "markers": ["Rheumatoid Factor (RF)"] },
-    { "title": "Selenium, Blood (ICP/MS)", "slug": "selenium-blood-icp-ms", "product_type": "ala-carte", "price_cents": 5000, "markers": ["Selenium, Blood (ICP/MS)"] },
-    { "title": "Sex Hormone-Binding Globulin (SHBG)", "slug": "sex-hormone-binding-globulin-shbg", "product_type": "ala-carte", "price_cents": 2500, "markers": ["Sex Hormone-Binding Globulin (SHBG)"] },
-    { "title": "Sirolimus (Rapamycin/Rapamune), Whole Blood [LC/MS-MS]", "slug": "sirolimus-rapamycin-rapamune-whole-blood-lc-ms-ms", "product_type": "ala-carte", "price_cents": 10000, "markers": ["Sirolimus (Rapamycin/Rapamune), Whole Blood [LC/MS-MS]"] },
-    { "title": "Thyroglobulin Antibody", "slug": "thyroglobulin-antibody", "product_type": "ala-carte", "price_cents": 3000, "markers": ["Thyroglobulin Antibody"] },
-    { "title": "Thyroid Peroxidase (TPO) Ab", "slug": "thyroid-peroxidase-tpo-ab", "product_type": "ala-carte", "price_cents": 1500, "markers": ["Thyroid Peroxidase (TPO) Ab"] },
-    { "title": "Thyroid-Stimulating Hormone (TSH)", "slug": "thyroid-stimulating-hormone-tsh", "product_type": "ala-carte", "price_cents": 900, "markers": ["Thyroid-Stimulating Hormone (TSH)"] },
-    { "title": "Thyroid-stimulating Immunoglobulin (TSI)", "slug": "thyroid-stimulating-immunoglobulin-tsi-1", "product_type": "ala-carte", "price_cents": 12500, "markers": ["Thyroid-stimulating Immunoglobulin (TSI)"] },
-    { "title": "Thyroxine Binding Globulin (TBG)", "slug": "thyroxine-binding-globulin-tbg", "product_type": "ala-carte", "price_cents": 5000, "markers": ["Thyroxine Binding Globulin (TBG)"] },
-    { "title": "Total Testosterone [LC/MS]", "slug": "total-testosterone-lc-ms", "product_type": "ala-carte", "price_cents": 3200, "markers": ["Total Testosterone [LC/MS]"] },
-    { "title": "Transferrin", "slug": "transferrin-1", "product_type": "ala-carte", "price_cents": 1900, "markers": ["Transferrin"] },
-    { "title": "Transforming Growth Factor beta 1 (TGF ß-1)", "slug": "transforming-growth-factor-beta-1-tgf-ss-1", "product_type": "ala-carte", "price_cents": 15000, "markers": ["Transforming Growth Factor beta 1 (TGF ß-1)"] },
-    { "title": "Trimethylamine N-oxide (TMAO) [LC/MS-MS]", "slug": "trimethylamine-n-oxide-tmao", "product_type": "ala-carte", "price_cents": 5000, "markers": ["Trimethylamine N-oxide (TMAO) [LC/MS-MS]"] },
-    { "title": "Tumor Necrosis Factor-Alpha (TNF-α)", "slug": "tumor-necrosis-factor-alpha-tnf-%CE%B1", "product_type": "ala-carte", "price_cents": 7000, "markers": ["Tumor Necrosis Factor-Alpha (TNF-α)"] },
-    { "title": "Uric Acid", "slug": "uric-acid", "product_type": "ala-carte", "price_cents": 600, "markers": ["Uric Acid"] },
-    { "title": "Urinalysis, Routine", "slug": "urinalysis-routine", "product_type": "ala-carte", "price_cents": 1000, "markers": ["Urinalysis, Routine"] },
-    { "title": "Vitamin A, Serum", "slug": "vitamin-a-serum", "product_type": "ala-carte", "price_cents": 5000, "markers": ["Vitamin A, Serum"] },
-    { "title": "Vitamin B1 (Thiamine), Blood", "slug": "vitamin-b1-thiamine-blood", "product_type": "ala-carte", "price_cents": 3000, "markers": ["Vitamin B1 (Thiamine), Blood"] },
-    { "title": "Vitamin B12", "slug": "vitamin-b12", "product_type": "ala-carte", "price_cents": 1900, "markers": ["Vitamin B12"] },
-    { "title": "Vitamin B5 (Pantothenic Acid) [LC-MS/MS]", "slug": "vitamin-b5", "product_type": "ala-carte", "price_cents": 10000, "markers": ["Vitamin B5 (Pantothenic Acid) [LC-MS/MS]"] },
-    { "title": "Vitamin C [LC/MS-MS]", "slug": "vitamin-c", "product_type": "ala-carte", "price_cents": 2500, "markers": ["Vitamin C [LC/MS-MS]"] },
-    { "title": "Vitamin D (25-Hydroxy)", "slug": "vitamin-d-25-hydroxy", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Vitamin D (25-Hydroxy)"] },
-    { "title": "Zinc, Plasma", "slug": "zinc-serum", "product_type": "ala-carte", "price_cents": 2000, "markers": ["Zinc, Plasma"] },
-    { "title": "Zinc, RBC", "slug": "zinc-rbc", "product_type": "ala-carte", "price_cents": 9500, "markers": ["Zinc, RBC"] }
-  ]
+ "vendor_slug": "marek-diagnostics",
+ "source_notes": "2026-12-19: every existing price re-checked against the Shopify products.json feed (all current; hsTnT discontinued and removed, AMH handle changed). Added the 388 lab tests Marek listed since July (most tagged \"new\": 323 allergy IgE tests, environmental/heavy-metal tests, and new panels). Panel markers come from each product page's \"What's tested\" accordions (bullets or list items; \"A & B\" bullets split into two); single tests and the 16 multi-component products without an itemized list carry their own title as the marker. Extracted from marekdiagnostics.com product pages + collections/all listing + sitemap_products_1.xml, 2026-07-13. Excluded: Marek Diagnostics Gift Card (all denominations), 'Comprehensive Panel + Lab Review GIFT' (digital gift-card wrapper around the Comprehensive panel, not a real orderable test), Venipuncture Lab Draw Fee (service fee), and 6 apparel items (Flannel - Black & Grey, Marek Health Original Tee, MH Trucker Hat, Never Settle Tee, Seek Growth Hoodie, University Crew). Prices are the current sale price where a sale price exists. product_type classification: 'panel' = the vendor's named multi-marker packages/bundles marketed as a discrete panel purchase; 'ala-carte' = single-marker tests AND small 2-3 marker combo tests ordered as one SKU (e.g. 'LH & FSH', 'ADMA & SDMA') which are priced/sold as a la carte add-ons rather than marketed panels. This classification boundary is a judgment call - see report to parent for the borderline cases (OmegaCheck, Heavy Metal Testing, CBC/CMP/Lipid Panel/Iron Panel sold individually).",
+ "products": [
+  {
+   "title": "Base Lab Panel",
+   "slug": "basic-male-panel-package",
+   "product_type": "panel",
+   "price_cents": 25000,
+   "markers": [
+    "Total Testosterone (ECLIA)",
+    "Free Testosterone (Calc)",
+    "Sex-Hormone Binding Globulin",
+    "Estradiol, Standard (ECLIA)",
+    "Luteinizing Hormone",
+    "Follicle Stimulating Hormone",
+    "Progesterone (Female Only)",
+    "Hba1c",
+    "Fasting Insulin",
+    "Thyroid Stimulating Hormone",
+    "Free T4",
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "LDL:HDL Ratio",
+    "VLDL Cholesterol",
+    "Triglycerides",
+    "AST",
+    "ALT",
+    "BUN",
+    "Bilirubin, Total",
+    "γ-Glutamyl Transferase (GGT)",
+    "Creatinine w/ eGFR",
+    "Glucose",
+    "Blood Urea Nitrogen (BUN)",
+    "Creatinine",
+    "eGFR",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide, total",
+    "Calcium",
+    "Protein, total",
+    "Albumin",
+    "Globulin, total",
+    "Albumin/Globulin (A/G) Ratio",
+    "Alkaline Phosphatase (ALP)",
+    "White Blood Count (WBC)",
+    "Red Blood Count (RBC)",
+    "Hemoglobin (Hbg)",
+    "Hematocrit (HCT)",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "Red Cell Distribution Width (RDW)",
+    "Platelets",
+    "Neutrophils",
+    "Neutrophils (Absolute)",
+    "Lymphocytes",
+    "Lymphocytes (Absolute)",
+    "Neutrophil/Lymphocyte Ratio",
+    "Monocytes",
+    "Monocytes (Absolute)",
+    "Eosinophils",
+    "Eosinophils (Absolute)",
+    "Basophils",
+    "Basophils (Absolute)",
+    "Immature Cells",
+    "Immature Granulocytes",
+    "Immature Granulocytes (Absolute)",
+    "NRBC",
+    "Prostate Specific Antigen (PSA)"
+   ]
+  },
+  {
+   "title": "Basic Hair Loss Panel",
+   "slug": "basic-hair-panel",
+   "product_type": "panel",
+   "price_cents": 22500,
+   "markers": [
+    "Total Testosterone (LCMS)",
+    "Free Testosterone (Equilibrium Dialysis)",
+    "DHEA-S",
+    "Prolactin",
+    "TSH",
+    "Free T4 (FT4)",
+    "Free T3 (FT3)",
+    "Iron",
+    "Iron Binding Capacity",
+    "Iron Saturation %",
+    "Ferritin",
+    "Vitamin D (25OHD)",
+    "Zinc, Plasma",
+    "Glucose",
+    "Blood Urea Nitrogen (BUN)",
+    "Creatinine",
+    "eGFR",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide, total",
+    "Calcium",
+    "Protein, total",
+    "Albumin",
+    "Globulin, total",
+    "Albumin/Globulin (A/G) Ratio",
+    "Alkaline Phosphatase (ALP)",
+    "AST",
+    "ALT",
+    "White Blood Count (WBC)",
+    "Red Blood Count (RBC)",
+    "Hemoglobin (Hbg)",
+    "Hematocrit (HCT)",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "Red Cell Distribution Width (RDW)",
+    "Platelets",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils"
+   ],
+   "notes": "Page listed 'Comprehensive Metabolic Panel (CMP)' and 'Complete Blood Count (CBC with Differential & Platelets)' as grouped line items; expanded here into their constituent markers using this vendor's own CMP/CBC product pages for consistency."
+  },
+  {
+   "title": "Hair Panel - Comprehensive",
+   "slug": "hair-panel-comprehensive-1",
+   "product_type": "panel",
+   "price_cents": 52500,
+   "markers": [
+    "Total DHT (LC/MS)",
+    "Free DHT (Equilibrium Dialysis)",
+    "Total Testosterone (LC/MS)",
+    "Free Testosterone (Equilibrium Dialysis)",
+    "SHBG",
+    "DHEA-S",
+    "Estradiol (Sensitive / Ultrasensitive LC/MS)",
+    "Prolactin",
+    "Cortisol",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Thyroid Stimulating Hormone (TSH)",
+    "Free T3",
+    "Free T4",
+    "Thyroid Peroxidase Antibody (TPOab)",
+    "Thyroglobulin Antibody (TgAB)",
+    "Vitamin B12",
+    "Vitamin B9 (Folate, RBC)",
+    "Vitamin D (25-OHD)",
+    "Copper, RBC",
+    "Zinc",
+    "Iron",
+    "Transferrin Saturation",
+    "TIBC",
+    "UIBC",
+    "Ferritin",
+    "Blood Glucose",
+    "Fasting Insulin",
+    "HbA1c",
+    "High Sensitivity C-Reactive Protein (hsCRP)",
+    "AST",
+    "ALT",
+    "Bilirubin, Total",
+    "BUN",
+    "Creatinine",
+    "eGFR",
+    "Glucose",
+    "Blood Urea Nitrogen (BUN)",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide, total",
+    "Calcium",
+    "Protein, total",
+    "Albumin",
+    "Globulin, total",
+    "Albumin/Globulin (A/G) Ratio",
+    "Alkaline Phosphatase (ALP)",
+    "White Blood Count (WBC)",
+    "Red Blood Count (RBC)",
+    "Hemoglobin (Hbg)",
+    "Hematocrit (HCT)",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "Red Cell Distribution Width (RDW)",
+    "Platelets",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils"
+   ],
+   "notes": "Page listed 'Comprehensive Metabolic Panel (CMP)' and 'Complete Blood Count (CBC) with Differential' as grouped line items; expanded into constituents same as Basic Hair Loss Panel."
+  },
+  {
+   "title": "Testosterone Panel (Pre-TRT)",
+   "slug": "testosterone-panel-pre-trt-1",
+   "product_type": "panel",
+   "price_cents": 59500,
+   "markers": [
+    "Total Testosterone (LC/MS)",
+    "Free Testosterone (Equilibrium Dialysis)",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Sex Hormone Binding Globulin (SHBG)",
+    "Prolactin",
+    "Cortisol",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Dehydroepiandrosterone Sulfate (DHEA-S)",
+    "PSA, Total",
+    "PSA, Free",
+    "TSH",
+    "Free T3 (FT3)",
+    "Free T4 (FT4)",
+    "Thyroid Peroxidase Antibodies (TPOab)",
+    "Insulin-Like Growth Factor I (IGF-1)",
+    "ApoB",
+    "Lipoprotein(a)",
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "Cholesterol/HDL Ratio",
+    "Non-HDL Cholesterol",
+    "Triglycerides",
+    "Red Blood Cell Count",
+    "White Blood Cell Count",
+    "Hematocrit",
+    "Hemoglobin",
+    "Mean Corpuscular Volume (MCV)",
+    "Mean Corpuscular Hemoglobin (MCH)",
+    "Mean Corpuscular Hemoglobin Concentration (MCHC)",
+    "Red Cell Distribution Width (RDW)",
+    "Platelet Count",
+    "Albumin, Serum",
+    "Alkaline Phosphatase, Serum",
+    "Bilirubin, Total",
+    "Calcium, Serum",
+    "Carbon Dioxide, Total",
+    "Chloride, Serum",
+    "Globulin, Total",
+    "Potassium, Serum",
+    "Protein, Total, Serum",
+    "Sodium, Serum",
+    "Albumin:Globulin (A:G) Ratio",
+    "BUN:Creatinine Ratio",
+    "Insulin",
+    "HbA1c",
+    "γ-Glutamyl Transferase (GGT)",
+    "hs-CRP",
+    "Iron",
+    "Transferrin Saturation / Iron Saturation",
+    "TIBC",
+    "UIBC",
+    "Ferritin",
+    "Vitamin D (25OHD)",
+    "Magnesium, RBC"
+   ]
+  },
+  {
+   "title": "Bone Health Panel",
+   "slug": "bone-health-panel-1",
+   "product_type": "panel",
+   "price_cents": 25000,
+   "markers": [
+    "C-Telopeptide (Serum CTx)",
+    "Intact N-Terminal Propeptide of Type 1 Procollagen (P1NP)"
+   ]
+  },
+  {
+   "title": "Essential Lab Panel",
+   "slug": "essential-lab-panel",
+   "product_type": "panel",
+   "price_cents": 15000,
+   "markers": [
+    "Total Testosterone (LCMS)",
+    "Free Testosterone (Equilibrium Dialysis)",
+    "TSH",
+    "Fasting Insulin",
+    "Hba1c",
+    "Glucose",
+    "Blood Urea Nitrogen (BUN)",
+    "Creatinine",
+    "eGFR",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide, total",
+    "Calcium",
+    "Protein, total",
+    "Albumin",
+    "Globulin, total",
+    "Albumin/Globulin (A/G) Ratio",
+    "Alkaline Phosphatase (ALP)",
+    "AST",
+    "ALT",
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "LDL:HDL Ratio",
+    "VLDL Cholesterol",
+    "Triglycerides",
+    "White Blood Count (WBC)",
+    "Red Blood Count (RBC)",
+    "Hemoglobin (Hbg)",
+    "Hematocrit (HCT)",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "Red Cell Distribution Width (RDW)",
+    "Platelets",
+    "Neutrophils",
+    "Neutrophils (Absolute)",
+    "Lymphocytes",
+    "Lymphocytes (Absolute)",
+    "Neutrophil/Lymphocyte Ratio",
+    "Monocytes",
+    "Monocytes (Absolute)",
+    "Eosinophils",
+    "Eosinophils (Absolute)",
+    "Basophils",
+    "Basophils (Absolute)",
+    "Immature Cells",
+    "Immature Granulocytes",
+    "Immature Granulocytes (Absolute)",
+    "NRBC"
+   ]
+  },
+  {
+   "title": "Heavy Metal Testing",
+   "slug": "heavy-metal-testing-2",
+   "product_type": "panel",
+   "price_cents": 20000,
+   "markers": [
+    "Lead",
+    "Arsenic",
+    "Mercury",
+    "Cadmium"
+   ]
+  },
+  {
+   "title": "Complete Microbiome Analysis",
+   "slug": "complete-microbiome-analysis",
+   "product_type": "panel",
+   "price_cents": 85000,
+   "markers": [
+    "Pancreatic Elastase-1",
+    "H.pylori Antigen",
+    "Fecal Fats",
+    "Valerate",
+    "Isobutyrate",
+    "Isovalerate",
+    "Triglycerides",
+    "Long-Chain Fatty Acids",
+    "Cholesterol",
+    "Phospholipids",
+    "Calprotectin",
+    "Eosinophil Protein X",
+    "Fecal Secretory IgA",
+    "Fecal Occult Blood",
+    "Short-Chain Fatty Acids",
+    "Acetate",
+    "Propionate",
+    "n-Butyrate",
+    "Beta-Glucuronidase",
+    "pH",
+    "Akkermansia muciniphila",
+    "Faecalibacterium prausnitzii",
+    "Bacteroidetes",
+    "Firmicutes",
+    "Actinobacteria",
+    "Proteobacteria",
+    "Bacteroides vulgatus",
+    "Bifidobacterium longum",
+    "Bifidobacterium spp.",
+    "Lactobacillus spp.",
+    "Lactobacillus rhamnosus",
+    "Prevotella spp.",
+    "Roseburia spp.",
+    "Ruminococcus spp.",
+    "Escherichia coli",
+    "Clostridium spp.",
+    "Collinsella aerofaciens",
+    "Desulfovibrio piger",
+    "Fusobacterium spp.",
+    "Methanobrevibacter smithii",
+    "Oxalobacter formigenes",
+    "Blastocystis spp.",
+    "Cryptosporidium parvum/hominis",
+    "Cyclospora cayetanensis",
+    "Dientamoeba fragilis",
+    "Entamoeba histolytica",
+    "Giardia",
+    "Salmonella",
+    "Shigella",
+    "Campylobacter",
+    "Aeromonas",
+    "Plesiomonas",
+    "Yersinia",
+    "Vibrio",
+    "Candida albicans",
+    "Candida spp.",
+    "Geotrichum",
+    "Rhodotorula"
+   ],
+   "notes": "Stool/microbiome specimen, not blood. Almost none of these markers will match the biomarkers table (which is blood-biomarker-focused) - expect biomarker_id null across nearly all rows here, same as intended by the products model design."
+  },
+  {
+   "title": "Performance Check-Up Panel",
+   "slug": "performance-check-up-panel",
+   "product_type": "panel",
+   "price_cents": 27500,
+   "markers": [
+    "Total Testosterone (ECLIA)",
+    "Free Testosterone",
+    "Estradiol, Sensitive",
+    "Sex Hormone Binding Globulin (SHBG)",
+    "Prolactin",
+    "Dehydroepiandrosterone Sulfate (DHEA-S)",
+    "Luteinizing Hormone (LH)",
+    "Follicle Stimulating Hormone (FSH)",
+    "Progesterone, LC/MS",
+    "TSH",
+    "Free T3",
+    "Free T4",
+    "Total Cholesterol",
+    "HDL-Cholesterol",
+    "LDL-Cholesterol",
+    "HDL/LDL Ratio",
+    "Triglycerides",
+    "Hematocrit",
+    "Hemoglobin",
+    "Mean Corpuscular Volume (MCV)",
+    "Mean Corpuscular Hemoglobin (MCH)",
+    "Mean Corpuscular Hemoglobin Concentration (MCHC)",
+    "Red Cell Distribution Width (RDW)",
+    "Red Blood Cell Count (RBC)",
+    "White Blood Cell Count (WBC)",
+    "Platelet Count",
+    "Albumin",
+    "Globulin",
+    "Albumin:Globulin Ratio",
+    "Alkaline Phosphatase",
+    "Bilirubin, Total",
+    "Blood Urea Nitrogen (BUN)",
+    "BUN:Creatinine Ratio",
+    "Calcium",
+    "Carbon Dioxide, Total",
+    "Chloride",
+    "Potassium",
+    "Protein, Total",
+    "Sodium",
+    "Blood Glucose",
+    "Fasting Insulin",
+    "HbA1c",
+    "AST",
+    "ALT",
+    "Creatinine with eGFR",
+    "Cystatin-C with eGFR",
+    "Vitamin D (25-hydroxy)",
+    "Ferritin"
+   ]
+  },
+  {
+   "title": "J3U Optimization Package",
+   "slug": "j3u-optimization-package",
+   "product_type": "panel",
+   "price_cents": 50500,
+   "markers": [
+    "Total Testosterone (LC/MS-MS)",
+    "Free Testosterone (Calc)",
+    "Estradiol, Sensitive (LC/MS-MS)",
+    "Sex Hormone-Binding Globulin (SHBG)",
+    "Albumin",
+    "Progesterone",
+    "Prolactin",
+    "Prostate Specific Antigen (PSA)",
+    "Follicle-stimulating hormone (FSH)",
+    "Luteinizing hormone (LH)",
+    "TSH",
+    "Free T4",
+    "Free T3",
+    "Dehydroepiandrosterone Sulfate (DHEA-S)",
+    "LDL",
+    "HDL",
+    "Triglycerides",
+    "Total Cholesterol",
+    "HDL/LDL Ratio",
+    "ApoB",
+    "Lipoprotein(a)",
+    "IGF-1",
+    "White Blood Count (WBC)",
+    "Red Blood Count (RBC)",
+    "Hemoglobin (Hbg)",
+    "Hematocrit (HCT)",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "Red Cell Distribution Width (RDW)",
+    "Platelets",
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Eosinophils",
+    "Basophils",
+    "Glucose",
+    "Blood Urea Nitrogen (BUN)",
+    "Creatinine",
+    "eGFR",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide, total",
+    "Calcium",
+    "Protein, total",
+    "Globulin, total",
+    "Albumin/Globulin (A/G) Ratio",
+    "Alkaline Phosphatase (ALP)",
+    "AST",
+    "ALT",
+    "Fasting Insulin",
+    "Vitamin D, 25 Hydroxy",
+    "Iron serum",
+    "TIBC",
+    "Ferritin",
+    "High Sensitivity C-Reactive Protein",
+    "Cortisol",
+    "GGT",
+    "HBa1c",
+    "Basic Urinalysis"
+   ],
+   "notes": "Page listed 'CBC with differential' and 'Comprehensive Metabolic Panel (14 components)' as grouped line items; expanded into constituents same as the two Hair panels above. Excluded 'Venipuncture LabCorp Draw Fee' line (service fee, not a marker)."
+  },
+  {
+   "title": "Total Health Panel - Comprehensive",
+   "slug": "total-health-panel-comprehensive",
+   "product_type": "panel",
+   "price_cents": 49500,
+   "markers": [
+    "Total Testosterone [LC/MS]",
+    "Free Testosterone [Equilibrium Dialysis]",
+    "Estradiol, Sensitive [LC/MS-MS]",
+    "Sex Hormone Binding Globulin (SHBG)",
+    "Progesterone [LC/MS] (Female panel)",
+    "HCG-Beta Subunit [Quant] (Female panel)",
+    "Prolactin",
+    "Cortisol",
+    "DHEA-S",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Insulin-Like Growth Factor I (IGF-1) [LC/MS]",
+    "Thyroid Stimulating Hormone (TSH)",
+    "Free T4",
+    "Free T3",
+    "Thyroid Peroxidase Antibody (TPOab)",
+    "C-Reactive Protein, High Sensitivity (hsCRP)",
+    "Apolipoprotein-B (ApoB)",
+    "Lipoprotein(a) (Lp(a))",
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "LDL:HDL Ratio",
+    "VLDL Cholesterol",
+    "Triglycerides",
+    "Blood Glucose",
+    "Fasting Insulin",
+    "HbA1c",
+    "AST",
+    "ALT",
+    "BUN",
+    "Bilirubin, Total",
+    "γ-Glutamyl Transferase (GGT)",
+    "Creatinine w/ eGFR",
+    "Prostate-Specific Antigen (PSA), Total",
+    "Prostate-Specific Antigen (PSA), Free %",
+    "Magnesium, RBC",
+    "Vitamin D, 25-OHD (25-Hydroxy)",
+    "Vitamin D2 (1,25(OH)₂D)",
+    "Vitamin D3 (1,25(OH)₂D₃)",
+    "Iron",
+    "Transferrin Saturation",
+    "Iron Saturation",
+    "TIBC",
+    "UIBC",
+    "Ferritin",
+    "Glucose",
+    "Blood Urea Nitrogen (BUN)",
+    "Creatinine",
+    "eGFR",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide, total",
+    "Calcium",
+    "Protein, total",
+    "Albumin",
+    "Globulin, total",
+    "Albumin/Globulin (A/G) Ratio",
+    "Alkaline Phosphatase (ALP)",
+    "White Blood Count (WBC)",
+    "Red Blood Count (RBC)",
+    "Hemoglobin (Hbg)",
+    "Hematocrit (HCT)",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "Red Cell Distribution Width (RDW)",
+    "Platelets",
+    "Neutrophils",
+    "Neutrophils (Absolute)",
+    "Lymphocytes",
+    "Lymphocytes (Absolute)",
+    "Neutrophil/Lymphocyte Ratio",
+    "Monocytes",
+    "Monocytes (Absolute)",
+    "Eosinophils",
+    "Eosinophils (Absolute)",
+    "Basophils",
+    "Basophils (Absolute)",
+    "Immature Cells",
+    "Immature Granulocytes",
+    "Immature Granulocytes (Absolute)",
+    "NRBC",
+    "w/ Reflex for Immature Cells"
+   ]
+  },
+  {
+   "title": "Total Health Panel - Complete",
+   "slug": "total-health-panel-complete",
+   "product_type": "panel",
+   "price_cents": 89500,
+   "markers": [
+    "Total Testosterone [LC/MS]",
+    "Free Testosterone [Equilibrium Dialysis]",
+    "Estradiol, Ultrasensitive [LC/MS]",
+    "Sex Hormone Binding Globulin (SHBG)",
+    "Prolactin",
+    "Cortisol",
+    "DHEA-S",
+    "Pregnenolone [LC/MS]",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Insulin-Like Growth Factor I (IGF-1) [LC/MS]",
+    "DHT, Total [LC/MS]",
+    "DHT, Free [Equilibrium Dialysis]",
+    "Progesterone [LC/MS]",
+    "17-OH Progesterone [LC/MS]",
+    "hCG-Beta Subunit [Quant]",
+    "Anti-Müllerian Hormone (AMH)",
+    "Thyroid Stimulating Hormone (TSH)",
+    "Free T3",
+    "Free T4",
+    "Reverse T3 [LC/MS]",
+    "Thyroglobulin Antibody (tgAb)",
+    "Thyroid Peroxidase Antibody (TPOab)",
+    "C-Reactive Protein, High Sensitivity (hsCRP)",
+    "Apolipoprotein-B (ApoB)",
+    "Homocysteine",
+    "Lipoprotein(a) (Lp(a))",
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "LDL:HDL Ratio",
+    "VLDL Cholesterol",
+    "Triglycerides",
+    "AST",
+    "ALT",
+    "BUN",
+    "Bilirubin, Total",
+    "γ-Glutamyl Transferase (GGT)",
+    "Creatinine w/ eGFR",
+    "Cystatin-C",
+    "Glucose",
+    "Blood Urea Nitrogen (BUN)",
+    "Creatinine",
+    "eGFR",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide, total",
+    "Calcium",
+    "Protein, total",
+    "Albumin",
+    "Globulin, total",
+    "Albumin/Globulin (A/G) Ratio",
+    "Alkaline Phosphatase (ALP)",
+    "Specific Gravity",
+    "pH",
+    "Urine-Color",
+    "Appearance",
+    "WBC Esterase",
+    "Protein",
+    "Ketones",
+    "Occult Blood",
+    "Bilirubin",
+    "Urobilinogen, Semi-Qn",
+    "Nitrite, Urine",
+    "Prostate-Specific Antigen (PSA), Total",
+    "Prostate-Specific Antigen (PSA), Free %",
+    "Blood Glucose",
+    "Fasting Insulin",
+    "HbA1c",
+    "Magnesium, RBC",
+    "Vitamin D, 25-OHD",
+    "Vitamin D2",
+    "Vitamin D3",
+    "Vitamin B12",
+    "Vitamin B9 (Folate)",
+    "Iron",
+    "Transferrin Saturation",
+    "Iron Saturation",
+    "TIBC",
+    "UIBC",
+    "Ferritin",
+    "White Blood Count (WBC)",
+    "Red Blood Count (RBC)",
+    "Hemoglobin (Hbg)",
+    "Hematocrit (HCT)",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "Red Cell Distribution Width (RDW)",
+    "Platelets",
+    "Neutrophils",
+    "Neutrophils (Absolute)",
+    "Lymphocytes",
+    "Lymphocytes (Absolute)",
+    "Neutrophil/Lymphocyte Ratio",
+    "Monocytes",
+    "Monocytes (Absolute)",
+    "Eosinophils",
+    "Eosinophils (Absolute)",
+    "Basophils",
+    "Basophils (Absolute)",
+    "Immature Cells",
+    "Immature Granulocytes",
+    "Immature Granulocytes (Absolute)",
+    "NRBC",
+    "Reticulocyte count"
+   ]
+  },
+  {
+   "title": "Total Health Panel - Executive",
+   "slug": "total-health-panel-executive",
+   "product_type": "panel",
+   "price_cents": 195000,
+   "markers": [
+    "Total Testosterone [LC/MS]",
+    "Free Testosterone [Equilibrium Dialysis]",
+    "Estradiol, Ultrasensitive [LC/MS]",
+    "Sex Hormone Binding Globulin (SHBG)",
+    "Progesterone [LC/MS]",
+    "Prolactin",
+    "Cortisol",
+    "DHEA-S",
+    "Pregnenolone [LC/MS]",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Insulin-Like Growth Factor I (IGF-1) [LC/MS]",
+    "Thyroid Stimulating Hormone (TSH)",
+    "Free T3",
+    "Free T4",
+    "Reverse T3 [LC/MS]",
+    "Thyroglobulin Antibody (tgAb)",
+    "Thyroid Peroxidase Antibody (TPOab)",
+    "DHT, Total [LC/MS]",
+    "DHT, Free [Equilibrium Dialysis]",
+    "17-OH Progesterone [LC/MS]",
+    "HCG-Beta Subunit [Quant]",
+    "Anti-Müllerian Hormone (AMH)",
+    "C-Reactive Protein, High Sensitivity (hsCRP)",
+    "Apolipoprotein-B (ApoB)",
+    "Apolipoprotein-A1 (ApoA1)",
+    "ApoB:ApoA1 Ratio",
+    "Homocysteine",
+    "Lipoprotein-associated phospholipase A2 (Lp-PLA2)",
+    "Lipoprotein(a) (Lp(a))",
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "LDL:HDL Ratio",
+    "VLDL Cholesterol",
+    "Triglycerides",
+    "Magnesium, RBC",
+    "Vitamin D, 25-OHD",
+    "Vitamin D2",
+    "Vitamin D3",
+    "Vitamin B12",
+    "Vitamin B9 (Folate, RBC)",
+    "Zinc, Plasma",
+    "Ceruloplasmin",
+    "Copper, RBC",
+    "Methylmalonic Acid (MMA)",
+    "EPA [LC/MS]",
+    "DHA [LC/MS]",
+    "DPA [LC/MS]",
+    "Omega-3, Total",
+    "Linoleic Acid (LA) [LC/MS]",
+    "Arachidonic Acid (AA) [LC/MS]",
+    "Omega-6, Total",
+    "Omega-6/Omega-3 Ratio",
+    "Arachidonic Acid/EPA Ratio",
+    "Omega Index™",
+    "Iron",
+    "Transferrin Saturation",
+    "Iron Saturation",
+    "TIBC",
+    "UIBC",
+    "Ferritin",
+    "White Blood Count (WBC)",
+    "Red Blood Count (RBC)",
+    "Hemoglobin (Hbg)",
+    "Hematocrit (HCT)",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "Red Cell Distribution Width (RDW)",
+    "Platelets",
+    "Neutrophils",
+    "Neutrophils (Absolute)",
+    "Lymphocytes",
+    "Lymphocytes (Absolute)",
+    "Neutrophil/Lymphocyte Ratio",
+    "Monocytes",
+    "Monocytes (Absolute)",
+    "Eosinophils",
+    "Eosinophils (Absolute)",
+    "Basophils",
+    "Basophils (Absolute)",
+    "Immature Cells",
+    "Immature Granulocytes",
+    "Immature Granulocytes (Absolute)",
+    "NRBC",
+    "Arsenic",
+    "Mercury",
+    "Lead",
+    "Blood Glucose",
+    "Fasting Insulin",
+    "HbA1c",
+    "Fructosamine",
+    "Uric Acid",
+    "AST",
+    "ALT",
+    "BUN",
+    "Bilirubin, Total",
+    "γ-Glutamyl Transferase (GGT)",
+    "Creatinine w/ eGFR",
+    "Cystatin-C",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide, total",
+    "Calcium",
+    "Protein, total",
+    "Albumin",
+    "Globulin, total",
+    "Albumin/Globulin (A/G) Ratio",
+    "Alkaline Phosphatase (ALP)",
+    "Specific Gravity",
+    "pH",
+    "Urine-Color",
+    "Appearance",
+    "WBC Esterase",
+    "Protein",
+    "Glucose",
+    "Ketones",
+    "Occult Blood",
+    "Bilirubin",
+    "Urobilinogen, Semi-Qn",
+    "Nitrite, Urine",
+    "Lipase",
+    "Prostate-Specific Antigen (PSA), Total",
+    "Prostate-Specific Antigen (PSA), Free %",
+    "APOE, DNA Genotyping",
+    "Trimethylamine N-oxide (TMAO) [LCMS]"
+   ]
+  },
+  {
+   "title": "ADMA & SDMA [LC/MS]",
+   "slug": "adma-lc-ms-sdma-lc-ms",
+   "product_type": "ala-carte",
+   "price_cents": 7700,
+   "markers": [
+    "Asymmetric dimethylarginine (ADMA)",
+    "Symmetric dimethylarginine (SDMA)"
+   ]
+  },
+  {
+   "title": "Complete Blood Count (CBC) with NLR, Differential, and Platelets",
+   "slug": "complete-blood-count-cbc-with-nlr-differential-and-platelets",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "markers": [
+    "White Blood Count (WBC)",
+    "Red Blood Count (RBC)",
+    "Hemoglobin (Hbg)",
+    "Hematocrit (HCT)",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "Red Cell Distribution Width (RDW)",
+    "Platelets",
+    "Neutrophils",
+    "Neutrophils (Absolute)",
+    "Lymphocytes",
+    "Lymphocytes (Absolute)",
+    "Neutrophil/Lymphocyte Ratio",
+    "Monocytes",
+    "Monocytes (Absolute)",
+    "Eosinophils",
+    "Eosinophils (Absolute)",
+    "Basophils",
+    "Basophils (Absolute)",
+    "Immature Cells",
+    "Immature Granulocytes",
+    "Immature Granulocytes (Absolute)",
+    "NRBC",
+    "w/ Reflex for Immature Cells"
+   ]
+  },
+  {
+   "title": "Comprehensive Metabolic Panel (CMP)",
+   "slug": "comprehensive-metabolic-panel-cmp",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "markers": [
+    "Glucose",
+    "Blood Urea Nitrogen (BUN)",
+    "Creatinine",
+    "eGFR",
+    "BUN/Creatinine Ratio",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide, total",
+    "Calcium",
+    "Protein, total",
+    "Albumin",
+    "Globulin, total",
+    "Albumin/Globulin (A/G) Ratio",
+    "Alkaline Phosphatase (ALP)",
+    "AST",
+    "ALT"
+   ]
+  },
+  {
+   "title": "Lipid Panel (Total Cholesterol, HDL, LDL, VLDL, Triglycerides, HDL/LDL Ratio)",
+   "slug": "lipid-panel-total-cholesterol-hdl-ldl-vldl-triglycerides-hdl-ldl-ratio",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "markers": [
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "VLDL Cholesterol (calc)",
+    "Triglycerides",
+    "HDL/LDL Ratio"
+   ]
+  },
+  {
+   "title": "Iron Panel (Iron, Transferrin Saturation, TIBC, UIBC)",
+   "slug": "iron-panel-iron-transferrin-saturation-tibc-uibc",
+   "product_type": "ala-carte",
+   "price_cents": 950,
+   "markers": [
+    "Iron",
+    "Iron (Transferrin) Saturation %",
+    "Total Iron-binding Capacity (TIBC)",
+    "Unsaturated Iron-binding Capacity (UIBC)"
+   ]
+  },
+  {
+   "title": "Thyroid Antibodies (TgAb & TPOAb)",
+   "slug": "thyroid-antibodies-tgab-tpoab",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Thyroglobulin Antibody (TgAb)",
+    "Thyroid Peroxidase (TPO) Ab (TPOAb)"
+   ]
+  },
+  {
+   "title": "Total Testosterone [LC/MS] & Free Testosterone [Equilibrium Dialysis]",
+   "slug": "total-testosterone-lc-ms-free-testosterone-equilibrium-dialysis",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "Total Testosterone (LC/MS)",
+    "Free Testosterone (Equilibrium Dialysis)"
+   ]
+  },
+  {
+   "title": "Total Testosterone, Standard [ECLIA] & Free Testosterone [Direct]",
+   "slug": "total-testosterone-standard-eclia-free-testosterone-direct",
+   "product_type": "ala-carte",
+   "price_cents": 5500,
+   "markers": [
+    "Total Testosterone, Standard [ECLIA]",
+    "Free Testosterone [Direct]"
+   ]
+  },
+  {
+   "title": "Luteinizing Hormone (LH) & Follicle-Stimulating Hormone (FSH)",
+   "slug": "luteinizing-hormone-lh-follicle-stimulating-hormone-fsh",
+   "product_type": "ala-carte",
+   "price_cents": 3500,
+   "markers": [
+    "Luteinizing Hormone (LH)",
+    "Follicle-stimulating hormone (FSH)"
+   ]
+  },
+  {
+   "title": "Total DHT [LC/MS] & Free DHT [Equilibrium Dialysis]",
+   "slug": "total-dht-lc-ms-free-dht-dialysis",
+   "product_type": "ala-carte",
+   "price_cents": 9800,
+   "markers": [
+    "Total Dihydrotestosterone (DHT)",
+    "Free Dihydrotestosterone (DHT)"
+   ]
+  },
+  {
+   "title": "Vitamin B12 & Folate (Folic Acid), Serum",
+   "slug": "vitamin-b12-folate-folic-acid-serum",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Vitamin B12",
+    "Folate (Folic Acid), Serum"
+   ]
+  },
+  {
+   "title": "Parathyroid Hormone (PTH) & Calcium",
+   "slug": "parathyroid-hormone-pth-calcium",
+   "product_type": "ala-carte",
+   "price_cents": 7500,
+   "markers": [
+    "Parathyroid Hormone (PTH)",
+    "Calcium"
+   ]
+  },
+  {
+   "title": "OmegaCheck™ (EPA & DPA & DHA) (LC/MS)",
+   "slug": "omega-check",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "EPA",
+    "DPA",
+    "DHA",
+    "Omega-3, Total",
+    "Linoleic Acid",
+    "Arachidonic Acid",
+    "Omega-6, Total",
+    "Omega-6/Omega-3 Ratio",
+    "Arachidonic Acid/EPA Ratio"
+   ]
+  },
+  {
+   "title": "Prostate Specific Antigen (PSA), Total + Free + % Free",
+   "slug": "prostate-specific-antigen-psa",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "Prostate-Specific Antigen (PSA), Total",
+    "Prostate-Specific Antigen (PSA), Free",
+    "Prostate-Specific Antigen (PSA), Free %"
+   ]
+  },
+  {
+   "title": "17-OH Progesterone (17-OHP) [LC/MS]",
+   "slug": "17-oh-progesterone-lc-ms",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "17-OH Progesterone (17-OHP) [LC/MS]"
+   ]
+  },
+  {
+   "title": "ACTH, Plasma",
+   "slug": "acth-plasma",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "ACTH, Plasma"
+   ]
+  },
+  {
+   "title": "Aldosterone [LC/MS]",
+   "slug": "aldosterone-lc-ms",
+   "product_type": "ala-carte",
+   "price_cents": 6800,
+   "markers": [
+    "Aldosterone [LC/MS]"
+   ]
+  },
+  {
+   "title": "Amylase",
+   "slug": "amylase",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "markers": [
+    "Amylase"
+   ]
+  },
+  {
+   "title": "Androgen Receptor Sensitivity (CAG Repeat Genetic Test)",
+   "slug": "androgen-receptor-cag-repeat-genetic-test",
+   "product_type": "ala-carte",
+   "price_cents": 50000,
+   "markers": [
+    "Androgen Receptor Sensitivity (CAG Repeat Genetic Test)"
+   ]
+  },
+  {
+   "title": "Androstenedione (4-Androstenedione) [LC/MS]",
+   "slug": "androstenedione-4-androstenedione-lc-ms",
+   "product_type": "ala-carte",
+   "price_cents": 9800,
+   "markers": [
+    "Androstenedione (4-Androstenedione) [LC/MS]"
+   ]
+  },
+  {
+   "title": "Anti-Mullerian Hormone (AMH)",
+   "slug": "anti-mullerore-amh",
+   "product_type": "ala-carte",
+   "price_cents": 5500,
+   "markers": [
+    "Anti-Mullerian Hormone (AMH)"
+   ]
+  },
+  {
+   "title": "Antinuclear Antibodies (ANA), IFA",
+   "slug": "antinuclear-antibodies-ana-ifa",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "markers": [
+    "Antinuclear Antibodies (ANA), IFA"
+   ]
+  },
+  {
+   "title": "APOE Genotyping (Alzheimer's Risk)",
+   "slug": "apoe-genotyping-alzheimers-risk",
+   "product_type": "ala-carte",
+   "price_cents": 20000,
+   "markers": [
+    "APOE Genotyping (Alzheimer's Risk)"
+   ]
+  },
+  {
+   "title": "Apolipoprotein A-1 (ApoA1)",
+   "slug": "apolipoprotein-a-1-apoa1",
+   "product_type": "ala-carte",
+   "price_cents": 2900,
+   "markers": [
+    "Apolipoprotein A-1 (ApoA1)"
+   ]
+  },
+  {
+   "title": "Apolipoprotein B (ApoB)",
+   "slug": "apolipoprotein-b-apob",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Apolipoprotein B (ApoB)"
+   ]
+  },
+  {
+   "title": "C-Peptide, Serum",
+   "slug": "c-peptide-serum",
+   "product_type": "ala-carte",
+   "price_cents": 2600,
+   "markers": [
+    "C-Peptide, Serum"
+   ]
+  },
+  {
+   "title": "C-Reactive Protein, High Sensitivity (hs-CRP)",
+   "slug": "c-reactive-protein-high-sensitivity-hs-crp",
+   "product_type": "ala-carte",
+   "price_cents": 1850,
+   "markers": [
+    "C-Reactive Protein, High Sensitivity (hs-CRP)"
+   ]
+  },
+  {
+   "title": "Calcitonin (Thyrocalcitonin)",
+   "slug": "calcitonin-thyrocalcitonin",
+   "product_type": "ala-carte",
+   "price_cents": 6400,
+   "markers": [
+    "Calcitonin (Thyrocalcitonin)"
+   ]
+  },
+  {
+   "title": "Cancer Antigen 125 (CA 125)",
+   "slug": "cancer-antigen-125-ca-125",
+   "product_type": "ala-carte",
+   "price_cents": 3500,
+   "markers": [
+    "Cancer Antigen 125 (CA 125)"
+   ]
+  },
+  {
+   "title": "Cancer Antigen 19-9 (CA 19-9)",
+   "slug": "cancer-antigen-19-9-ca-19-9",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Cancer Antigen 19-9 (CA 19-9)"
+   ]
+  },
+  {
+   "title": "Carcinoembryonic Antigen (CEA)",
+   "slug": "carcinoembryonic-antigen-cea",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Carcinoembryonic Antigen (CEA)"
+   ]
+  },
+  {
+   "title": "Carnitine, Total and Free",
+   "slug": "carnitine-total-and-free",
+   "product_type": "ala-carte",
+   "price_cents": 12000,
+   "markers": [
+    "Carnitine, Total and Free"
+   ]
+  },
+  {
+   "title": "Ceruloplasmin",
+   "slug": "ceruloplasmin",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Ceruloplasmin"
+   ]
+  },
+  {
+   "title": "Coenzyme Q10 (CoQ10) [LC/MS]",
+   "slug": "coenzyme-q10-total",
+   "product_type": "ala-carte",
+   "price_cents": 8000,
+   "markers": [
+    "Coenzyme Q10 (CoQ10) [LC/MS]"
+   ]
+  },
+  {
+   "title": "Copper, RBC [ICP/MS]",
+   "slug": "glucose-6-phosphate-dehydrogenase-g6pd-quantitative-blood-and-hemoglobin",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "markers": [
+    "Copper, RBC [ICP/MS]"
+   ],
+   "notes": "Sitemap slug for this product is stale/mislabeled (references a G6PD test that no longer exists at this URL) - current live page content is 'Copper, RBC [ICP/MS]'. There may be a separate current G6PD product under an unlisted slug; not found in this catalog pass."
+  },
+  {
+   "title": "Copper, Serum [ICP/MS]",
+   "slug": "copper-serum",
+   "product_type": "ala-carte",
+   "price_cents": 3400,
+   "markers": [
+    "Copper, Serum [ICP/MS]"
+   ]
+  },
+  {
+   "title": "Cortisol",
+   "slug": "cortisol",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "markers": [
+    "Cortisol"
+   ]
+  },
+  {
+   "title": "Cystatin C with eGFR",
+   "slug": "cystatin-c-with-egfr",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Cystatin C with eGFR"
+   ]
+  },
+  {
+   "title": "D-Dimer",
+   "slug": "d-dimer",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "D-Dimer"
+   ]
+  },
+  {
+   "title": "Dehydroepiandrosterone Sulfate (DHEA-S)",
+   "slug": "dehydroepiandrosterone-sulfate-dhea-s",
+   "product_type": "ala-carte",
+   "price_cents": 1900,
+   "markers": [
+    "Dehydroepiandrosterone Sulfate (DHEA-S)"
+   ]
+  },
+  {
+   "title": "DHEA (Dehydroepiandrosterone) [LC/MS]",
+   "slug": "dhea-dehydroepiandrosterone-lc-ms",
+   "product_type": "ala-carte",
+   "price_cents": 4950,
+   "markers": [
+    "DHEA (Dehydroepiandrosterone) [LC/MS]"
+   ]
+  },
+  {
+   "title": "Enhanced Liver Fibrosis (ELF) Test",
+   "slug": "enhanced-liver-fibrosis-elf-test",
+   "product_type": "ala-carte",
+   "price_cents": 25000,
+   "markers": [
+    "Enhanced Liver Fibrosis (ELF) Test"
+   ]
+  },
+  {
+   "title": "Erythrocyte Sedimentation Rate (ESR) - Westergren",
+   "slug": "erythrocyte-sedimentation-rate-esr-westergren",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "markers": [
+    "Erythrocyte Sedimentation Rate (ESR) - Westergren"
+   ]
+  },
+  {
+   "title": "Estradiol, Sensitive [LC/MS-MS]",
+   "slug": "estradiol-sensitive-lc-ms-ms",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Estradiol, Sensitive [LC/MS-MS]"
+   ]
+  },
+  {
+   "title": "Estradiol, Standard (ECLIA)",
+   "slug": "estradiol-standard-eclia",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Estradiol, Standard (ECLIA)"
+   ]
+  },
+  {
+   "title": "Estrogens, Total",
+   "slug": "estrogens-total",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Estrogens, Total"
+   ]
+  },
+  {
+   "title": "F2-Isoprostane/Creatinine, Urinalysis [LC-MS/MS]",
+   "slug": "f2-isoprostane-creatinine",
+   "product_type": "ala-carte",
+   "price_cents": 12000,
+   "markers": [
+    "F2-Isoprostane/Creatinine, Urinalysis [LC-MS/MS]"
+   ]
+  },
+  {
+   "title": "Factor II Activity (Clotting)",
+   "slug": "factor-ii-activity",
+   "product_type": "ala-carte",
+   "price_cents": 8800,
+   "markers": [
+    "Factor II Activity (Clotting)"
+   ]
+  },
+  {
+   "title": "Factor V Leiden Mutation, DNA Analysis",
+   "slug": "factor-v-leiden-mutation",
+   "product_type": "ala-carte",
+   "price_cents": 17500,
+   "markers": [
+    "Factor V Leiden Mutation, DNA Analysis"
+   ]
+  },
+  {
+   "title": "Ferritin",
+   "slug": "ferritin",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "markers": [
+    "Ferritin"
+   ]
+  },
+  {
+   "title": "Fibrinogen (Factor I) Activity",
+   "slug": "fibrinogen-factor-i-activity",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Fibrinogen (Factor I) Activity"
+   ]
+  },
+  {
+   "title": "Folate (Folic Acid), Serum",
+   "slug": "folate-folic-acid-serum",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "markers": [
+    "Folate (Folic Acid), Serum"
+   ]
+  },
+  {
+   "title": "Folate, RBC",
+   "slug": "folate-rbc",
+   "product_type": "ala-carte",
+   "price_cents": 5400,
+   "markers": [
+    "Folate, RBC"
+   ]
+  },
+  {
+   "title": "Follicle-Stimulating Hormone (FSH)",
+   "slug": "follicle-stimulating-hormone-fsh-1",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Follicle-Stimulating Hormone (FSH)"
+   ]
+  },
+  {
+   "title": "Free Thyroxine (FT4) (Free T4)",
+   "slug": "free-thyroxine-ft4",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "markers": [
+    "Free Thyroxine (FT4) (Free T4)"
+   ]
+  },
+  {
+   "title": "Free Triiodothyronine (FT3) (Free T3)",
+   "slug": "free-triiodothyronine-ft3",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Free Triiodothyronine (FT3) (Free T3)"
+   ]
+  },
+  {
+   "title": "Fructosamine",
+   "slug": "fructosamine",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Fructosamine"
+   ]
+  },
+  {
+   "title": "GGT (γ-Glutamyl Transferase)",
+   "slug": "ggt-%CE%B3-glutamyl-transferase",
+   "product_type": "ala-carte",
+   "price_cents": 700,
+   "markers": [
+    "GGT (γ-Glutamyl Transferase)"
+   ]
+  },
+  {
+   "title": "Growth Hormone, Serum",
+   "slug": "growth-hormone-serum",
+   "product_type": "ala-carte",
+   "price_cents": 2950,
+   "markers": [
+    "Growth Hormone, Serum"
+   ]
+  },
+  {
+   "title": "HBa1c (Hemoglobin A1c)",
+   "slug": "hba1c-hemoglobin-a1c",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "markers": [
+    "HBa1c (Hemoglobin A1c)"
+   ]
+  },
+  {
+   "title": "hCG Beta subunit, Qnt, Serum",
+   "slug": "hcg-beta-subunit-qnt-serum",
+   "product_type": "ala-carte",
+   "price_cents": 4500,
+   "markers": [
+    "hCG Beta subunit, Qnt, Serum"
+   ]
+  },
+  {
+   "title": "hCG Beta subunit, Qual",
+   "slug": "hcg-beta-subunit-qual",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "hCG Beta subunit, Qual"
+   ]
+  },
+  {
+   "title": "Hereditary Hemochromatosis (HFE), DNA Analysis",
+   "slug": "hereditary-hemochromatosis-hfe-dna-analysis",
+   "product_type": "ala-carte",
+   "price_cents": 20000,
+   "markers": [
+    "Hereditary Hemochromatosis (HFE), DNA Analysis"
+   ]
+  },
+  {
+   "title": "Homocysteine",
+   "slug": "homocysteine",
+   "product_type": "ala-carte",
+   "price_cents": 2045,
+   "markers": [
+    "Homocysteine"
+   ]
+  },
+  {
+   "title": "Insulin (Fasting Insulin)",
+   "slug": "insulin",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "markers": [
+    "Insulin (Fasting Insulin)"
+   ]
+  },
+  {
+   "title": "Insulin Antibodies (IAA)",
+   "slug": "insulin-antibodies",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "Insulin Antibodies (IAA)"
+   ]
+  },
+  {
+   "title": "Insulin-like Growth Factor 1 (IGF-1)",
+   "slug": "insulin-like-growth-factor-1-igf-1",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Insulin-like Growth Factor 1 (IGF-1)"
+   ]
+  },
+  {
+   "title": "Iodine, Serum [ICP/MS]",
+   "slug": "iodine-serum",
+   "product_type": "ala-carte",
+   "price_cents": 4800,
+   "markers": [
+    "Iodine, Serum [ICP/MS]"
+   ]
+  },
+  {
+   "title": "Lipase",
+   "slug": "lipase",
+   "product_type": "ala-carte",
+   "price_cents": 1200,
+   "markers": [
+    "Lipase"
+   ]
+  },
+  {
+   "title": "Lithium [ICP/MS]",
+   "slug": "lithium",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "markers": [
+    "Lithium [ICP/MS]"
+   ]
+  },
+  {
+   "title": "Lp-PLA2 Activity (Lipoprotein-associated Phospholipase A2 Activity)",
+   "slug": "lp-pla2-activity",
+   "product_type": "ala-carte",
+   "price_cents": 6000,
+   "markers": [
+    "Lp-PLA2 Activity (Lipoprotein-associated Phospholipase A2 Activity)"
+   ]
+  },
+  {
+   "title": "Luteinizing Hormone (LH)",
+   "slug": "luteinizing-hormone-lh",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Luteinizing Hormone (LH)"
+   ]
+  },
+  {
+   "title": "Magnesium",
+   "slug": "magnesium",
+   "product_type": "ala-carte",
+   "price_cents": 1300,
+   "markers": [
+    "Magnesium"
+   ]
+  },
+  {
+   "title": "Magnesium, RBC [ICP/MS]",
+   "slug": "magnesium-rbc-icp-ms",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Magnesium, RBC [ICP/MS]"
+   ]
+  },
+  {
+   "title": "Methylmalonic Acid (MMA), Serum",
+   "slug": "methylmalonic-acid-serum",
+   "product_type": "ala-carte",
+   "price_cents": 8000,
+   "markers": [
+    "Methylmalonic Acid (MMA), Serum"
+   ]
+  },
+  {
+   "title": "MTHFR, DNA Analysis",
+   "slug": "mthfr-dna-analysis",
+   "product_type": "ala-carte",
+   "price_cents": 22500,
+   "markers": [
+    "MTHFR, DNA Analysis"
+   ]
+  },
+  {
+   "title": "Myeloperoxidase (MPO)",
+   "slug": "myeloperoxidase-mpo",
+   "product_type": "ala-carte",
+   "price_cents": 8000,
+   "markers": [
+    "Myeloperoxidase (MPO)"
+   ]
+  },
+  {
+   "title": "Osteocalcin, Serum",
+   "slug": "osteocalcin-serum",
+   "product_type": "ala-carte",
+   "price_cents": 10000,
+   "markers": [
+    "Osteocalcin, Serum"
+   ]
+  },
+  {
+   "title": "Pregnenolone [LC/MS]",
+   "slug": "pregnenolone-lc-ms",
+   "product_type": "ala-carte",
+   "price_cents": 5500,
+   "markers": [
+    "Pregnenolone [LC/MS]"
+   ]
+  },
+  {
+   "title": "Progesterone [LC/MS]",
+   "slug": "progesterone",
+   "product_type": "ala-carte",
+   "price_cents": 1700,
+   "markers": [
+    "Progesterone [LC/MS]"
+   ]
+  },
+  {
+   "title": "Prolactin",
+   "slug": "prolactin",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "markers": [
+    "Prolactin"
+   ]
+  },
+  {
+   "title": "pTau-217 (AD-Detect®) (Phosphorylated tau217)",
+   "slug": "phosphorylated-tau-217-ptau-217-plasma",
+   "product_type": "ala-carte",
+   "price_cents": 30000,
+   "markers": [
+    "pTau-217 (AD-Detect®) (Phosphorylated tau217)"
+   ]
+  },
+  {
+   "title": "Reverse T3 [LC/MS]",
+   "slug": "reverse-t3-lc-ms",
+   "product_type": "ala-carte",
+   "price_cents": 4500,
+   "markers": [
+    "Reverse T3 [LC/MS]"
+   ]
+  },
+  {
+   "title": "Rheumatoid Factor (RF)",
+   "slug": "rheumatoid-factor-rf-1",
+   "product_type": "ala-carte",
+   "price_cents": 1400,
+   "markers": [
+    "Rheumatoid Factor (RF)"
+   ]
+  },
+  {
+   "title": "Selenium, Blood (ICP/MS)",
+   "slug": "selenium-blood-icp-ms",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Selenium, Blood (ICP/MS)"
+   ]
+  },
+  {
+   "title": "Sex Hormone-Binding Globulin (SHBG)",
+   "slug": "sex-hormone-binding-globulin-shbg",
+   "product_type": "ala-carte",
+   "price_cents": 2500,
+   "markers": [
+    "Sex Hormone-Binding Globulin (SHBG)"
+   ]
+  },
+  {
+   "title": "Sirolimus (Rapamycin/Rapamune), Whole Blood [LC/MS-MS]",
+   "slug": "sirolimus-rapamycin-rapamune-whole-blood-lc-ms-ms",
+   "product_type": "ala-carte",
+   "price_cents": 10000,
+   "markers": [
+    "Sirolimus (Rapamycin/Rapamune), Whole Blood [LC/MS-MS]"
+   ]
+  },
+  {
+   "title": "Thyroglobulin Antibody",
+   "slug": "thyroglobulin-antibody",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "Thyroglobulin Antibody"
+   ]
+  },
+  {
+   "title": "Thyroid Peroxidase (TPO) Ab",
+   "slug": "thyroid-peroxidase-tpo-ab",
+   "product_type": "ala-carte",
+   "price_cents": 1500,
+   "markers": [
+    "Thyroid Peroxidase (TPO) Ab"
+   ]
+  },
+  {
+   "title": "Thyroid-Stimulating Hormone (TSH)",
+   "slug": "thyroid-stimulating-hormone-tsh",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "markers": [
+    "Thyroid-Stimulating Hormone (TSH)"
+   ]
+  },
+  {
+   "title": "Thyroid-stimulating Immunoglobulin (TSI)",
+   "slug": "thyroid-stimulating-immunoglobulin-tsi-1",
+   "product_type": "ala-carte",
+   "price_cents": 12500,
+   "markers": [
+    "Thyroid-stimulating Immunoglobulin (TSI)"
+   ]
+  },
+  {
+   "title": "Thyroxine Binding Globulin (TBG)",
+   "slug": "thyroxine-binding-globulin-tbg",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Thyroxine Binding Globulin (TBG)"
+   ]
+  },
+  {
+   "title": "Total Testosterone [LC/MS]",
+   "slug": "total-testosterone-lc-ms",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "markers": [
+    "Total Testosterone [LC/MS]"
+   ]
+  },
+  {
+   "title": "Transferrin",
+   "slug": "transferrin-1",
+   "product_type": "ala-carte",
+   "price_cents": 1900,
+   "markers": [
+    "Transferrin"
+   ]
+  },
+  {
+   "title": "Transforming Growth Factor beta 1 (TGF ß-1)",
+   "slug": "transforming-growth-factor-beta-1-tgf-ss-1",
+   "product_type": "ala-carte",
+   "price_cents": 15000,
+   "markers": [
+    "Transforming Growth Factor beta 1 (TGF ß-1)"
+   ]
+  },
+  {
+   "title": "Trimethylamine N-oxide (TMAO) [LC/MS-MS]",
+   "slug": "trimethylamine-n-oxide-tmao",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Trimethylamine N-oxide (TMAO) [LC/MS-MS]"
+   ]
+  },
+  {
+   "title": "Tumor Necrosis Factor-Alpha (TNF-α)",
+   "slug": "tumor-necrosis-factor-alpha-tnf-%CE%B1",
+   "product_type": "ala-carte",
+   "price_cents": 7000,
+   "markers": [
+    "Tumor Necrosis Factor-Alpha (TNF-α)"
+   ]
+  },
+  {
+   "title": "Uric Acid",
+   "slug": "uric-acid",
+   "product_type": "ala-carte",
+   "price_cents": 600,
+   "markers": [
+    "Uric Acid"
+   ]
+  },
+  {
+   "title": "Urinalysis, Routine",
+   "slug": "urinalysis-routine",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "markers": [
+    "Urinalysis, Routine"
+   ]
+  },
+  {
+   "title": "Vitamin A, Serum",
+   "slug": "vitamin-a-serum",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Vitamin A, Serum"
+   ]
+  },
+  {
+   "title": "Vitamin B1 (Thiamine), Blood",
+   "slug": "vitamin-b1-thiamine-blood",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "Vitamin B1 (Thiamine), Blood"
+   ]
+  },
+  {
+   "title": "Vitamin B12",
+   "slug": "vitamin-b12",
+   "product_type": "ala-carte",
+   "price_cents": 1900,
+   "markers": [
+    "Vitamin B12"
+   ]
+  },
+  {
+   "title": "Vitamin B5 (Pantothenic Acid) [LC-MS/MS]",
+   "slug": "vitamin-b5",
+   "product_type": "ala-carte",
+   "price_cents": 10000,
+   "markers": [
+    "Vitamin B5 (Pantothenic Acid) [LC-MS/MS]"
+   ]
+  },
+  {
+   "title": "Vitamin C [LC/MS-MS]",
+   "slug": "vitamin-c",
+   "product_type": "ala-carte",
+   "price_cents": 2500,
+   "markers": [
+    "Vitamin C [LC/MS-MS]"
+   ]
+  },
+  {
+   "title": "Vitamin D (25-Hydroxy)",
+   "slug": "vitamin-d-25-hydroxy",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Vitamin D (25-Hydroxy)"
+   ]
+  },
+  {
+   "title": "Zinc, Plasma",
+   "slug": "zinc-serum",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Zinc, Plasma"
+   ]
+  },
+  {
+   "title": "Zinc, RBC",
+   "slug": "zinc-rbc",
+   "product_type": "ala-carte",
+   "price_cents": 9500,
+   "markers": [
+    "Zinc, RBC"
+   ]
+  },
+  {
+   "title": "Strength & Hormone Performance Panel",
+   "slug": "strength-hormone-performance-panel",
+   "product_type": "panel",
+   "price_cents": 52500,
+   "markers": [
+    "Total Testosterone [LC/MS]",
+    "Free Testosterone [Equilibrium Dialysis]",
+    "Estradiol, Sensitive [LC/MS]",
+    "Sex Hormone-Binding Globulin (SHBG)",
+    "Total DHT [LC/MS]",
+    "Free DHT [Equilibrium Dialysis]",
+    "Prolactin",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Progesterone [LC/MS]",
+    "Prostate-Specific Antigen (PSA), Total, Free & % Free",
+    "Insulin-Like Growth Factor 1 (IGF-1)",
+    "DHEA-S",
+    "Cortisol",
+    "Thyroid-Stimulating Hormone (TSH)",
+    "Free T3 (FT3)",
+    "Free T4 (FT4)",
+    "Cystatin C with eGFR",
+    "Comprehensive Metabolic Panel (CMP)",
+    "HbA1c",
+    "Fasting Insulin",
+    "Lipid Panel (Total Cholesterol, HDL, LDL, VLDL, Triglycerides)",
+    "Apolipoprotein B (ApoB)",
+    "C-Reactive Protein, High Sensitivity (hs-CRP)",
+    "Complete Blood Count (CBC) with NLR, Differential & Platelets",
+    "Ferritin",
+    "Vitamin D (25-Hydroxy)",
+    "Zinc, Plasma"
+   ]
+  },
+  {
+   "title": "Athlete Foundation Panel",
+   "slug": "athlete-foundation-panel",
+   "product_type": "panel",
+   "price_cents": 36500,
+   "markers": [
+    "Comprehensive Metabolic Panel (CMP)",
+    "HbA1c",
+    "Fasting Insulin",
+    "Total Cholesterol, HDL, LDL, VLDL, Triglycerides",
+    "C-Reactive Protein, High Sensitivity (hs-CRP)",
+    "Complete Blood Count (CBC) with NLR, Differential & Platelets",
+    "Iron, TIBC, UIBC, Transferrin Saturation",
+    "Ferritin",
+    "Vitamin D (25-Hydroxy)",
+    "Vitamin B12 & Folate",
+    "Magnesium, RBC",
+    "Thyroid-Stimulating Hormone (TSH)",
+    "Free T3 (FT3)",
+    "Free T4 (FT4)",
+    "Total Testosterone (ECLIA)",
+    "Free Testosterone (Direct)",
+    "Sex Hormone-Binding Globulin (SHBG)",
+    "Estradiol, Sensitive [LC/MS]",
+    "Prolactin",
+    "Progesterone [LC/MS]",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Cortisol",
+    "DHEA-S"
+   ]
+  },
+  {
+   "title": "Hormone Protocol Monitoring Panel",
+   "slug": "hormone-protocol-monitoring-panel",
+   "product_type": "panel",
+   "price_cents": 49500,
+   "markers": [
+    "Total Testosterone [LC/MS]",
+    "Free Testosterone [Equilibrium Dialysis]",
+    "Estradiol, Sensitive [LC/MS]",
+    "Sex Hormone-Binding Globulin (SHBG)",
+    "Prolactin",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Insulin-Like Growth Factor 1 (IGF-1)",
+    "Progesterone [LC/MS]",
+    "Prostate-Specific Antigen (PSA), Total, Free & % Free",
+    "Lipid Panel (Total Cholesterol, HDL, LDL, VLDL, Triglycerides)",
+    "Apolipoprotein B (ApoB)",
+    "Lipoprotein(a)",
+    "Homocysteine",
+    "C-Reactive Protein, High Sensitivity (hs-CRP)",
+    "Cystatin C with eGFR",
+    "Urine Albumin-Creatinine Ratio (uACR)",
+    "Urinalysis, Routine",
+    "Comprehensive Metabolic Panel (CMP)",
+    "γ-Glutamyl Transferase (GGT)",
+    "HbA1c",
+    "Fasting Insulin",
+    "Complete Blood Count (CBC) with NLR, Differential & Platelets (includes hematocrit)",
+    "Iron, TIBC, UIBC, Transferrin Saturation",
+    "Ferritin",
+    "Thyroid-Stimulating Hormone (TSH)",
+    "Free T4 (FT4)",
+    "Free T3 (FT3)"
+   ]
+  },
+  {
+   "title": "Endurance & Energy Panel",
+   "slug": "endurance-energy-panel",
+   "product_type": "panel",
+   "price_cents": 55000,
+   "markers": [
+    "Complete Blood Count (CBC) with NLR, Differential & Platelets",
+    "Iron, TIBC, UIBC, Transferrin Saturation",
+    "Ferritin",
+    "Transferrin",
+    "Leptin",
+    "Fasting Insulin",
+    "Reverse T3 [LC/MS]",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Thyroid-Stimulating Hormone (TSH)",
+    "Free T3 (FT3)",
+    "Free T4 (FT4)",
+    "Total Testosterone (ECLIA)",
+    "Free Testosterone (Direct)",
+    "Sex Hormone-Binding Globulin (SHBG)",
+    "Estradiol, Sensitive [LC/MS]",
+    "Cortisol",
+    "Vitamin D (25-Hydroxy)",
+    "Vitamin B12 & Folate",
+    "Magnesium, RBC",
+    "Zinc, Plasma",
+    "Copper, Serum",
+    "OmegaCheck (EPA, DPA, DHA)",
+    "Comprehensive Metabolic Panel (CMP)",
+    "C-Reactive Protein, High Sensitivity (hs-CRP)"
+   ]
+  },
+  {
+   "title": "CYP2D6 Genotype (Drug Metabolism)",
+   "slug": "cyp2d6-genotype-drug-metabolism",
+   "product_type": "ala-carte",
+   "price_cents": 50600,
+   "markers": [
+    "CYP2D6 Genotype (Drug Metabolism)"
+   ]
+  },
+  {
+   "title": "Haptoglobin",
+   "slug": "haptoglobin-1",
+   "product_type": "ala-carte",
+   "price_cents": 3400,
+   "markers": [
+    "Haptoglobin"
+   ]
+  },
+  {
+   "title": "Strawberry Allergy - IgE",
+   "slug": "strawberry-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Strawberry Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Bermuda Grass Pollen Allergy - IgE",
+   "slug": "bermuda-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Bermuda Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mercury, Blood (ICP/MS)",
+   "slug": "mercury-blood-icp-ms",
+   "product_type": "ala-carte",
+   "price_cents": 2100,
+   "markers": [
+    "Mercury, Blood (ICP/MS)"
+   ]
+  },
+  {
+   "title": "Lead, Blood (ICP/MS)",
+   "slug": "lead-blood-icp-ms",
+   "product_type": "ala-carte",
+   "price_cents": 2300,
+   "markers": [
+    "Lead, Blood (ICP/MS)"
+   ]
+  },
+  {
+   "title": "Protein Electrophoresis (SPEP), Serum",
+   "slug": "protein-electrophoresis-spep-serum",
+   "product_type": "ala-carte",
+   "price_cents": 4900,
+   "markers": [
+    "Protein Electrophoresis (SPEP), Serum"
+   ]
+  },
+  {
+   "title": "Gastrin",
+   "slug": "gastrin",
+   "product_type": "ala-carte",
+   "price_cents": 2300,
+   "markers": [
+    "Gastrin"
+   ]
+  },
+  {
+   "title": "APOL1 Kidney Risk Genotype",
+   "slug": "apol1-kidney-risk-genotype",
+   "product_type": "ala-carte",
+   "price_cents": 180000,
+   "markers": [
+    "APOL1 Kidney Risk Genotype"
+   ]
+  },
+  {
+   "title": "Immunofixation (IFE), Serum",
+   "slug": "immunofixation-ife-serum",
+   "product_type": "ala-carte",
+   "price_cents": 8400,
+   "markers": [
+    "Immunofixation (IFE), Serum"
+   ]
+  },
+  {
+   "title": "HLA Class II Typing, Low Resolution (DRB1, DRB3/4/5, DQB1)",
+   "slug": "hla-class-ii-typing-low-resolution-drb1-drb3-4-5-dqb1",
+   "product_type": "ala-carte",
+   "price_cents": 84400,
+   "markers": [
+    "HLA Class II Typing, Low Resolution (DRB1, DRB3/4/5, DQB1)"
+   ]
+  },
+  {
+   "title": "Gliadin (Deamidated) Antibody (IgG)",
+   "slug": "gliadin-deamidated-antibody-igg",
+   "product_type": "ala-carte",
+   "price_cents": 2400,
+   "markers": [
+    "Gliadin (Deamidated) Antibody (IgG)"
+   ]
+  },
+  {
+   "title": "Vitamin K1 (Phylloquinone), Plasma (LC/MS)",
+   "slug": "vitamin-k1-phylloquinone-plasma-lc-ms",
+   "product_type": "ala-carte",
+   "price_cents": 10000,
+   "markers": [
+    "Vitamin K1 (Phylloquinone), Plasma (LC/MS)"
+   ]
+  },
+  {
+   "title": "Calcium, Urine with Creatinine",
+   "slug": "calcium-urine-with-creatinine",
+   "product_type": "ala-carte",
+   "price_cents": 4900,
+   "markers": [
+    "Calcium, Urine with Creatinine"
+   ]
+  },
+  {
+   "title": "Prealbumin (Transthyretin)",
+   "slug": "prealbumin-transthyretin",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "markers": [
+    "Prealbumin (Transthyretin)"
+   ]
+  },
+  {
+   "title": "Calcium, Ionized",
+   "slug": "calcium-ionized",
+   "product_type": "ala-carte",
+   "price_cents": 3000,
+   "markers": [
+    "Calcium, Ionized"
+   ]
+  },
+  {
+   "title": "IA-2 Antibody (Insulinoma-Associated Antigen-2)",
+   "slug": "ia-2-antibody-insulinoma-associated-antigen-2",
+   "product_type": "ala-carte",
+   "price_cents": 15600,
+   "markers": [
+    "IA-2 Antibody (Insulinoma-Associated Antigen-2)"
+   ]
+  },
+  {
+   "title": "Prothrombin Time (PT) with INR",
+   "slug": "prothrombin-time-pt-with-inr",
+   "product_type": "ala-carte",
+   "price_cents": 5300,
+   "markers": [
+    "Prothrombin Time (PT) with INR"
+   ]
+  },
+  {
+   "title": "Partial Thromboplastin Time, Activated (aPTT)",
+   "slug": "partial-thromboplastin-time-activated-aptt",
+   "product_type": "ala-carte",
+   "price_cents": 900,
+   "markers": [
+    "Partial Thromboplastin Time, Activated (aPTT)"
+   ]
+  },
+  {
+   "title": "Blood Type (ABO Group and Rh Type)",
+   "slug": "blood-type-abo-group-and-rh-type",
+   "product_type": "ala-carte",
+   "price_cents": 2300,
+   "markers": [
+    "Blood Type (ABO Group and Rh Type)"
+   ]
+  },
+  {
+   "title": "Intrinsic Factor Antibody",
+   "slug": "intrinsic-factor-antibody",
+   "product_type": "ala-carte",
+   "price_cents": 9400,
+   "markers": [
+    "Intrinsic Factor Antibody"
+   ]
+  },
+  {
+   "title": "HLA-B27 Antigen",
+   "slug": "hla-b27-antigen",
+   "product_type": "ala-carte",
+   "price_cents": 3800,
+   "markers": [
+    "HLA-B27 Antigen"
+   ]
+  },
+  {
+   "title": "Complement Component C4c",
+   "slug": "complement-component-c4c",
+   "product_type": "ala-carte",
+   "price_cents": 2700,
+   "markers": [
+    "Complement Component C4c"
+   ]
+  },
+  {
+   "title": "21-Hydroxylase Antibody",
+   "slug": "21-hydroxylase-antibody",
+   "product_type": "ala-carte",
+   "price_cents": 14600,
+   "markers": [
+    "21-Hydroxylase Antibody"
+   ]
+  },
+  {
+   "title": "Yellow Hornet Allergy - IgE",
+   "slug": "yellow-hornet-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Yellow Hornet Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Yellow Dock Pollen Allergy - IgE",
+   "slug": "yellow-dock-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Yellow Dock Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Wormwood Pollen Allergy - IgE",
+   "slug": "wormwood-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Wormwood Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Willow Tree Pollen Allergy - IgE",
+   "slug": "willow-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Willow Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Wild Rye Grass Pollen Allergy - IgE",
+   "slug": "wild-rye-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Wild Rye Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "White Pine Tree Pollen Allergy - IgE",
+   "slug": "white-pine-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "White Pine Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "White Mulberry Tree Pollen Allergy - IgE",
+   "slug": "white-mulberry-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "White Mulberry Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "White Hickory Tree Pollen Allergy - IgE",
+   "slug": "white-hickory-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "White Hickory Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "White Ash Tree Pollen Allergy - IgE",
+   "slug": "white-ash-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "White Ash Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Western Ragweed Pollen Allergy - IgE",
+   "slug": "western-ragweed-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Western Ragweed Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Walnut Tree Pollen Allergy - IgE",
+   "slug": "walnut-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Walnut Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Wall Pellitory (Parietaria officinalis) Pollen Allergy - IgE",
+   "slug": "wall-pellitory-parietaria-officinalis-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Wall Pellitory (Parietaria officinalis) Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Wall Pellitory (Parietaria judaica) Pollen Allergy - IgE",
+   "slug": "wall-pellitory-parietaria-judaica-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Wall Pellitory (Parietaria judaica) Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Virginia Live Oak Tree Pollen Allergy - IgE",
+   "slug": "virginia-live-oak-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Virginia Live Oak Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Velvet Grass Pollen Allergy - IgE",
+   "slug": "velvet-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Velvet Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Tyrophagus putrescentiae (Storage Mite) Allergy - IgE",
+   "slug": "tyrophagus-putrescentiae-storage-mite-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Tyrophagus putrescentiae (Storage Mite) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Tuna Allergy - IgE",
+   "slug": "tuna-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Tuna Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Trichophyton rubrum (Fungus) Allergy - IgE",
+   "slug": "trichophyton-rubrum-fungus-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Trichophyton rubrum (Fungus) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Trichophyton mentagrophytes (Fungus) Allergy - IgE",
+   "slug": "trichophyton-mentagrophytes-fungus-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Trichophyton mentagrophytes (Fungus) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Trichoderma viride (Mold) Allergy - IgE",
+   "slug": "trichoderma-viride-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Trichoderma viride (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Tilletia tritici (Smut Fungus) Allergy - IgE",
+   "slug": "tilletia-tritici-smut-fungus-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Tilletia tritici (Smut Fungus) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Tea Allergy - IgE",
+   "slug": "tea-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Tea Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Tarragon Allergy - IgE",
+   "slug": "tarragon-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Tarragon Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sycamore Tree Pollen Allergy - IgE",
+   "slug": "sycamore-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sycamore Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Swine (Pig) Epithelium Allergy - IgE",
+   "slug": "swine-pig-epithelium-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Swine (Pig) Epithelium Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sweet Vernal Grass Pollen Allergy - IgE",
+   "slug": "sweet-vernal-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sweet Vernal Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sweet Gum Tree Pollen Allergy - IgE",
+   "slug": "sweet-gum-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sweet Gum Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Stemphylium botryosum (Mold) Allergy - IgE",
+   "slug": "stemphylium-botryosum-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Stemphylium botryosum (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Spruce Tree Pollen Allergy - IgE",
+   "slug": "spruce-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Spruce Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Spiny Lobster Allergy - IgE",
+   "slug": "spiny-lobster-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Spiny Lobster Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Spinach Allergy - IgE",
+   "slug": "spinach-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Spinach Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sole Allergy - IgE",
+   "slug": "sole-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sole Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Snail Allergy - IgE",
+   "slug": "snail-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Snail Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sheep Sorrel Pollen Allergy - IgE",
+   "slug": "sheep-sorrel-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sheep Sorrel Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sheep Epithelium Allergy - IgE",
+   "slug": "sheep-epithelium-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sheep Epithelium Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Scale (Atriplex) Pollen Allergy - IgE",
+   "slug": "scale-atriplex-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Scale (Atriplex) Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Salmon Allergy - IgE",
+   "slug": "salmon-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Salmon Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Rye Allergy - IgE",
+   "slug": "rye-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Rye Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Russian Thistle Pollen Allergy - IgE",
+   "slug": "russian-thistle-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Russian Thistle Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Rough Pigweed Pollen Allergy - IgE",
+   "slug": "rough-pigweed-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Rough Pigweed Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Rough Marsh Elder Pollen Allergy - IgE",
+   "slug": "rough-marsh-elder-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Rough Marsh Elder Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Rice Allergy - IgE",
+   "slug": "rice-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Rice Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Rhizopus nigricans (Mold) Allergy - IgE",
+   "slug": "rhizopus-nigricans-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Rhizopus nigricans (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Red Top Grass Pollen Allergy - IgE",
+   "slug": "red-top-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Red Top Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Red Cedar Tree Pollen Allergy - IgE",
+   "slug": "red-cedar-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Red Cedar Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Rabbit Meat Allergy - IgE",
+   "slug": "rabbit-meat-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Rabbit Meat Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Rabbit Epithelium Allergy - IgE",
+   "slug": "rabbit-epithelium-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Rabbit Epithelium Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Queen Palm Tree Pollen Allergy - IgE",
+   "slug": "queen-palm-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Queen Palm Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Privet Pollen Allergy - IgE",
+   "slug": "privet-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Privet Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Plum Allergy - IgE",
+   "slug": "plum-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Plum Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pine Nut Allergy - IgE",
+   "slug": "pine-nut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pine Nut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pigeon Feathers Allergy - IgE",
+   "slug": "pigeon-feathers-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pigeon Feathers Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Phoma betae (Mold) Allergy - IgE",
+   "slug": "phoma-betae-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Phoma betae (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Perennial Rye Grass Pollen Allergy - IgE",
+   "slug": "perennial-rye-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Perennial Rye Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Peppertree Pollen Allergy - IgE",
+   "slug": "peppertree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Peppertree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Penicillium notatum (Mold) Allergy - IgE",
+   "slug": "penicillium-notatum-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Penicillium notatum (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Penicillium frequentans (Mold) Allergy - IgE",
+   "slug": "penicillium-frequentans-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Penicillium frequentans (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pear Allergy - IgE",
+   "slug": "pear-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pear Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Oyster Allergy - IgE",
+   "slug": "oyster-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Oyster Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Oxeye Daisy Pollen Allergy - IgE",
+   "slug": "oxeye-daisy-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Oxeye Daisy Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Orchard Grass Pollen Allergy - IgE",
+   "slug": "orchard-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Orchard Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mugwort (Sagebrush) Pollen Allergy - IgE",
+   "slug": "mugwort-sagebrush-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mugwort (Sagebrush) Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mucor racemosus (Mold) Allergy - IgE",
+   "slug": "mucor-racemosus-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mucor racemosus (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mountain Cedar Tree Pollen Allergy - IgE",
+   "slug": "mountain-cedar-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mountain Cedar Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mosquito Allergy - IgE",
+   "slug": "mosquito-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mosquito Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mesquite Tree Pollen Allergy - IgE",
+   "slug": "mesquite-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mesquite Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Melaleuca Tree Pollen Allergy - IgE",
+   "slug": "melaleuca-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Melaleuca Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Meadow Foxtail Pollen Allergy - IgE",
+   "slug": "meadow-foxtail-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Meadow Foxtail Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Meadow Fescue Pollen Allergy - IgE",
+   "slug": "meadow-fescue-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Meadow Fescue Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Maple (Box Elder) Tree Pollen Allergy - IgE",
+   "slug": "maple-box-elder-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Maple (Box Elder) Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mackerel Allergy - IgE",
+   "slug": "mackerel-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mackerel Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lysozyme (Egg Protein) Allergy - IgE",
+   "slug": "lysozyme-egg-protein-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lysozyme (Egg Protein) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lupine Seed Allergy - IgE",
+   "slug": "lupine-seed-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lupine Seed Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lobster Allergy - IgE",
+   "slug": "lobster-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lobster Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lettuce Allergy - IgE",
+   "slug": "lettuce-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lettuce Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lepidoglyphus destructor (Storage Mite) Allergy - IgE",
+   "slug": "lepidoglyphus-destructor-storage-mite-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lepidoglyphus destructor (Storage Mite) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lamb’s Quarters Pollen Allergy - IgE",
+   "slug": "lamb-s-quarters-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lamb’s Quarters Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "June Grass (Kentucky Bluegrass) Pollen Allergy - IgE",
+   "slug": "june-grass-kentucky-bluegrass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "June Grass (Kentucky Bluegrass) Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Johnson Grass Pollen Allergy - IgE",
+   "slug": "johnson-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Johnson Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Japanese Cedar Tree Pollen Allergy - IgE",
+   "slug": "japanese-cedar-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Japanese Cedar Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Jack Mackerel Allergy - IgE",
+   "slug": "jack-mackerel-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Jack Mackerel Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Italian Cypress Tree Pollen Allergy - IgE",
+   "slug": "italian-cypress-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Italian Cypress Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Hickory/Pecan Tree Pollen Allergy - IgE",
+   "slug": "hickory-pecan-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Hickory/Pecan Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Herring Allergy - IgE",
+   "slug": "herring-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Herring Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Helminthosporium halodes (Mold) Allergy - IgE",
+   "slug": "helminthosporium-halodes-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Helminthosporium halodes (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Hazel Tree Pollen Allergy - IgE",
+   "slug": "hazel-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Hazel Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Hamster Epithelium Allergy - IgE",
+   "slug": "hamster-epithelium-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Hamster Epithelium Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Halibut Allergy - IgE",
+   "slug": "halibut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Halibut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Hackberry Tree Pollen Allergy - IgE",
+   "slug": "hackberry-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Hackberry Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Gum Arabic Allergy - IgE",
+   "slug": "gum-arabic-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Gum Arabic Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Guinea Pig Epithelium Allergy - IgE",
+   "slug": "guinea-pig-epithelium-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Guinea Pig Epithelium Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Grapefruit Allergy - IgE",
+   "slug": "grapefruit-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Grapefruit Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Grape Allergy - IgE",
+   "slug": "grape-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Grape Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Goldenrod Pollen Allergy - IgE",
+   "slug": "goldenrod-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Goldenrod Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Goat Epithelium Allergy - IgE",
+   "slug": "goat-epithelium-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Goat Epithelium Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Glycyphagus domesticus (Storage Mite) Allergy - IgE",
+   "slug": "glycyphagus-domesticus-storage-mite-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Glycyphagus domesticus (Storage Mite) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Giant Ragweed Pollen Allergy - IgE",
+   "slug": "giant-ragweed-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Giant Ragweed Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "German Cockroach Allergy - IgE",
+   "slug": "german-cockroach-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "German Cockroach Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Gerbil Allergy - IgE",
+   "slug": "gerbil-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Gerbil Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Fusarium moniliforme (Mold) Allergy - IgE",
+   "slug": "fusarium-moniliforme-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Fusarium moniliforme (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Flounder Allergy - IgE",
+   "slug": "flounder-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Flounder Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Firebush (Kochia) Pollen Allergy - IgE",
+   "slug": "firebush-kochia-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Firebush (Kochia) Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Fire Ant Allergy - IgE",
+   "slug": "fire-ant-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Fire Ant Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Finch Feathers Allergy - IgE",
+   "slug": "finch-feathers-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Finch Feathers Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Fig Allergy - IgE",
+   "slug": "fig-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Fig Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Ficus Plant Allergy - IgE",
+   "slug": "ficus-plant-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Ficus Plant Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Ferret Epithelium Allergy - IgE",
+   "slug": "ferret-epithelium-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Ferret Epithelium Allergy - IgE"
+   ]
+  },
+  {
+   "title": "False Ragweed Pollen Allergy - IgE",
+   "slug": "false-ragweed-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "False Ragweed Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Eucalyptus Tree Pollen Allergy - IgE",
+   "slug": "eucalyptus-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Eucalyptus Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Epicoccum purpurascens (Mold) Allergy - IgE",
+   "slug": "epicoccum-purpurascens-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Epicoccum purpurascens (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "English Plantain Pollen Allergy - IgE",
+   "slug": "english-plantain-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "English Plantain Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Elm Tree Pollen Allergy - IgE",
+   "slug": "elm-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Elm Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Dog Fennel Pollen Allergy - IgE",
+   "slug": "dog-fennel-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Dog Fennel Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Date Allergy - IgE",
+   "slug": "date-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Date Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Dandelion Pollen Allergy - IgE",
+   "slug": "dandelion-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Dandelion Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Curvularia lunata (Mold) Allergy - IgE",
+   "slug": "curvularia-lunata-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Curvularia lunata (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cultivated Wheat Pollen Allergy - IgE",
+   "slug": "cultivated-wheat-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cultivated Wheat Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cultivated Rye Grass Pollen Allergy - IgE",
+   "slug": "cultivated-rye-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cultivated Rye Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cultivated Oat Pollen Allergy - IgE",
+   "slug": "cultivated-oat-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cultivated Oat Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cranberry Allergy - IgE",
+   "slug": "cranberry-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cranberry Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Crab Allergy - IgE",
+   "slug": "crab-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Crab Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cottonwood Tree Pollen Allergy - IgE",
+   "slug": "cottonwood-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cottonwood Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Corn Pollen Allergy - IgE",
+   "slug": "corn-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Corn Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Common Reed Pollen Allergy - IgE",
+   "slug": "common-reed-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Common Reed Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Common Millet Allergy - IgE",
+   "slug": "common-millet-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Common Millet Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Coffee Allergy - IgE",
+   "slug": "coffee-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Coffee Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Coconut Allergy - IgE",
+   "slug": "coconut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Coconut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cocklebur Pollen Allergy - IgE",
+   "slug": "cocklebur-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cocklebur Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Clam Allergy - IgE",
+   "slug": "clam-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Clam Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cladosporium herbarum (Mold) Allergy - IgE",
+   "slug": "cladosporium-herbarum-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cladosporium herbarum (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cinnamon Allergy - IgE",
+   "slug": "cinnamon-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cinnamon Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Chestnut Tree Pollen Allergy - IgE",
+   "slug": "chestnut-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Chestnut Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Chestnut Allergy - IgE",
+   "slug": "chestnut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Chestnut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cherry Allergy - IgE",
+   "slug": "cherry-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cherry Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Chaetomium globosum (Mold) Allergy - IgE",
+   "slug": "chaetomium-globosum-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Chaetomium globosum (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cephalosporium acremonium (Mold) Allergy - IgE",
+   "slug": "cephalosporium-acremonium-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cephalosporium acremonium (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Catfish Allergy - IgE",
+   "slug": "catfish-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Catfish Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cashew Nut Component (Ana o 3) Allergy - IgE",
+   "slug": "cashew-nut-component-ana-o-3-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cashew Nut Component (Ana o 3) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Carob Allergy - IgE",
+   "slug": "carob-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Carob Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Carmine Red Dye (Cochineal) Allergy - IgE",
+   "slug": "carmine-red-dye-cochineal-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Carmine Red Dye (Cochineal) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Caraway Seed Allergy - IgE",
+   "slug": "caraway-seed-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Caraway Seed Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Canola (Rape Weed) Pollen Allergy - IgE",
+   "slug": "canola-rape-weed-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Canola (Rape Weed) Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Candida albicans (Yeast) Allergy - IgE",
+   "slug": "candida-albicans-yeast-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Candida albicans (Yeast) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Canary Grass Pollen Allergy - IgE",
+   "slug": "canary-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Canary Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Canary Feathers Allergy - IgE",
+   "slug": "canary-feathers-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Canary Feathers Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cabbage Allergy - IgE",
+   "slug": "cabbage-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cabbage Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Bumble Bee Venom Allergy - IgE",
+   "slug": "bumble-bee-venom-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Bumble Bee Venom Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Buckwheat Allergy - IgE",
+   "slug": "buckwheat-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Buckwheat Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Brome Grass Pollen Allergy - IgE",
+   "slug": "brome-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Brome Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Brazil Nut Component (Ber e 1) Allergy - IgE",
+   "slug": "brazil-nut-component-ber-e-1-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Brazil Nut Component (Ber e 1) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Botrytis cinerea (Mold) Allergy - IgE",
+   "slug": "botrytis-cinerea-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Botrytis cinerea (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Blue Mussel Allergy - IgE",
+   "slug": "blue-mussel-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Blue Mussel Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Blomia tropicalis (Dust Mite) Allergy - IgE",
+   "slug": "blomia-tropicalis-dust-mite-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Blomia tropicalis (Dust Mite) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Black Olive Allergy - IgE",
+   "slug": "black-olive-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Black Olive Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Beech Tree Pollen Allergy - IgE",
+   "slug": "beech-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Beech Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Bayberry Pollen Allergy - IgE",
+   "slug": "bayberry-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Bayberry Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Barley Pollen Allergy - IgE",
+   "slug": "barley-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Barley Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Bald Cypress Tree Pollen Allergy - IgE",
+   "slug": "bald-cypress-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Bald Cypress Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Bahia Grass Pollen Allergy - IgE",
+   "slug": "bahia-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Bahia Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Aureobasidium pullulans (Mold) Allergy - IgE",
+   "slug": "aureobasidium-pullulans-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Aureobasidium pullulans (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Aspergillus niger (Mold) Allergy - IgE",
+   "slug": "aspergillus-niger-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Aspergillus niger (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Asparagus Allergy - IgE",
+   "slug": "asparagus-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Asparagus Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Arizona Cypress Tree Pollen Allergy - IgE",
+   "slug": "arizona-cypress-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Arizona Cypress Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Anise Allergy - IgE",
+   "slug": "anise-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Anise Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Anchovy Allergy - IgE",
+   "slug": "anchovy-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Anchovy Allergy - IgE"
+   ]
+  },
+  {
+   "title": "American Cockroach Allergy - IgE",
+   "slug": "american-cockroach-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "American Cockroach Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Alternaria alternata (Mold) Allergy - IgE",
+   "slug": "alternaria-alternata-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Alternaria alternata (Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Alfalfa Pollen Allergy - IgE",
+   "slug": "alfalfa-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Alfalfa Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Alder Tree Pollen Allergy - IgE",
+   "slug": "alder-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Alder Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Acarus siro (Storage Mite) Allergy - IgE",
+   "slug": "acarus-siro-storage-mite-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Acarus siro (Storage Mite) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Acacia Tree Pollen Allergy - IgE",
+   "slug": "acacia-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Acacia Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Apolipoprotein Evaluation (ApoA1, ApoB, ApoB/ApoA1 Ratio)",
+   "slug": "apolipoprotein-evaluation-apoa1-apob-apob-apoa1-ratio",
+   "product_type": "ala-carte",
+   "price_cents": 3800,
+   "markers": [
+    "Apolipoprotein Evaluation (ApoA1, ApoB, ApoB/ApoA1 Ratio)"
+   ]
+  },
+  {
+   "title": "Hemoglobinopathy Evaluation (Sickle Cell & Thalassemia Screen)",
+   "slug": "hemoglobinopathy-evaluation-sickle-cell-thalassemia-screen",
+   "product_type": "ala-carte",
+   "price_cents": 6500,
+   "markers": [
+    "Hemoglobinopathy Evaluation (Sickle Cell & Thalassemia Screen)"
+   ]
+  },
+  {
+   "title": "Familial Hypercholesterolemia (FH) Genetic Panel (LDLR, APOB, PCSK9)",
+   "slug": "familial-hypercholesterolemia-fh-genetic-panel-ldlr-apob-pcsk9",
+   "product_type": "ala-carte",
+   "price_cents": 300000,
+   "markers": [
+    "Familial Hypercholesterolemia (FH) Genetic Panel (LDLR, APOB, PCSK9)"
+   ]
+  },
+  {
+   "title": "Insulin Resistance Panel with Score (LC/MS-MS)",
+   "slug": "insulin-resistance-panel-with-score-lc-ms-ms",
+   "product_type": "ala-carte",
+   "price_cents": 8900,
+   "markers": [
+    "Insulin Resistance Panel with Score (LC/MS-MS)"
+   ]
+  },
+  {
+   "title": "Antiphospholipid Antibody Panel (Cardiolipin, Beta-2-Glycoprotein I, PS/PT)",
+   "slug": "antiphospholipid-antibody-panel-cardiolipin-beta-2-glycoprotein-i-ps-pt",
+   "product_type": "ala-carte",
+   "price_cents": 43100,
+   "markers": [
+    "Antiphospholipid Antibody Panel (Cardiolipin, Beta-2-Glycoprotein I, PS/PT)"
+   ]
+  },
+  {
+   "title": "Walnut Component Allergy Panel (Jug r 1, Jug r 3) - IgE",
+   "slug": "walnut-component-allergy-panel-jug-r-1-jug-r-3-ige",
+   "product_type": "ala-carte",
+   "price_cents": 3600,
+   "markers": [
+    "Walnut Component Allergy Panel (Jug r 1, Jug r 3) - IgE"
+   ]
+  },
+  {
+   "title": "Hazelnut Component Allergy Panel (Cor a 1, 8, 9, 14) - IgE",
+   "slug": "hazelnut-component-allergy-panel-cor-a-1-8-9-14-ige",
+   "product_type": "ala-carte",
+   "price_cents": 7100,
+   "markers": [
+    "Hazelnut Component Allergy Panel (Cor a 1, 8, 9, 14) - IgE"
+   ]
+  },
+  {
+   "title": "Peanut Component Allergy Panel (Ara h 1, 2, 3, 6, 8, 9) - IgE",
+   "slug": "peanut-component-allergy-panel-ige",
+   "product_type": "ala-carte",
+   "price_cents": 10700,
+   "markers": [
+    "Peanut Component Allergy Panel (Ara h 1, 2, 3, 6, 8, 9) - IgE"
+   ]
+  },
+  {
+   "title": "Insect Venom Allergy Panel (Honey Bee, Yellow Jacket, White-Faced Hornet, Paper Wasp, Fire Ant) - IgE",
+   "slug": "insect-venom-allergy-panel-honey-bee-yellow-jacket-white-faced-hornet-paper-wasp-fire-ant-ige",
+   "product_type": "ala-carte",
+   "price_cents": 8900,
+   "markers": [
+    "Insect Venom Allergy Panel (Honey Bee, Yellow Jacket, White-Faced Hornet, Paper Wasp, Fire Ant) - IgE"
+   ]
+  },
+  {
+   "title": "Thyroid & Metabolism Panel",
+   "slug": "thyroid-metabolism-panel",
+   "product_type": "panel",
+   "price_cents": 31500,
+   "markers": [
+    "Thyroid-Stimulating Hormone (TSH)",
+    "Free T3 (FT3)",
+    "Free T4 (FT4)",
+    "Reverse T3 (LC/MS)",
+    "Thyroid Peroxidase Antibodies (TPOAb)",
+    "Thyroglobulin Antibodies (TgAb)",
+    "Comprehensive Metabolic Panel (CMP)",
+    "HbA1c",
+    "Fasting Insulin",
+    "Leptin",
+    "Lipid Panel (Total Cholesterol, HDL, LDL, Triglycerides)",
+    "Complete Blood Count (CBC) with Differential & Platelets",
+    "Iron, TIBC, UIBC, Transferrin Saturation",
+    "Ferritin",
+    "Vitamin D (25-Hydroxy)",
+    "Vitamin B12 & Folate",
+    "hs-CRP"
+   ]
+  },
+  {
+   "title": "Thyroid & Hormone Panel",
+   "slug": "thyroid-hormone-panel",
+   "product_type": "panel",
+   "price_cents": 67500,
+   "markers": [
+    "Thyroid-Stimulating Hormone (TSH)",
+    "Free T3 (FT3)",
+    "Free T4 (FT4)",
+    "Reverse T3 [LC/MS]",
+    "Thyroid Peroxidase Antibodies (TPOAb)",
+    "Thyroglobulin Antibodies (TgAb)",
+    "Selenium [ICP/MS]",
+    "Iodine [ICP/MS]",
+    "Zinc, Plasma",
+    "Magnesium, RBC",
+    "Total Testosterone [LC/MS]",
+    "Free Testosterone [Equilibrium Dialysis]",
+    "Estradiol, Sensitive [LC/MS]",
+    "Sex Hormone-Binding Globulin (SHBG)",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Prolactin",
+    "Progesterone [LC/MS]",
+    "Prostate-Specific Antigen (PSA), Total, Free & % Free",
+    "Cortisol",
+    "DHEA-S",
+    "Fasting Insulin",
+    "HbA1c",
+    "Leptin",
+    "Glucose, kidney function (BUN, creatinine, eGFR), electrolytes, liver enzymes (AST, ALT, ALP), bilirubin, protein, albumin, and globulin",
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "Triglycerides",
+    "C-Reactive Protein, High Sensitivity (hs-CRP)",
+    "CBC with Differential & Platelets",
+    "Iron",
+    "TIBC",
+    "UIBC",
+    "Transferrin Saturation",
+    "Ferritin"
+   ]
+  },
+  {
+   "title": "Complete Thyroid & Autoimmune Panel",
+   "slug": "complete-thyroid-autoimmune-panel",
+   "product_type": "panel",
+   "price_cents": 99500,
+   "markers": [
+    "Thyroid-Stimulating Hormone (TSH)",
+    "Free T3 (FT3)",
+    "Free T4 (FT4)",
+    "Reverse T3 [LC/MS]",
+    "Thyroxine-Binding Globulin (TBG)",
+    "Thyroid Peroxidase Antibodies (TPOAb)",
+    "Thyroglobulin Antibodies (TgAb)",
+    "Thyroid-Stimulating Immunoglobulin (TSI)",
+    "Antinuclear Antibodies (ANA)",
+    "Celiac Disease Comprehensive Panel",
+    "C-Reactive Protein, High Sensitivity (hs-CRP)",
+    "Selenium [ICP/MS]",
+    "Iodine [ICP/MS]",
+    "Zinc, Plasma",
+    "Magnesium, RBC",
+    "Copper, Serum [ICP/MS]",
+    "Total Testosterone [LC/MS]",
+    "Free Testosterone [Equilibrium Dialysis]",
+    "Estradiol, Sensitive [LC/MS]",
+    "Sex Hormone-Binding Globulin (SHBG)",
+    "Luteinizing Hormone (LH)",
+    "Follicle-Stimulating Hormone (FSH)",
+    "Prolactin",
+    "Progesterone [LC/MS]",
+    "Prostate-Specific Antigen (PSA), Total, Free & % Free",
+    "Cortisol",
+    "DHEA-S",
+    "Fasting Insulin",
+    "HbA1c",
+    "Leptin",
+    "Glucose, kidney function (BUN, creatinine, eGFR), electrolytes, liver enzymes (AST, ALT, ALP), bilirubin, protein, albumin, and globulin",
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "Triglycerides",
+    "Apolipoprotein B (ApoB)"
+   ]
+  },
+  {
+   "title": "Essential Food Allergy Panel",
+   "slug": "essential-food-allergy-panel",
+   "product_type": "panel",
+   "price_cents": 34200,
+   "markers": [
+    "Peanut",
+    "Almond",
+    "Cashew",
+    "Hazelnut",
+    "Pecan",
+    "Walnut",
+    "Sesame",
+    "Whole Egg",
+    "Egg White",
+    "Egg Yolk",
+    "Cow's Milk",
+    "Casein",
+    "Wheat",
+    "Gluten",
+    "Corn",
+    "Soy",
+    "Cod",
+    "Sardine",
+    "Shrimp"
+   ]
+  },
+  {
+   "title": "Environmental Allergy Panel",
+   "slug": "environmental-allergy-panel",
+   "product_type": "panel",
+   "price_cents": 39600,
+   "markers": [
+    "Common Ragweed",
+    "Timothy Grass",
+    "Birch",
+    "Oak",
+    "Olive",
+    "Pine",
+    "Nettle",
+    "Sunflower",
+    "Cat",
+    "Dog",
+    "Horse",
+    "Cow",
+    "Mouse",
+    "Dust Mite (D. farinae)",
+    "Dust Mite (D. pteronyssinus)",
+    "House Dust (Greer)",
+    "House Dust (Hollister-Stier)",
+    "Black Mold (Stachybotrys chartarum)",
+    "Chicken Feathers",
+    "Duck Feathers",
+    "Goose Feathers",
+    "Latex"
+   ]
+  },
+  {
+   "title": "Nuts, Seeds, Grains & Legumes Panel",
+   "slug": "nuts-seeds-grains-legumes-panel",
+   "product_type": "panel",
+   "price_cents": 54000,
+   "markers": [
+    "Almond",
+    "Brazil Nut",
+    "Cashew",
+    "Hazelnut",
+    "Macadamia",
+    "Pecan",
+    "Pistachio",
+    "Walnut",
+    "Peanut",
+    "Soybean",
+    "Chickpea",
+    "Lentil",
+    "Pea",
+    "Green Bean",
+    "Lima Bean",
+    "Red Kidney Bean",
+    "White Bean",
+    "Sesame",
+    "Sunflower Seed",
+    "Pumpkin Seed",
+    "Flaxseed",
+    "Poppy Seed",
+    "Cottonseed",
+    "Rapeseed (Canola)",
+    "Wheat",
+    "Gluten",
+    "Corn",
+    "Oat",
+    "Malt",
+    "Quinoa"
+   ]
+  },
+  {
+   "title": "Extended Food Allergy Panel",
+   "slug": "extended-food-allergy-panel",
+   "product_type": "panel",
+   "price_cents": 61200,
+   "markers": [
+    "Peanut",
+    "Almond",
+    "Cashew",
+    "Hazelnut",
+    "Pecan",
+    "Walnut",
+    "Sesame",
+    "Whole Egg",
+    "Egg White",
+    "Egg Yolk",
+    "Cow's Milk",
+    "Casein",
+    "Wheat",
+    "Gluten",
+    "Corn",
+    "Soy",
+    "Cod",
+    "Sardine",
+    "Shrimp",
+    "Crayfish",
+    "Squid",
+    "Scallop",
+    "Beef",
+    "Pork",
+    "Chicken",
+    "Lamb",
+    "Turkey",
+    "Tomato",
+    "Potato",
+    "Carrot",
+    "Celery",
+    "Apple",
+    "Banana",
+    "Orange"
+   ]
+  },
+  {
+   "title": "Complete Allergy Panel",
+   "slug": "complete-allergy-panel",
+   "product_type": "panel",
+   "price_cents": 99000,
+   "markers": [
+    "Peanut",
+    "Almond",
+    "Brazil Nut",
+    "Cashew",
+    "Hazelnut",
+    "Macadamia",
+    "Pecan",
+    "Pistachio",
+    "Walnut",
+    "Sesame",
+    "Whole Egg",
+    "Egg White",
+    "Egg Yolk",
+    "Cow's Milk",
+    "Casein",
+    "Wheat",
+    "Gluten",
+    "Corn",
+    "Oat",
+    "Soy",
+    "Cod",
+    "Sardine",
+    "Shrimp",
+    "Beef",
+    "Pork",
+    "Tomato",
+    "Potato",
+    "Garlic",
+    "Onion",
+    "Mustard",
+    "Apple",
+    "Banana",
+    "Orange",
+    "Common Ragweed",
+    "Timothy Grass",
+    "Birch",
+    "Oak",
+    "Olive",
+    "Pine",
+    "Nettle",
+    "Sunflower",
+    "Cat",
+    "Dog",
+    "Horse",
+    "Cow",
+    "Mouse"
+   ]
+  },
+  {
+   "title": "Cocoa Allergy - IgE",
+   "slug": "cocoa-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cocoa Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Clove Allergy - IgE",
+   "slug": "clove-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Clove Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Chicken Meat Allergy - IgE",
+   "slug": "chicken-meat-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Chicken Meat Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Chicken Feathers Allergy - IgE",
+   "slug": "chicken-feathers-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Chicken Feathers Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cheese (Mold Type) Allergy - IgE",
+   "slug": "cheese-mold-type-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cheese (Mold Type) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cheddar Cheese Allergy - IgE",
+   "slug": "cheddar-cheese-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cheddar Cheese Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Celery Allergy - IgE",
+   "slug": "celery-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Celery Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cauliflower Allergy - IgE",
+   "slug": "cauliflower-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cauliflower Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cashew Nut Allergy - IgE",
+   "slug": "cashew-nut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cashew Nut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Casein (Milk Protein) Allergy - IgE",
+   "slug": "casein-milk-protein-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Casein (Milk Protein) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Carrot Allergy - IgE",
+   "slug": "carrot-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Carrot Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Brussels Sprouts Allergy - IgE",
+   "slug": "brussels-sprouts-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Brussels Sprouts Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Broccoli Allergy - IgE",
+   "slug": "broccoli-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Broccoli Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Brazil Nut Allergy - IgE",
+   "slug": "brazil-nut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Brazil Nut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Blueberry Allergy - IgE",
+   "slug": "blueberry-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Blueberry Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Blackberry Allergy - IgE",
+   "slug": "blackberry-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Blackberry Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Black Pepper Allergy - IgE",
+   "slug": "black-pepper-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Black Pepper Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Beta-Lactoglobulin (Milk Protein) Allergy - IgE",
+   "slug": "beta-lactoglobulin-milk-protein-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Beta-Lactoglobulin (Milk Protein) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Beef Allergy - IgE",
+   "slug": "beef-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Beef Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Basil Allergy - IgE",
+   "slug": "basil-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Basil Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Banana Allergy - IgE",
+   "slug": "banana-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Banana Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Avocado Allergy - IgE",
+   "slug": "avocado-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Avocado Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Apricot Allergy - IgE",
+   "slug": "apricot-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Apricot Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Apple Allergy - IgE",
+   "slug": "apple-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Apple Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Alpha-Lactalbumin (Milk Protein) Allergy - IgE",
+   "slug": "alpha-lactalbumin-milk-protein-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Alpha-Lactalbumin (Milk Protein) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Gelatin (Bovine) Allergy - IgE",
+   "slug": "gelatin-bovine-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Gelatin (Bovine) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Flaxseed Allergy - IgE",
+   "slug": "flaxseed-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Flaxseed Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Crayfish Allergy - IgE",
+   "slug": "crayfish-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Crayfish Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Coriander/Cilantro Allergy - IgE",
+   "slug": "coriander-cilantro-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Coriander/Cilantro Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Chickpea Allergy - IgE",
+   "slug": "chickpea-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Chickpea Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Beetroot Allergy - IgE",
+   "slug": "beetroot-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Beetroot Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Birch Tree Pollen Allergy - IgE",
+   "slug": "birch-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Birch Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cat Dander Allergy - IgE",
+   "slug": "cat-dander-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cat Dander Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cow's Milk Allergy - IgE",
+   "slug": "cows-milk-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cow's Milk Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Almond Allergy - IgE",
+   "slug": "almond-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Almond Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Abalone Allergy - IgE",
+   "slug": "abalone-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Abalone Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Ovalbumin (Egg Protein) Allergy - IgE",
+   "slug": "ovalbumin-egg-protein-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Ovalbumin (Egg Protein) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Oregano Allergy - IgE",
+   "slug": "oregano-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Oregano Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Orange Allergy - IgE",
+   "slug": "orange-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Orange Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Onion Allergy - IgE",
+   "slug": "onion-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Onion Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Olive Tree Pollen Allergy - IgE",
+   "slug": "olive-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Olive Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Octopus Allergy - IgE",
+   "slug": "octopus-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Octopus Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Oat Allergy - IgE",
+   "slug": "oat-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Oat Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Oak Tree Pollen Allergy - IgE",
+   "slug": "oak-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Oak Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Nutmeg Allergy - IgE",
+   "slug": "nutmeg-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Nutmeg Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Nettle Pollen Allergy - IgE",
+   "slug": "nettle-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Nettle Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mustard Allergy - IgE",
+   "slug": "mustard-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mustard Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mushroom Allergy - IgE",
+   "slug": "mushroom-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mushroom Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mouse Allergy - IgE",
+   "slug": "mouse-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mouse Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Melon Allergy - IgE",
+   "slug": "melon-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Melon Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mango Allergy - IgE",
+   "slug": "mango-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mango Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mandarin (Tangerine) Allergy - IgE",
+   "slug": "mandarin-tangerine-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mandarin (Tangerine) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Malt Allergy - IgE",
+   "slug": "malt-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Malt Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lime Allergy - IgE",
+   "slug": "lime-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lime Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lentil Allergy - IgE",
+   "slug": "lentil-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lentil Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lemon Allergy - IgE",
+   "slug": "lemon-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lemon Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lamb Allergy - IgE",
+   "slug": "lamb-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lamb Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Kiwi Allergy - IgE",
+   "slug": "kiwi-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Kiwi Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Psyllium (Ispaghula) Allergy - IgE",
+   "slug": "psyllium-ispaghula-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Psyllium (Ispaghula) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "House Dust (Hollister-Stier) Allergy - IgE",
+   "slug": "house-dust-hollister-stier-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "House Dust (Hollister-Stier) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "House Dust (Greer) Allergy - IgE",
+   "slug": "house-dust-greer-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "House Dust (Greer) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Horse Dander Allergy - IgE",
+   "slug": "horse-dander-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Horse Dander Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Hazelnut Allergy - IgE",
+   "slug": "hazelnut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Hazelnut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Guar Gum Allergy - IgE",
+   "slug": "guar-gum-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Guar Gum Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Green Pepper Allergy - IgE",
+   "slug": "green-pepper-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Green Pepper Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Green Bean Allergy - IgE",
+   "slug": "green-bean-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Green Bean Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Goose Feathers Allergy - IgE",
+   "slug": "goose-feathers-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Goose Feathers Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Goat Milk Allergy - IgE",
+   "slug": "goat-milk-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Goat Milk Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Gluten Allergy - IgE",
+   "slug": "gluten-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Gluten Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Ginger Allergy - IgE",
+   "slug": "ginger-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Ginger Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Garlic Allergy - IgE",
+   "slug": "garlic-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Garlic Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Eggplant Allergy - IgE",
+   "slug": "eggplant-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Eggplant Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Egg Yolk Allergy - IgE",
+   "slug": "egg-yolk-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Egg Yolk Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Egg White Allergy - IgE",
+   "slug": "egg-white-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Egg White Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Whole Egg Allergy - IgE",
+   "slug": "whole-egg-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Whole Egg Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Duck Feathers Allergy - IgE",
+   "slug": "duck-feathers-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Duck Feathers Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Dog Dander Allergy - IgE",
+   "slug": "dog-dander-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Dog Dander Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Dill Allergy - IgE",
+   "slug": "dill-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Dill Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Dermatophagoides pteronyssinus (Dust Mite) Allergy - IgE",
+   "slug": "dermatophagoides-pteronyssinus-dust-mite-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Dermatophagoides pteronyssinus (Dust Mite) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Dermatophagoides farinae (Dust Mite) Allergy - IgE",
+   "slug": "dermatophagoides-farinae-dust-mite-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Dermatophagoides farinae (Dust Mite) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cucumber Allergy - IgE",
+   "slug": "cucumber-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cucumber Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cow Dander Allergy - IgE",
+   "slug": "cow-dander-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cow Dander Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Cottonseed Allergy - IgE",
+   "slug": "cottonseed-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Cottonseed Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Corn Allergy - IgE",
+   "slug": "corn-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Corn Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Common Ragweed Pollen Allergy - IgE",
+   "slug": "common-ragweed-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Common Ragweed Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Codfish Allergy - IgE",
+   "slug": "codfish-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Codfish Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Lima Bean Allergy - IgE",
+   "slug": "lima-bean-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Lima Bean Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Latex Allergy - IgE",
+   "slug": "latex-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Latex Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Baker's Yeast Allergy - IgE",
+   "slug": "bakers-yeast-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Baker's Yeast Allergy - IgE"
+   ]
+  },
+  {
+   "title": "White Bean Allergy - IgE",
+   "slug": "white-bean-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "White Bean Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Whey (Milk Protein) Allergy - IgE",
+   "slug": "whey-milk-protein-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Whey (Milk Protein) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Wheat Allergy - IgE",
+   "slug": "wheat-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Wheat Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Walnut Allergy - IgE",
+   "slug": "walnut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Walnut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Vanilla Allergy - IgE",
+   "slug": "vanilla-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Vanilla Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Turkey Meat Allergy - IgE",
+   "slug": "turkey-meat-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Turkey Meat Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Trout Allergy - IgE",
+   "slug": "trout-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Trout Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Tomato Allergy - IgE",
+   "slug": "tomato-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Tomato Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Timothy Grass Pollen Allergy - IgE",
+   "slug": "timothy-grass-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Timothy Grass Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Thyme Allergy - IgE",
+   "slug": "thyme-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Thyme Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Swordfish Allergy - IgE",
+   "slug": "swordfish-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Swordfish Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sunflower Seed Allergy - IgE",
+   "slug": "sunflower-seed-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sunflower Seed Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sunflower Pollen Allergy - IgE",
+   "slug": "sunflower-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sunflower Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Stachybotrys chartarum (Black Mold) Allergy - IgE",
+   "slug": "stachybotrys-chartarum-black-mold-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Stachybotrys chartarum (Black Mold) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Squid Allergy - IgE",
+   "slug": "squid-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Squid Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Soybean Allergy - IgE",
+   "slug": "soybean-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Soybean Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Shrimp Allergy - IgE",
+   "slug": "shrimp-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Shrimp Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sesame Seed Allergy - IgE",
+   "slug": "sesame-seed-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sesame Seed Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sardine (Pilchard) Allergy - IgE",
+   "slug": "sardine-pilchard-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sardine (Pilchard) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Red Kidney Bean Allergy - IgE",
+   "slug": "red-kidney-bean-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Red Kidney Bean Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pumpkin Seed Allergy - IgE",
+   "slug": "pumpkin-seed-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pumpkin Seed Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pumpkin Allergy - IgE",
+   "slug": "pumpkin-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pumpkin Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Potato Allergy - IgE",
+   "slug": "potato-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Potato Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pork Allergy - IgE",
+   "slug": "pork-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pork Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Poppy Seed Allergy - IgE",
+   "slug": "poppy-seed-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Poppy Seed Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pistachio Allergy - IgE",
+   "slug": "pistachio-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pistachio Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pineapple Allergy - IgE",
+   "slug": "pineapple-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pineapple Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pine Tree Pollen Allergy - IgE",
+   "slug": "pine-tree-pollen-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pine Tree Pollen Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Persimmon Allergy - IgE",
+   "slug": "persimmon-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Persimmon Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pecan Nut Allergy - IgE",
+   "slug": "pecan-nut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pecan Nut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Peanut Allergy - IgE",
+   "slug": "peanut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Peanut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Peach Allergy - IgE",
+   "slug": "peach-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Peach Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Pea Allergy - IgE",
+   "slug": "pea-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Pea Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Passion Fruit Allergy - IgE",
+   "slug": "passion-fruit-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Passion Fruit Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Parsley Allergy - IgE",
+   "slug": "parsley-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Parsley Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Papaya Allergy - IgE",
+   "slug": "papaya-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Papaya Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Ovomucoid (Egg Protein) Allergy - IgE",
+   "slug": "ovomucoid-egg-protein-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Ovomucoid (Egg Protein) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Scallop Allergy - IgE",
+   "slug": "scallop-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Scallop Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Watermelon Allergy - IgE",
+   "slug": "watermelon-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Watermelon Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sweet Potato Allergy - IgE",
+   "slug": "sweet-potato-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sweet Potato Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Raspberry Allergy - IgE",
+   "slug": "raspberry-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Raspberry Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Rapeseed (Canola Seed) Allergy - IgE",
+   "slug": "rapeseed-canola-seed-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Rapeseed (Canola Seed) Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Quinoa Allergy - IgE",
+   "slug": "quinoa-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Quinoa Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Paprika Allergy - IgE",
+   "slug": "paprika-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Paprika Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Mint Allergy - IgE",
+   "slug": "mint-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Mint Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Sheep Milk Allergy - IgE",
+   "slug": "sheep-milk-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Sheep Milk Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Macadamia Nut Allergy - IgE",
+   "slug": "macadamia-nut-allergy-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Macadamia Nut Allergy - IgE"
+   ]
+  },
+  {
+   "title": "Total Health Monitoring Panel",
+   "slug": "total-health-monitoring-panel",
+   "product_type": "panel",
+   "price_cents": 27500,
+   "markers": [
+    "Total Testosterone, Standard [ECLIA]",
+    "Free Testosterone [Direct]",
+    "Estradiol, Sensitive [LC/MS-MS]",
+    "SHBG",
+    "Prolactin",
+    "DHEA-Sulfate (DHEA-S)",
+    "FSH & LH (Female only)",
+    "Progesterone, LC/MS-MS (Female only)",
+    "TSH (Thyroid Stimulating Hormone)",
+    "Free T3 (Triiodothyronine)",
+    "Free T4 (Thyroxine)",
+    "Total Cholesterol",
+    "HDL Cholesterol",
+    "LDL Cholesterol",
+    "Cholesterol/HDL Ratio",
+    "Triglycerides",
+    "Blood Glucose",
+    "Fasting Insulin",
+    "Hemoglobin A1C (HbA1c)",
+    "AST (Aspartate Aminotransferase)",
+    "ALT (Alanine Aminotransferase)",
+    "Alkaline Phosphatase (ALP)",
+    "Bilirubin, Total",
+    "Blood Urea Nitrogen (BUN)",
+    "Creatinine (with eGFR)",
+    "BUN/Creatinine Ratio",
+    "Cystatin C (with eGFR)",
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Carbon Dioxide (CO2)",
+    "Calcium",
+    "Total Protein",
+    "Albumin",
+    "Globulin, Total",
+    "A/G Ratio",
+    "Vitamin D (25-OH, Total)",
+    "Ferritin",
+    "White Blood Cell Count (WBC)",
+    "Red Blood Cell Count (RBC)",
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW",
+    "Platelets",
+    "Neutrophils (Absolute & %)",
+    "Lymphocytes (Absolute & %)",
+    "Monocytes (Absolute & %)",
+    "Eosinophils (Absolute & %)",
+    "Basophils (Absolute & %)"
+   ]
+  },
+  {
+   "title": "Molybdenum (ICP-MS)",
+   "slug": "molybdenum-icp-ms",
+   "product_type": "ala-carte",
+   "price_cents": 21000,
+   "markers": [
+    "Molybdenum (ICP-MS)"
+   ]
+  },
+  {
+   "title": "Leptin",
+   "slug": "leptin",
+   "product_type": "ala-carte",
+   "price_cents": 3200,
+   "markers": [
+    "Leptin"
+   ]
+  },
+  {
+   "title": "Vitamin E (Tocopherol)",
+   "slug": "vitamin-e-tocopherol",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Vitamin E (Tocopherol)"
+   ]
+  },
+  {
+   "title": "Potassium, RBC",
+   "slug": "potassium-rbc",
+   "product_type": "ala-carte",
+   "price_cents": 5000,
+   "markers": [
+    "Potassium, RBC"
+   ]
+  },
+  {
+   "title": "Total Estradiol, Sensitive (LC/MS) & Free Estradiol (Equilibrium Dialysis)",
+   "slug": "total-estradiol-sensitive-lc-ms-free-estradiol-equilibrium-dialysis",
+   "product_type": "ala-carte",
+   "price_cents": 17200,
+   "markers": [
+    "Total Estradiol, Sensitive (LC/MS) & Free Estradiol (Equilibrium Dialysis)"
+   ]
+  },
+  {
+   "title": "Allergy Mold Panel, Complete (IgE)",
+   "slug": "allergy-mold-panel-complete-ige",
+   "product_type": "ala-carte",
+   "price_cents": 9600,
+   "markers": [
+    "Allergy Mold Panel, Complete (IgE)"
+   ]
+  },
+  {
+   "title": "Food and Tree Nut Allergy Panel with Reflex",
+   "slug": "food-and-tree-nut-allergy",
+   "product_type": "ala-carte",
+   "price_cents": 90000,
+   "markers": [
+    "Food and Tree Nut Allergy Panel with Reflex"
+   ]
+  },
+  {
+   "title": "Natty-or-Not Panel, Anabolic Steroids Screening",
+   "slug": "natty-or-not",
+   "product_type": "ala-carte",
+   "price_cents": 43900,
+   "markers": [
+    "Natty-or-Not Panel, Anabolic Steroids Screening"
+   ]
+  },
+  {
+   "title": "Anabolic Agent Screen with T/E Ratio (Urine)",
+   "slug": "anabolic-screen",
+   "product_type": "ala-carte",
+   "price_cents": 13900,
+   "markers": [
+    "Anabolic Agent Screen with T/E Ratio (Urine)"
+   ]
+  },
+  {
+   "title": "Plastic Chemical Exposure (BPA)",
+   "slug": "plastic-chemical-exposure-bpa",
+   "product_type": "ala-carte",
+   "price_cents": 56200,
+   "markers": [
+    "Plastic Chemical Exposure (BPA)"
+   ]
+  },
+  {
+   "title": "Perimenopause Panel",
+   "slug": "perimenopause-panel",
+   "product_type": "panel",
+   "price_cents": 45000,
+   "markers": [
+    "LH & FSH",
+    "Total Testosterone [LCMS] + Free Testosterone [Equilibrium Dialysis]",
+    "SHBG",
+    "Estradiol, Ultrasensitive [LCMS]",
+    "Cortisol",
+    "DHEA-S",
+    "Progesterone [LCMS]",
+    "Prolactin",
+    "IGF-1",
+    "TSH",
+    "Free T4 (FT4)",
+    "Free T3 (FT3)",
+    "Thyroid Peroxidase Antibodies (TPOab)",
+    "Lipid Panel (Total Cholesterol, HDL Cholesterol, LDL Cholesterol, Cholesterol/HDL Ratio, Non-HDL Cholesterol, Triglycerides)",
+    "ApoB",
+    "Lp(a)",
+    "hs-CRP",
+    "Comprehensive Metabolic Panel (A:G ratio, albumin, alkaline phosphatase, total bilirubin, BUN:creatinine ratio, calcium, total CO2, chloride, total globulin, potassium, total protein, sodium)",
+    "GGT",
+    "Insulin",
+    "HbA1c",
+    "CBC w/ Differential & Platelets (hematocrit, hemoglobin, MCV, MCH, MCHC, RDW, differential counts, platelet count, RBC, WBC)",
+    "Iron",
+    "Transferrin Saturation / Iron Saturation",
+    "TIBC",
+    "UIBC",
+    "Ferritin",
+    "Vitamin D (25OHD)",
+    "Magnesium, RBC"
+   ]
+  },
+  {
+   "title": "Menopause Roadmap",
+   "slug": "menopause-roadmap",
+   "product_type": "ala-carte",
+   "price_cents": 85000,
+   "markers": [
+    "Menopause Roadmap"
+   ]
+  },
+  {
+   "title": "Menopause Longevity",
+   "slug": "menopause-longevity",
+   "product_type": "ala-carte",
+   "price_cents": 170000,
+   "markers": [
+    "Menopause Longevity"
+   ]
+  },
+  {
+   "title": "Hair Loss Deep Dive",
+   "slug": "hair-loss-deep-dive",
+   "product_type": "ala-carte",
+   "price_cents": 95000,
+   "markers": [
+    "Hair Loss Deep Dive"
+   ]
+  },
+  {
+   "title": "Testosterone Monitoring Panel",
+   "slug": "testosterone-monitoring-panel",
+   "product_type": "panel",
+   "price_cents": 30000,
+   "markers": [
+    "Total Testosterone (LC/MS)",
+    "Free Testosterone (Equilibrium Dialysis)",
+    "Estradiol, Ultrasensitive (LC/MS)",
+    "Sex Hormone Binding Globulin (SHBG)",
+    "Dehydroepiandrosterone Sulfate (DHEA-S)",
+    "PSA, Total & Free",
+    "TSH",
+    "Free T3 (FT3)",
+    "Free T4 (FT4)",
+    "ApoB",
+    "Lipid Panel (Total Cholesterol, HDL, LDL, Cholesterol/HDL Ratio, Non-HDL Cholesterol, Triglycerides)",
+    "hs-CRP",
+    "Comprehensive Metabolic Panel (A:G ratio, albumin, alkaline phosphatase, total bilirubin, BUN:creatinine ratio, calcium, total CO2, chloride, total globulin, potassium, total protein, sodium)",
+    "γ-Glutamyl Transferase (GGT)",
+    "Insulin",
+    "HbA1c",
+    "CBC w/ Differential & Platelets (hematocrit, hemoglobin, MCV, MCH, MCHC, RDW, differential counts, platelet count, RBC, WBC)"
+   ]
+  },
+  {
+   "title": "Celiac Disease Comprehensive Panel",
+   "slug": "celiac-comprehensive-panel",
+   "product_type": "ala-carte",
+   "price_cents": 4000,
+   "markers": [
+    "Celiac Disease Comprehensive Panel"
+   ]
+  },
+  {
+   "title": "Epstein-Barr Virus (EBV) Antibody Panel",
+   "slug": "ebv-antibody-panel",
+   "product_type": "ala-carte",
+   "price_cents": 12400,
+   "markers": [
+    "Epstein-Barr Virus (EBV) Antibody Panel"
+   ]
+  },
+  {
+   "title": "Epstein-Barr Virus Early Antigen D Antibody (IgG)",
+   "slug": "ebv-early-antigen-d-igg",
+   "product_type": "ala-carte",
+   "price_cents": 2200,
+   "markers": [
+    "Epstein-Barr Virus Early Antigen D Antibody (IgG)"
+   ]
+  },
+  {
+   "title": "Lactate Dehydrogenase (LDH)",
+   "slug": "lactate-dehydrogenase-ldh",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "markers": [
+    "Lactate Dehydrogenase (LDH)"
+   ]
+  },
+  {
+   "title": "JAK2 V617F Mutation",
+   "slug": "jak2-v617f-mutation",
+   "product_type": "ala-carte",
+   "price_cents": 72100,
+   "markers": [
+    "JAK2 V617F Mutation"
+   ]
+  },
+  {
+   "title": "Manganese, Whole Blood",
+   "slug": "manganese-whole-blood",
+   "product_type": "ala-carte",
+   "price_cents": 6800,
+   "markers": [
+    "Manganese, Whole Blood"
+   ]
+  },
+  {
+   "title": "Bone-Specific Alkaline Phosphatase (BSAP)",
+   "slug": "bone-specific-alkaline-phosphatase",
+   "product_type": "ala-carte",
+   "price_cents": 2800,
+   "markers": [
+    "Bone-Specific Alkaline Phosphatase (BSAP)"
+   ]
+  },
+  {
+   "title": "Alkaline Phosphatase Isoenzymes",
+   "slug": "alkaline-phosphatase-isoenzymes",
+   "product_type": "ala-carte",
+   "price_cents": 5200,
+   "markers": [
+    "Alkaline Phosphatase Isoenzymes"
+   ]
+  },
+  {
+   "title": "Total Immunoglobulin E (IgE)",
+   "slug": "total-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1800,
+   "markers": [
+    "Total Immunoglobulin E (IgE)"
+   ]
+  },
+  {
+   "title": "Aspergillus fumigatus (m3) IgE",
+   "slug": "aspergillus-fumigatus-ige",
+   "product_type": "ala-carte",
+   "price_cents": 1600,
+   "markers": [
+    "Aspergillus fumigatus (m3) IgE"
+   ]
+  },
+  {
+   "title": "Strongyloides Antibody (IgG)",
+   "slug": "strongyloides-antibody-igg",
+   "product_type": "ala-carte",
+   "price_cents": 13600,
+   "markers": [
+    "Strongyloides Antibody (IgG)"
+   ]
+  },
+  {
+   "title": "Urine Albumin-Creatinine Ratio (uACR)",
+   "slug": "urine-albumin-creatinine-ratio",
+   "product_type": "ala-carte",
+   "price_cents": 2200,
+   "markers": [
+    "Urine Albumin-Creatinine Ratio (uACR)"
+   ]
+  },
+  {
+   "title": "Natural Killer (NK) Cells",
+   "slug": "natural-killer-nk-cells",
+   "product_type": "ala-carte",
+   "price_cents": 13500,
+   "markers": [
+    "Natural Killer (NK) Cells"
+   ]
+  },
+  {
+   "title": "Celiac Disease HLA Genotyping (DNA Analysis)",
+   "slug": "celiac-hla-genotyping",
+   "product_type": "ala-carte",
+   "price_cents": 65000,
+   "markers": [
+    "Celiac Disease HLA Genotyping (DNA Analysis)"
+   ]
+  },
+  {
+   "title": "Anti-Double-Stranded DNA (dsDNA) Antibody",
+   "slug": "anti-dsdna-antibody",
+   "product_type": "ala-carte",
+   "price_cents": 2000,
+   "markers": [
+    "Anti-Double-Stranded DNA (dsDNA) Antibody"
+   ]
+  },
+  {
+   "title": "Prothrombin (Factor II) G20210A Mutation",
+   "slug": "prothrombin-factor-ii-mutation",
+   "product_type": "ala-carte",
+   "price_cents": 18000,
+   "markers": [
+    "Prothrombin (Factor II) G20210A Mutation"
+   ]
+  },
+  {
+   "title": "Varicella-Zoster Virus (VZV) Antibody (IgG)",
+   "slug": "varicella-zoster-virus-igg",
+   "product_type": "ala-carte",
+   "price_cents": 2500,
+   "markers": [
+    "Varicella-Zoster Virus (VZV) Antibody (IgG)"
+   ]
+  },
+  {
+   "title": "Alpha-Gal (Red Meat Allergy) IgE Panel",
+   "slug": "alpha-gal-red-meat-ige-panel",
+   "product_type": "ala-carte",
+   "price_cents": 9000,
+   "markers": [
+    "Alpha-Gal (Red Meat Allergy) IgE Panel"
+   ]
+  },
+  {
+   "title": "Lipoprotein(a) (Lp(a))",
+   "slug": "lipoproteina-lpa",
+   "product_type": "ala-carte",
+   "price_cents": 3250,
+   "markers": [
+    "Lipoprotein(a) (Lp(a))"
+   ]
+  },
+  {
+   "title": "Venipuncture Lab Draw Fee",
+   "slug": "venipuncture-lab-draw-fee",
+   "product_type": "ala-carte",
+   "price_cents": 1000,
+   "markers": [
+    "Venipuncture Lab Draw Fee"
+   ]
+  }
+ ]
 }

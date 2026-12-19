@@ -85,7 +85,7 @@ async function main() {
         name: p.title,
         product_type: p.product_type,
         price_cents: p.price_cents,
-        raw_marker_count: p.markers.length,
+        raw_marker_count: (p as { raw_marker_count?: number }).raw_marker_count ?? p.markers.length,
         source_url: `https://www.vitalsvault.com/biomarkers`,
       })
       .select("id")

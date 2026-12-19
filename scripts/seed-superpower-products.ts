@@ -33,6 +33,24 @@ const RULES: [string, string][] = [
   ["Lp(a)", "^Lipoprotein \\(a\\)$"],
   ["Testosterone (Total)", "^Testosterone, Total$"],
   ["Vitamin D (25-OH)", "^Vitamin D$"],
+  // Added 2026-12-19 with the full Baseline re-extraction (exact names on /biomarkers):
+  ["ALT", "\\(ALT\\)$"],
+  ["HbA1c", "^Hemoglobin A1c$"],
+  ["SHBG", "\\(SHBG\\)$"],
+  ["Sodium", "^Sodium$"],
+  ["TSH", "\\(TSH\\)$"],
+  ["TIBC", "\\(TIBC\\)$"],
+  ["GGT", "\\(GGT\\)$"],
+  ["ESR", "^Erythrocyte Sedimentation Rate$"],
+  ["HOMA-IR", "^Homeostatic Model Assessment of Insulin Resistance$"],
+  ["AMH", "^Anti-Mullerian Hormone$"],
+  ["Prolactin", "^Prolactin$"],
+  ["Progesterone", "^Progesterone$"],
+  ["PSA", "^Prostate Specific Antigen \\(PSA\\)$"],
+  ["Adiponectin", "^Adiponectin$"],
+  ["Leptin", "^Leptin$"],
+  // CBC components -> the aggregate, same convention as the Everlywell/Mito/Marek/OneTwenty/Rythm seeds.
+  ["CBC with Differential", "^(White Blood Cells|Red Blood Cells|Hemoglobin|Hematocrit|Platelet Count|Mean Cell Volume \\(MCV\\)|Mean Cell Hemoglobin \\(MCH\\)|Mean Corpuscular Hemoglobin Concentration \\(MCHC\\)|Red Cell Dist Width \\(RDW\\)|Mean Platelet Volume( \\(MPV\\))?|Neutrophils( \\(Absolute\\))?|Lymphocytes|Lymphs \\(Absolute\\)|Monocytes( \\(Absolute\\))?|Eosinophils|Eos \\(Absolute\\)|Basophils|Baso \\(Absolute\\))$"],
 ];
 
 function matchBiomarkerName(raw: string): string | null {
@@ -52,6 +70,12 @@ async function main() {
 
   const { data: biomarkers } = await db.from("biomarkers").select("id, name");
   const nameToId = new Map((biomarkers ?? []).map((b) => [b.name, b.id]));
+
+  // Full refresh (2026-12-19): the catalog is authoritative, and the old rows mixed
+  // baseline and add-on markers under one product, so they can't be patched in place.
+  const { error: delErr, count } = await db.from("vendor_test_products").delete({ count: "exact" }).eq("vendor_id", vendor.id);
+  if (delErr) throw delErr;
+  console.log(`removed ${count} existing products`);
 
   let matchedCount = 0;
   let unmatchedCount = 0;
@@ -77,7 +101,7 @@ async function main() {
         product_type: p.product_type,
         price_cents: p.price_cents,
         raw_marker_count: p.markers.length,
-        source_url: `https://www.superpower.com/biomarkers`,
+        source_url: p.slug.startsWith("addon-") ? "https://superpower.com/marketplace/collections/tests" : "https://superpower.com/biomarkers",
       })
       .select("id")
       .single();

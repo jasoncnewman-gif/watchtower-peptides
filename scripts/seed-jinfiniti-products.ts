@@ -68,8 +68,14 @@ async function main() {
       .eq("vendor_id", vendor.id)
       .eq("vendor_slug", p.slug)
       .maybeSingle();
+    const sourceUrl = `https://www.jinfiniti.com/product/${p.slug === "agingsos-ultimate-panel" ? "agingsos-ultimate-longevity-panel" : p.slug}/`;
     if (existing) {
-      console.log(`skip (already seeded): ${p.title}`);
+      // Refresh name/price/url in place; marker lists for existing panels are unchanged.
+      const { error } = await db
+        .from("vendor_test_products")
+        .update({ name: p.title, price_cents: p.price_cents, source_url: sourceUrl })
+        .eq("id", existing.id);
+      console.log(error ? `FAILED to refresh ${p.title}: ${error.message}` : `refreshed: ${p.title}`);
       continue;
     }
 
@@ -82,7 +88,7 @@ async function main() {
         product_type: p.product_type,
         price_cents: p.price_cents,
         raw_marker_count: p.markers.length,
-        source_url: `https://www.jinfiniti.com/product/${p.slug}/`,
+        source_url: sourceUrl,
       })
       .select("id")
       .single();
@@ -103,7 +109,10 @@ async function main() {
       };
     });
 
-    const { error: markersError } = await db.from("vendor_test_product_markers").insert(markerRows);
+    // Menopause panel: Jinfiniti doesn't itemize its 15 markers, so it has none.
+    const { error: markersError } = markerRows.length
+      ? await db.from("vendor_test_product_markers").insert(markerRows)
+      : { error: null };
     if (markersError) {
       console.error(`FAILED to insert markers for ${p.title}:`, markersError);
       continue;

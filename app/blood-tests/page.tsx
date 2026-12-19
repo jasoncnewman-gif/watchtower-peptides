@@ -4,7 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import VendorCard from "@/components/blood-tests/VendorCard";
 import ProtocolBuilder from "@/components/blood-tests/ProtocolBuilder";
-import { supabase, dbLabVendorToLabVendor, type DbLabVendor } from "@/lib/supabase";
+import { supabase, fetchAllRows, dbLabVendorToLabVendor, type DbLabVendor } from "@/lib/supabase";
 
 const title = "Blood Test Comparison for Peptide Researchers";
 const description = "Find the right blood testing service for your peptide protocol. Compare 13 vendors on IGF-1, hormone panels, liver enzymes, and other key biomarkers.";
@@ -37,11 +37,9 @@ export default async function BloodTestsPage() {
   // points at something that isn't actually a purchasable test (e.g. InsideTracker's
   // "Membership" tier is platform access, not a blood test). lab_vendors.entry_price_cents
   // is the last-resort fallback for vendors with neither.
-  const { data: panelProducts } = await supabase
-    .from("vendor_test_products")
-    .select("vendor_id, price_cents")
-    .eq("product_type", "panel")
-    .order("price_cents");
+  const panelProducts = await fetchAllRows<{ vendor_id: string; price_cents: number }>((from, to) =>
+    supabase.from("vendor_test_products").select("vendor_id, price_cents").eq("product_type", "panel").order("price_cents").order("id").range(from, to)
+  );
   const entryPanelPriceByVendorId = new Map<string, number>();
   for (const p of panelProducts ?? []) {
     if (!entryPanelPriceByVendorId.has(p.vendor_id)) entryPanelPriceByVendorId.set(p.vendor_id, p.price_cents);
@@ -76,7 +74,9 @@ export default async function BloodTestsPage() {
   // real subscription product at all) was labeled "membership" despite being one-time
   // purchases. Vendors with no vendor_test_products yet (InsideTracker) fall back to
   // the static section field since we have no real data to derive from.
-  const { data: allProducts } = await supabase.from("vendor_test_products").select("vendor_id, product_type");
+  const allProducts = await fetchAllRows<{ vendor_id: string; product_type: string }>((from, to) =>
+    supabase.from("vendor_test_products").select("vendor_id, product_type").order("id").range(from, to)
+  );
   const productCountsByVendorId = new Map<string, { panel: number; alaCarte: number }>();
   for (const p of allProducts ?? []) {
     const counts = productCountsByVendorId.get(p.vendor_id) ?? { panel: 0, alaCarte: 0 };
