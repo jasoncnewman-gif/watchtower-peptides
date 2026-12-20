@@ -53,7 +53,8 @@
     "audit:pricing": "tsx --tsconfig scripts/tsconfig.json scripts/audit-pricing.ts",
     "audit:vendors": "tsx --tsconfig scripts/tsconfig.json scripts/audit-vendors.ts",
     "audit:sentiment": "tsx --tsconfig scripts/tsconfig.json scripts/audit-sentiment.ts",
-    "backfill:finnrick-purity": "tsx --tsconfig scripts/tsconfig.json scripts/backfill-finnrick-purity.ts"
+    "backfill:finnrick-purity": "tsx --tsconfig scripts/tsconfig.json scripts/backfill-finnrick-purity.ts",
+    "rebuild:coverage": "tsx --tsconfig scripts/tsconfig.json scripts/rebuild-coverage.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",

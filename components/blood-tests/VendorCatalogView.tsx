@@ -8,7 +8,7 @@ interface CatalogProduct {
   productType: 'panel' | 'ala-carte'
   priceCents: number
   rawMarkerCount: number
-  markers: string[]
+  rawMarkerNames: string[]
 }
 
 function formatPrice(cents: number): string {
@@ -18,11 +18,16 @@ function formatPrice(cents: number): string {
 
 type SortKey = 'name' | 'priceCents' | 'rawMarkerCount'
 
+// Big catalogs (Mito: 758 à la carte tests) render only this many rows until the reader
+// searches or asks for all, so phones aren't laying out the whole table on load.
+const INITIAL_ROWS = 50
+
 export default function VendorCatalogView({ vendorName, products }: { vendorName: string; products: CatalogProduct[] }) {
   const [query, setQuery] = useState('')
   const [sortKey, setSortKey] = useState<SortKey>('name')
   const [sortDir, setSortDir] = useState<1 | -1>(1)
   const [openId, setOpenId] = useState<string | null>(null)
+  const [showAll, setShowAll] = useState(false)
 
   const panels = useMemo(() => products.filter((p) => p.productType === 'panel'), [products])
   const alaCarte = useMemo(() => products.filter((p) => p.productType === 'ala-carte'), [products])
@@ -31,7 +36,7 @@ export default function VendorCatalogView({ vendorName, products }: { vendorName
     const q = query.toLowerCase()
     let rows = alaCarte
     if (q) {
-      rows = rows.filter((p) => p.name.toLowerCase().includes(q) || p.markers.some((m) => m.toLowerCase().includes(q)))
+      rows = rows.filter((p) => p.name.toLowerCase().includes(q) || p.rawMarkerNames.some((m) => m.toLowerCase().includes(q)))
     }
     return [...rows].sort((a, b) => {
       const av = a[sortKey]
@@ -83,7 +88,7 @@ export default function VendorCatalogView({ vendorName, products }: { vendorName
               </button>
               {isOpen && (
                 <div className="px-5 pb-4 text-xs leading-relaxed" style={{ color: '#6E6E73', borderTop: '1px solid #E5E5E7', paddingTop: '12px' }}>
-                  {p.markers.join(', ')}
+                  {p.rawMarkerNames.join(', ')}
                 </div>
               )}
             </div>
@@ -125,9 +130,9 @@ export default function VendorCatalogView({ vendorName, products }: { vendorName
               </tr>
             </thead>
             <tbody>
-              {filteredSorted.map((p) => {
+              {(showAll || query ? filteredSorted : filteredSorted.slice(0, INITIAL_ROWS)).map((p) => {
                 const isOpen = openId === p.id
-                const preview = p.markers.slice(0, 3).join(', ') + (p.markers.length > 3 ? `, +${p.markers.length - 3} more` : '')
+                const preview = p.rawMarkerNames.slice(0, 3).join(', ') + (p.rawMarkerNames.length > 3 ? `, +${p.rawMarkerNames.length - 3} more` : '')
                 return (
                   <Fragment key={p.id}>
                     <tr
@@ -143,7 +148,7 @@ export default function VendorCatalogView({ vendorName, products }: { vendorName
                     {isOpen && (
                       <tr style={{ backgroundColor: '#F5F5F7' }}>
                         <td colSpan={4} className="px-4 py-3 text-xs leading-relaxed" style={{ color: '#6E6E73' }}>
-                          {p.markers.join(', ')}
+                          {p.rawMarkerNames.join(', ')}
                         </td>
                       </tr>
                     )}
@@ -154,6 +159,16 @@ export default function VendorCatalogView({ vendorName, products }: { vendorName
           </table>
         </div>
       </div>
+      {!showAll && !query && filteredSorted.length > INITIAL_ROWS && (
+        <button
+          type="button"
+          onClick={() => setShowAll(true)}
+          className="mt-3 text-sm font-semibold rounded-xl px-5 py-3 transition-opacity hover:opacity-90"
+          style={{ backgroundColor: '#F5F5F7', color: '#186784' }}
+        >
+          Show all {filteredSorted.length} tests
+        </button>
+      )}
     </div>
   )
 }

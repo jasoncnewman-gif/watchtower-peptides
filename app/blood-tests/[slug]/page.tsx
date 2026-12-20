@@ -153,27 +153,25 @@ export default async function LabVendorDetailPage({
     if (forPanel) return (products ?? []).filter((p) => p.name === forPanel).map((p) => p.id);
     return isAddOn(name) ? baseIds : undefined;
   };
-  const cartProducts: CoverProduct[] = (products ?? []).map((p) => ({
-    id: p.id,
-    name: p.name,
-    priceCents: p.price_cents,
-    productType: p.product_type as "panel" | "ala-carte",
-    biomarkerIds: [...new Set((p.vendor_test_product_markers ?? []).map((m) => m.biomarker_id).filter((id): id is string => id !== null))],
-    rawMarkerNames: (p.vendor_test_product_markers ?? []).map((m) => m.raw_marker_name),
+  // One array feeds both the Cart Builder and the Catalog View (Mito: 1,189 products), so
+  // each marker list is serialized to the client once; optional keys are only set when present.
+  const cartProducts: (CoverProduct & { rawMarkerCount: number })[] = (products ?? []).map((p) => {
     // Lab-network suffix (Goodlabs: " — Quest" / " — Labcorp" / ...) — an order goes to one
     // lab, so the Cart Builder only combines products from the same one.
-    group: p.name.match(/ — (Quest|Labcorp|BioReference|At-home)$/)?.[1],
-    requiresAnyOf: requiredBase(p.name),
-  }));
-
-  const catalogProducts = (products ?? []).map((p) => ({
-    id: p.id,
-    name: p.name,
-    productType: p.product_type as "panel" | "ala-carte",
-    priceCents: p.price_cents,
-    rawMarkerCount: p.raw_marker_count,
-    markers: (p.vendor_test_product_markers ?? []).map((m) => m.raw_marker_name),
-  }));
+    const group = p.name.match(/ — (Quest|Labcorp|BioReference|At-home)$/)?.[1];
+    const requiresAnyOf = requiredBase(p.name);
+    return {
+      id: p.id,
+      name: p.name,
+      priceCents: p.price_cents,
+      productType: p.product_type as "panel" | "ala-carte",
+      biomarkerIds: [...new Set((p.vendor_test_product_markers ?? []).map((m) => m.biomarker_id).filter((id): id is string => id !== null))],
+      rawMarkerNames: (p.vendor_test_product_markers ?? []).map((m) => m.raw_marker_name),
+      rawMarkerCount: p.raw_marker_count,
+      ...(group && { group }),
+      ...(requiresAnyOf && { requiresAnyOf }),
+    };
+  });
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#FFFFFF", color: "#1D1D1F" }}>
@@ -245,7 +243,7 @@ export default async function LabVendorDetailPage({
             </section>
             <section className="px-6 py-16">
               <div className="max-w-4xl mx-auto">
-                <VendorCatalogView vendorName={vendor.name} products={catalogProducts} />
+                <VendorCatalogView vendorName={vendor.name} products={cartProducts} />
               </div>
             </section>
           </>
