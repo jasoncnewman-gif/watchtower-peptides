@@ -36,15 +36,22 @@ interface VendorResult {
   affiliate_program: boolean | null
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
-  healing: 'Healing & Recovery',
-  hormones: 'Hormones & Performance',
-  metabolic: 'Weight & Metabolic',
-  'brain-longevity': 'Brain & Longevity',
-  performance: 'Performance',
-  'sexual-health': 'Sexual Health',
-  immune: 'Immune & Protective',
-  blend: 'Blends',
+// biomarkers.category -> label. (This used to reuse the peptide category labels, so
+// "metabolic" markers like Lipid Panel read "Weight & Metabolic".)
+const BIOMARKER_CATEGORY_LABELS: Record<string, string> = {
+  cardiac: 'Heart',
+  'copper-status': 'Copper status',
+  electrolyte: 'Electrolytes',
+  hematology: 'Blood count & iron',
+  hormones: 'Hormones',
+  immune: 'Immune',
+  inflammation: 'Inflammation',
+  kidney: 'Kidney',
+  liver: 'Liver',
+  longevity: 'Longevity',
+  metabolic: 'Metabolic',
+  neurological: 'Brain',
+  thyroid: 'Thyroid',
 }
 
 const TIER_LABELS: Record<string, string> = {
@@ -220,7 +227,7 @@ export default function ProtocolBuilder({
                     <div key={b.biomarker_id} className="rounded-xl px-3 py-2" style={{ backgroundColor: '#F5F5F7' }}>
                       <p className="text-sm font-medium" style={{ color: '#1D1D1F' }}>{b.name}</p>
                       <p className="text-xs mt-0.5" style={{ color: '#6E6E73' }}>
-                        {CATEGORY_LABELS[b.category] ?? b.category} ·{' '}
+                        {BIOMARKER_CATEGORY_LABELS[b.category] ?? b.category} ·{' '}
                         {/* get_protocol_biomarkers adds every tier-1 marker for everyone, even when no selected compound names it */}
                         {b.peptides_requiring.length > 0 ? `needed for ${b.peptides_requiring.join(', ')}` : 'standard safety check'}
                       </p>
