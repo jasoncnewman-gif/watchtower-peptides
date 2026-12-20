@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { supabase, fetchAllRows, type DbLabVendor, type DbVendorTier } from "@/lib/supabase";
-import type { CoverProduct } from "@/lib/set-cover";
+import { toCoverProducts } from "@/lib/cover-products";
 import VendorCartBuilder from "@/components/blood-tests/VendorCartBuilder";
 import VendorCatalogView from "@/components/blood-tests/VendorCatalogView";
 
@@ -137,41 +137,11 @@ export default async function LabVendorDetailPage({
   const businessLabel = vendor.business_model ? BUSINESS_MODEL_LABEL[vendor.business_model] : null;
   const collectionLabel = vendor.collection_method ? COLLECTION_METHOD_LABEL[vendor.collection_method] : null;
 
-  // Cart Builder + Catalog View: only vendors migrated to the products model (Goodlabs first)
-  // have this data. Dedupe biomarker_ids per product -- multiple raw vendor marker names can
-  // map to the same canonical biomarker (e.g. all 17 CBC components collapse to one
-  // "CBC with Differential" id).
-  // Add-ons (" (add-on)" suffix: Superpower marketplace tests, Vitals Vault add-ons) can only
-  // be bought on top of one of the vendor's base products (membership / plan), so the Cart
-  // Builder adds the cheapest base whenever it picks an add-on without one.
-  // "(add-on for <Panel>)" (SiPhox upgrades) ties an add-on to that one panel, since the
-  // same upgrade is priced differently per panel.
-  const isAddOn = (name: string) => / \(add-on( for .+)?\)$/.test(name);
-  const baseIds = (products ?? []).filter((p) => !isAddOn(p.name) && p.product_type === "panel").map((p) => p.id);
-  const requiredBase = (name: string): string[] | undefined => {
-    const forPanel = name.match(/ \(add-on for (.+)\)$/)?.[1];
-    if (forPanel) return (products ?? []).filter((p) => p.name === forPanel).map((p) => p.id);
-    return isAddOn(name) ? baseIds : undefined;
-  };
-  // One array feeds both the Cart Builder and the Catalog View (Mito: 1,189 products), so
-  // each marker list is serialized to the client once; optional keys are only set when present.
-  const cartProducts: (CoverProduct & { rawMarkerCount: number })[] = (products ?? []).map((p) => {
-    // Lab-network suffix (Goodlabs: " — Quest" / " — Labcorp" / ...) — an order goes to one
-    // lab, so the Cart Builder only combines products from the same one.
-    const group = p.name.match(/ — (Quest|Labcorp|BioReference|At-home)$/)?.[1];
-    const requiresAnyOf = requiredBase(p.name);
-    return {
-      id: p.id,
-      name: p.name,
-      priceCents: p.price_cents,
-      productType: p.product_type as "panel" | "ala-carte",
-      biomarkerIds: [...new Set((p.vendor_test_product_markers ?? []).map((m) => m.biomarker_id).filter((id): id is string => id !== null))],
-      rawMarkerNames: (p.vendor_test_product_markers ?? []).map((m) => m.raw_marker_name),
-      rawMarkerCount: p.raw_marker_count,
-      ...(group && { group }),
-      ...(requiresAnyOf && { requiresAnyOf }),
-    };
-  });
+  // Cart Builder + Catalog View (vendors on the products model). Naming conventions for lab
+  // groups and add-ons live in lib/cover-products.ts. One array feeds both components, so
+  // each marker list is serialized to the client once (Mito: 1,189 products).
+  const rawMarkerCount = new Map((products ?? []).map((p) => [p.id, p.raw_marker_count]));
+  const cartProducts = toCoverProducts(products ?? []).map((p) => ({ ...p, rawMarkerCount: rawMarkerCount.get(p.id)! }));
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#FFFFFF", color: "#1D1D1F" }}>

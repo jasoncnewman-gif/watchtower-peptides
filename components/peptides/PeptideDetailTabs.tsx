@@ -55,7 +55,7 @@ export interface VendorTabData {
 
 export interface BloodworkTabData {
   biomarkers: { name: string; category: string; monitoring_tier: 'safety' | 'efficacy' | 'advanced' }[]
-  topVendors: { name: string; slug: string; entryPriceCents: number | null; cliaCertified: boolean; coveragePct: number }[]
+  topVendors: { name: string; slug: string; cartCostCents: number | null; entryPriceCents: number | null; cliaCertified: boolean; coveragePct: number }[]
 }
 
 // ── helpers ───────────────────────────────────────────────────────────────
@@ -569,7 +569,9 @@ function BloodworkTab({ data }: { data: BloodworkTabData }) {
                 <div>
                   <p className="text-sm font-semibold" style={{ color: '#1D1D1F' }}>{v.name}</p>
                   <p className="text-xs mt-0.5" style={{ color: '#6E6E73' }}>
-                    {formatVendorPrice(v.entryPriceCents)}
+                    {v.cartCostCents !== null
+                      ? `${formatVendorPrice(v.cartCostCents)} for these markers`
+                      : `From ${formatVendorPrice(v.entryPriceCents)}`}
                     {v.cliaCertified && ' · CLIA Certified'}
                   </p>
                 </div>

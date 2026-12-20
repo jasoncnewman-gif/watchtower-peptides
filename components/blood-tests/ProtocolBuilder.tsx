@@ -25,9 +25,9 @@ interface VendorResult {
   name: string
   slug: string
   entry_price_cents: number | null
-  true_annual_cost_cents: number | null
-  collection_method: string | null
   clia_certified: boolean
+  /** Cheapest cart covering these markers (null: vendor has no product catalog). */
+  cart_cost_cents: number | null
   markers_covered: number
   coverage_pct: number
   missing_markers: string[]
@@ -109,12 +109,15 @@ export default function ProtocolBuilder({
       const bmRows = (bmData ?? []) as BiomarkerResult[]
       setBiomarkers(bmRows)
 
-      const { data: vendorData, error: vendorError } = await supabase.rpc('get_vendor_coverage', {
-        biomarker_ids: bmRows.map((b) => b.biomarker_id),
-        budget_tier: budgetTier,
+      // Ranked by each vendor's cheapest cart for these markers (lib/vendor-ranking.ts).
+      const res = await fetch('/api/blood-tests/rank', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ biomarkerIds: bmRows.map((b) => b.biomarker_id), budgetTier }),
       })
-      if (vendorError) throw vendorError
-      setVendors((vendorData ?? []) as VendorResult[])
+      const vendorData = await res.json()
+      if (!res.ok) throw new Error(vendorData?.error ?? 'Could not rank vendors.')
+      setVendors(vendorData as VendorResult[])
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong building your panel.')
     } finally {
@@ -249,7 +252,9 @@ export default function ProtocolBuilder({
                     )}
                   </div>
                   <p className="text-xs mt-0.5" style={{ color: '#6E6E73' }}>
-                    {formatPrice(entryTierPrices[v.vendor_id] ?? v.entry_price_cents)}
+                    {v.cart_cost_cents !== null
+                      ? `${formatPrice(v.cart_cost_cents)} for these markers`
+                      : `From ${formatPrice(entryTierPrices[v.vendor_id] ?? v.entry_price_cents)}`}
                     {v.clia_certified && ' · CLIA Certified'}
                   </p>
                 </div>

@@ -6,6 +6,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import PeptideDetailTabs, { type PeptideDetailData, type VendorTabData, type BloodworkTabData } from '@/components/peptides/PeptideDetailTabs'
 import { supabase, fetchAllRows } from '@/lib/supabase'
+import { rankVendors } from '@/lib/vendor-ranking'
 import { generateSlug, stripSizeSuffix, truncateDescription } from '@/lib/utils'
 
 const CATEGORY_PHOTO: Record<string, string> = {
@@ -100,8 +101,9 @@ export default async function PeptideDetailPage({
   let bloodwork: BloodworkTabData = { biomarkers: [], topVendors: [] }
   if (biomarkerRows.length > 0) {
     const entryPanelSeen = new Set<string>()
-    const [{ data: vendorCoverage }, { data: entryTiers }, panelProducts] = await Promise.all([
-      supabase.rpc('get_vendor_coverage', { biomarker_ids: biomarkerRows.map(b => b.biomarker_id), budget_tier: 'any' }),
+    const [rankedVendors, { data: entryTiers }, panelProducts] = await Promise.all([
+      // Ranked by each vendor's cheapest cart for these markers (lib/vendor-ranking.ts).
+      rankVendors(biomarkerRows.map(b => b.biomarker_id)),
       supabase.from('vendor_tiers').select('vendor_id, price_cents').eq('is_entry_tier', true),
       fetchAllRows<{ vendor_id: string; price_cents: number }>((from, to) =>
         supabase.from('vendor_test_products').select('vendor_id, price_cents').eq('product_type', 'panel').order('price_cents').order('id').range(from, to)
@@ -112,19 +114,12 @@ export default async function PeptideDetailPage({
     for (const p of panelProducts ?? []) {
       if (!entryPanelSeen.has(p.vendor_id)) { entryPanelSeen.add(p.vendor_id); entryTierPriceByVendorId.set(p.vendor_id, p.price_cents) }
     }
-    type VendorCoverageRow = {
-      vendor_id: string
-      name: string
-      slug: string
-      entry_price_cents: number | null
-      clia_certified: boolean
-      coverage_pct: number
-    }
     bloodwork = {
       biomarkers: biomarkerRows.map(b => ({ name: b.name, category: b.category, monitoring_tier: b.monitoring_tier })),
-      topVendors: ((vendorCoverage ?? []) as VendorCoverageRow[]).slice(0, 3).map(v => ({
+      topVendors: rankedVendors.slice(0, 3).map(v => ({
         name: v.name,
         slug: v.slug,
+        cartCostCents: v.cart_cost_cents,
         entryPriceCents: entryTierPriceByVendorId.get(v.vendor_id) ?? v.entry_price_cents,
         cliaCertified: v.clia_certified,
         coveragePct: v.coverage_pct,
