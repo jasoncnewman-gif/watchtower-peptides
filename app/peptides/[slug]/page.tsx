@@ -30,7 +30,7 @@ export async function generateMetadata({
     .eq('slug', slug)
     .maybeSingle()
 
-  if (!data) return { title: 'Peptide Not Found' }
+  if (!data || data.category === 'compound') return { title: 'Peptide Not Found' }
 
   const title = data.full_name ? `${data.name} (${data.full_name})` : data.name
   const desc = truncateDescription(data.tagline ?? data.overview ?? data.description ?? '')
@@ -55,7 +55,7 @@ const FDA_CONFIG: Record<string, { label: string; bg: string; text: string }> = 
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  const { data } = await supabase.from('peptides').select('slug').not('slug', 'is', null)
+  const { data } = await supabase.from('peptides').select('slug').not('slug', 'is', null).neq('category', 'compound')
   return (data ?? []).map(p => ({ slug: p.slug as string }))
 }
 
@@ -80,7 +80,8 @@ export default async function PeptideDetailPage({
       .not('peptide', 'is', null),
   ])
 
-  if (!peptideRow) notFound()
+  // category "compound" (Testosterone) is only for the blood-test builders, not a peptide page
+  if (!peptideRow || peptideRow.category === 'compound') notFound()
 
   // Related research articles: mirror the /research/[slug] cross-link match
   // (article.peptide is a substring of the peptide's name, case-insensitive)

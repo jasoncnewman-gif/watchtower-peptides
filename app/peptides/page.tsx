@@ -24,6 +24,7 @@ export default async function PeptidesPage() {
     supabase
       .from('peptides')
       .select('id, name, slug, full_name, tagline, fda_status, research_status, studies, category')
+      .neq('category', 'compound') // non-peptides (Testosterone) exist only for the blood-test builders
       .order('name'),
     supabase
       .from('vendor_peptides')

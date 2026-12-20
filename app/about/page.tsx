@@ -61,7 +61,7 @@ export default async function AboutPage() {
     supabase.from("vendors").select("overall_score").in("status", ["active", "flagged"]),
     supabase.from("lab_tests").select("*", { count: "exact", head: true }).not("purity_result", "is", null),
     supabase.from("vendors").select("updated_at").order("updated_at", { ascending: false }).limit(1).single(),
-    supabase.from("peptides").select("*", { count: "exact", head: true }).not("category", "eq", "blend"),
+    supabase.from("peptides").select("*", { count: "exact", head: true }).not("category", "in", "(blend,compound)"),
   ]);
 
   const distribution = { elite: 0, trusted: 0, acceptable: 0, watchlist: 0, avoid: 0 };

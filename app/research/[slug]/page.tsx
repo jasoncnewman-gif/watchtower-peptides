@@ -66,6 +66,7 @@ export default async function ArticlePage({ params }: Props) {
         .from('peptides')
         .select('slug')
         .ilike('name', `%${article.peptide}%`)
+        .neq('category', 'compound')
         .single()
     : { data: null }
 
