@@ -220,7 +220,9 @@ export default function ProtocolBuilder({
                     <div key={b.biomarker_id} className="rounded-xl px-3 py-2" style={{ backgroundColor: '#F5F5F7' }}>
                       <p className="text-sm font-medium" style={{ color: '#1D1D1F' }}>{b.name}</p>
                       <p className="text-xs mt-0.5" style={{ color: '#6E6E73' }}>
-                        {CATEGORY_LABELS[b.category] ?? b.category} · needed for {b.peptides_requiring.join(', ')}
+                        {CATEGORY_LABELS[b.category] ?? b.category} ·{' '}
+                        {/* get_protocol_biomarkers adds every tier-1 marker for everyone, even when no selected compound names it */}
+                        {b.peptides_requiring.length > 0 ? `needed for ${b.peptides_requiring.join(', ')}` : 'standard safety check'}
                       </p>
                     </div>
                   ))}
