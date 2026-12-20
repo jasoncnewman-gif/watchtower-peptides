@@ -31,6 +31,7 @@ export const SHARED_MARKER_RULES: Rule[] = [
   { biomarker: "Ketones", re: /^(ketones|urine ketones|ketones, (blood|urine)|beta-hydroxybutyrate)$/i },
   { biomarker: "Biological Age Score", re: /^biological age$/i },
   { biomarker: "Sodium", re: /^sodium$/i },
+  { biomarker: "eGFR", re: /^(glomerular filtration rate|estimated glomerular filtration rate.*|egfr \(.*\)|cystatin c.based egfr)$/i },
   { biomarker: "Cortisol (AM)", re: /^cortisol(,| total|, total|, am)?$/i },
   { biomarker: "Growth Hormone (Fasting)", re: /^(growth hormone \(gh\)|growth hormone, serum|hgh|human growth hormone)$/i },
   { biomarker: "HOMA-IR", re: /^homa2?-ir$/i },
