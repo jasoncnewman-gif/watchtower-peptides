@@ -2,7 +2,7 @@
  * Seeds the labs table with the COA testing labs in docs/lab_registry.md.
  * Upserts on slug — safe to re-run. Each lab carries its own last_reviewed.
  *
- * Synced from the live DB on 2026-12-11 (8 labs); Janoshik re-verified and updated 2026-12-21. The DB is the
+ * Synced from the live DB on 2026-12-11 (8 labs); Janoshik re-verified and Bioviridian added 2026-12-21 (9 labs). The DB is the
  * source of truth: if you edit a lab directly in the DB, re-sync this file
  * before ever running it, or it will overwrite the newer text.
  */
@@ -216,6 +216,32 @@ const LABS: any[] = [
     "bottom_line": "Axiom reports are genuine records you can check yourself at axiomanalyticslab.com/verify, but Axiom is a report issuer, not a lab, and it doesn't name who did the testing. Treat an Axiom COA as weaker evidence than one from a named, verifiable lab.",
     "trust_tier": "verified_unaccredited",
     "last_reviewed": "2026-11-30"
+  },
+  {
+    "slug": "bioviridian",
+    "name": "Bioviridian",
+    "legal_entity_name": "Bioviridian Inc. (Texas file no. 0804227604)",
+    "website": "https://bioviridians.com",
+    "claimed_location": "College Station, TX",
+    "registered_address": null,
+    "address_mismatch": false,
+    "founded_claim": null,
+    "founded_actual": "2021-09-10",
+    "founded_mismatch": false,
+    "accredited": false,
+    "accreditation_body": null,
+    "accreditation_cert": null,
+    "accreditation_expiration": null,
+    "verification_portal_url": "https://bioviridians.com/coa-search.html",
+    "portal_verified": true,
+    "what_it_is": "Bioviridian is an LC-MS testing lab in College Station, Texas (note the plural domain, bioviridians.com) that tests peptides, supplements and hemp products. It is the most common lab in the certificates Watchtower has collected. A peptide purity test costs $150, with add-ons for content ($25), heavy metals ($100), endotoxin ($150) and sterility ($200); stated turnaround is 3–5 business days for under 20 samples. It runs Agilent LC-MS with diode-array detection, says it handles 600+ tests a month, and its reports include the chromatogram and mass spectrum behind each result.",
+    "accreditation_summary": "Bioviridian does not claim ISO/IEC 17025 accreditation. Earlier in 2026 it described accreditation as in progress; its site no longer mentions it.",
+    "what_we_verified": "Company: the Texas Comptroller's public records list Bioviridian Inc. as an active corporation with the right to do business in Texas, Secretary of State file 0804227604, chartered September 10, 2021 — the same file number and date the lab publishes on its own site. Its tax mailing address is in neighboring Bryan, TX. Lookup: on December 21, 2026 a real report from our records (COA11237) loaded from the lab's own server, and a made-up report number returned \"not found.\" In an earlier review, a vendor's Bioviridian PDF was byte-for-byte identical to the lab's hosted copy. Prices, turnaround and instruments were read from bioviridians.com the same day.",
+    "what_we_could_not_verify": "Who owns or runs the company — no officers or owners are named on its site, and we did not pull the full state filing. The lab publishes no method validation or proficiency-testing results.",
+    "caveats": "Bioviridian itself warns that forged certificates using its name, logo and College Station address are circulating. Its lookup simply checks whether a report file exists on its server, so open the lab's copy and compare it with the PDF you were given — vendor, product, batch and results should all match. Chain of custody is vendor-controlled: the lab tests the sample it receives, which doesn't guarantee the same batch is what ships to a buyer.",
+    "bottom_line": "Bioviridian is real: Bioviridian Inc. is an active Texas corporation, and its COA lookup checked out against reports we hold. It isn't ISO 17025 accredited, and forged COAs using its name are circulating.",
+    "trust_tier": "verified_unaccredited",
+    "last_reviewed": "2026-12-21"
   }
 ]
 

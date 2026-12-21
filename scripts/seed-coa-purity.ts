@@ -7,7 +7,7 @@
  *   - Chromate Analytics (chromate.org/verify)
  *   - Kovera Labs (koveralabs.com/verify)
  *   - Freedom Diagnostics (FreedomDiagnosticsTesting.com)
- *   - ILS Laboratories, ISO 17025 accredited (ils-lab.com)
+ *   - ILS Laboratories (ils-lab.com) — NOT accredited for peptides: its site says its quality system is "based on" ISO/IEC 17025 and peptide testing is outside any accreditation scope (checked 2026-12-21)
  */
 import { db } from "./lib/client.js";
 
