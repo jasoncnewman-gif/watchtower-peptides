@@ -102,7 +102,7 @@ function certStats(rows: CertRow[]): CertStats | null {
   for (const r of rows) {
     if (!r.peptide_name) continue;
     const name = r.peptide_name.replace(/\s*\d+(\.\d+)?\s*(mg|mcg|iu|ml)\b.*$/i, "").trim();
-    const key = name.toLowerCase();
+    const key = name.toLowerCase().replace(/[^a-z0-9]/g, ""); // "bpc 157" = "BPC-157"
     byPeptide.set(key, (byPeptide.get(key) ?? 0) + 1);
     const sp = spellings.get(key) ?? new Map<string, number>();
     sp.set(name, (sp.get(name) ?? 0) + 1);
