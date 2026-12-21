@@ -130,7 +130,7 @@ function CertificateStats({ labName, stats }: { labName: string; stats: CertStat
   const tiles: [string, string][] = [
     ["Certificates collected", stats.count.toLocaleString()],
     ["Vendors", String(stats.vendorCount)],
-    ["Peptides tested", String(stats.peptideCount)],
+    ["Products tested", String(stats.peptideCount)],
   ];
   if (stats.purityMedian !== null) tiles.push(["Median purity reported", `${stats.purityMedian.toFixed(2)}%`]);
   if (stats.purityMin !== null) tiles.push(["Lowest purity reported", `${stats.purityMin.toFixed(2)}%`]);
