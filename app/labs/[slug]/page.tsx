@@ -95,13 +95,25 @@ function certStats(rows: CertRow[]): CertStats | null {
   const purity = rows.map((r) => r.purity_result).filter((x): x is number => x !== null);
   const dates = rows.map((r) => r.test_date).filter((x): x is string => !!x).sort();
   const qty = rows.map((r) => r.difference_pct).filter((x): x is number => x !== null).map(Math.abs);
+  // Vendors name the same peptide with sizes and casing ("epitalon 10mg", "Epitalon"):
+  // count by a normalized key, display the most common spelling.
   const byPeptide = new Map<string, number>();
-  for (const r of rows) if (r.peptide_name) byPeptide.set(r.peptide_name, (byPeptide.get(r.peptide_name) ?? 0) + 1);
+  const spellings = new Map<string, Map<string, number>>();
+  for (const r of rows) {
+    if (!r.peptide_name) continue;
+    const name = r.peptide_name.replace(/\s*\d+(\.\d+)?\s*(mg|mcg|iu|ml)\b.*$/i, "").trim();
+    const key = name.toLowerCase();
+    byPeptide.set(key, (byPeptide.get(key) ?? 0) + 1);
+    const sp = spellings.get(key) ?? new Map<string, number>();
+    sp.set(name, (sp.get(name) ?? 0) + 1);
+    spellings.set(key, sp);
+  }
+  const display = (key: string) => [...spellings.get(key)!].sort((a, b) => b[1] - a[1])[0][0];
   return {
     count: rows.length,
     vendorCount: new Set(rows.map((r) => r.vendors?.slug).filter(Boolean)).size,
     peptideCount: byPeptide.size,
-    topPeptides: [...byPeptide].sort((a, b) => b[1] - a[1]).slice(0, 5),
+    topPeptides: [...byPeptide].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => [display(k), n] as [string, number]),
     purityMedian: purity.length ? median(purity) : null,
     purityMin: purity.length ? Math.min(...purity) : null,
     pctAtLeast99: purity.length ? Math.round((100 * purity.filter((x) => x >= 99).length) / purity.length) : null,
@@ -150,12 +162,6 @@ function CertificateStats({ labName, stats }: { labName: string; stats: CertStat
   );
 }
 
-const TIER_MEANING: Record<Lab["trust_tier"], string> = {
-  accredited: "holds ISO/IEC 17025 accreditation that we confirmed in the accrediting body's own registry",
-  verified_unaccredited: "is a real, operating lab we confirmed independently, but it does not hold ISO/IEC 17025 accreditation",
-  unverified: "shows real testing activity, but we could not confirm who operates it or where",
-};
-
 const fullDate = (d: string) => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 // Questions people actually search for each lab (GSC: "is X legit", "X accredited",
@@ -164,7 +170,7 @@ function labFaqs(lab: Lab, stats: CertStats | null, vendorCount: number): { q: s
   const faqs = [
     {
       q: `Is ${lab.name} legit?`,
-      a: `Watchtower rates ${lab.name} "${TRUST_TIER_LABEL[lab.trust_tier].label}": it ${TIER_MEANING[lab.trust_tier]}. ${lab.bottom_line}`,
+      a: `Watchtower's rating: "${TRUST_TIER_LABEL[lab.trust_tier].label}". ${lab.bottom_line}`,
     },
     {
       q: `Is ${lab.name} ISO 17025 accredited?`,
