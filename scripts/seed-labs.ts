@@ -2,7 +2,7 @@
  * Seeds the labs table with the COA testing labs in docs/lab_registry.md.
  * Upserts on slug — safe to re-run. Each lab carries its own last_reviewed.
  *
- * Synced from the live DB on 2026-12-11 (8 labs). The DB is the
+ * Synced from the live DB on 2026-12-11 (8 labs); Janoshik re-verified and updated 2026-12-21. The DB is the
  * source of truth: if you edit a lab directly in the DB, re-sync this file
  * before ever running it, or it will overwrite the newer text.
  */
@@ -38,28 +38,28 @@ const LABS: any[] = [
   {
     "slug": "janoshik-analytical",
     "name": "Janoshik Analytical",
-    "legal_entity_name": "Janoshik Analytical (formally registered in Prague, 2022)",
+    "legal_entity_name": "Janoshik s.r.o. (Czech company ID 17668727)",
     "website": "https://janoshik.com",
-    "claimed_location": "Czech Republic",
-    "registered_address": null,
+    "claimed_location": "Prague, Czech Republic",
+    "registered_address": "Kaprova 42/14, Staré Město, 110 00 Prague 1, Czech Republic",
     "address_mismatch": false,
-    "founded_claim": "Operating since ~2012–2013",
-    "founded_actual": null,
+    "founded_claim": "Operating since ~2012–2013 (\"over 10 years\" per its site)",
+    "founded_actual": "2022-10-25",
     "founded_mismatch": false,
     "accredited": false,
     "accreditation_body": null,
     "accreditation_cert": null,
     "accreditation_expiration": null,
-    "verification_portal_url": "https://public.janoshik.com",
-    "portal_verified": false,
-    "what_it_is": "Janoshik Analytical is a Czech Republic-based peptide/research-compound testing lab, widely regarded as the community standard in the gray-market peptide space. Started informally around 2012–2013, formally registered as a company in Prague in 2022, now reportedly a ~30-person operation processing hundreds of tests daily.",
-    "accreditation_summary": "Janoshik is NOT ISO/IEC 17025 accredited and operates outside the formal accreditation framework. It substitutes public batch-key verification and over a decade of consistent, community-scrutinized results for formal accreditation.",
-    "what_we_verified": "Every Janoshik COA carries a unique verification key checkable at public.janoshik.com. Long operating history and current formal Prague registration (2022) independently confirmed via search.",
-    "what_we_could_not_verify": "Could not personally complete a live batch-key lookup this session — public.janoshik.com is behind an active Cloudflare bot challenge that blocked both a plain fetch and an automated browser. Multiple independent, 2026-dated third-party sources describe the verification flow as currently functional.",
-    "caveats": "A February 2026 data breach exposed Janoshik customer information — a real operational-security consideration for anyone submitting samples with personal details, separate from the question of whether the lab's test results themselves are trustworthy. Janoshik COAs are also a known impersonation target: a batch key that does not resolve on public.janoshik.com should be treated as fabricated regardless of how convincing the document looks. Chain of custody is vendor-controlled — Janoshik tests the sample it receives, which is not a guarantee the same batch is what ships to a buyer.",
-    "bottom_line": "Janoshik Analytical is real, long-operating, community-trusted, and independently verifiable via a public batch-key lookup — but not accredited. Treat that as a known limitation of the strongest lab in this space, not a red flag unique to Janoshik.",
+    "verification_portal_url": "https://janoshik.com/verify",
+    "portal_verified": true,
+    "what_it_is": "Janoshik Analytical is a Prague-based testing lab for peptides, anabolic steroids, SARMs and similar compounds, and the most widely used lab in the gray-market peptide space. It started informally around 2012–2013 and was incorporated as Janoshik s.r.o. in October 2022. Its site names Peter Magic as owner and CEO, Edita Prokešová as chief science officer and Jakub Dobrík as managing director. A standard peptide test reports identity, amount per vial and purity by HPLC: $215 for BPC-157 or Ipamorelin, $360 for its GLP-1 blind test (semaglutide, tirzepatide, retatrutide), $500 for HGH. Add-ons include endotoxin ($180), sterility ($290), heavy metals ($105), LC-MS contamination screening ($205) and raw data ($25). On December 21, 2026 its live dashboard reported an average 51-hour turnaround from sample receipt. It also runs a public results database at public.janoshik.com, where clients can publish their reports.",
+    "accreditation_summary": "Janoshik is NOT ISO/IEC 17025 accredited and does not claim to be. It substitutes a public report-verification system, a public results database and over a decade of community-scrutinized results for formal accreditation.",
+    "what_we_verified": "Company: Janoshik s.r.o., company ID 17668727, is listed as active in the Czech business register (ARES), formed October 25, 2022, registered at Kaprova 42/14, Prague 1, matching the name and address in Janoshik's own terms and conditions. Verification: on December 21, 2026 we entered a real Janoshik report from our records (task #252553, an Epithalon test) at janoshik.com/verify and got \"This report is authentic\" with the matching test name and order date; changing one character of the 12-character key returned \"We couldn't find a report.\" Prices, add-ons and the HPLC method above were read directly from janoshik.com the same day.",
+    "what_we_could_not_verify": "The standard test lists HPLC as its only method. Mass-spectrometry confirmation is a paid add-on (LC-MS screening, $205), so a basic report's identity check rests on HPLC alone, and we have not reviewed Janoshik's raw data (sold separately for $25). We did not independently confirm the company's ownership beyond the officers named on its own site.",
+    "caveats": "A February 2026 data breach exposed Janoshik customer information — a real privacy consideration for anyone submitting samples with personal details, separate from whether its results are trustworthy. Janoshik reports are a common forgery target, and copycat sites exist: type janoshik.com/verify yourself rather than following a link or QR code from a seller, and treat a task number and key that don't resolve there as a fake report. Older reports point to verify.janoshik.com, which returned \"Forbidden\" when we checked in December 2026. A matching verification only proves the lab issued that report — compare the vendor, peptide, batch and results on your PDF against the lab's copy. Chain of custody is vendor-controlled: Janoshik tests the sample it receives, which doesn't guarantee the same batch is what ships to a buyer.",
+    "bottom_line": "Janoshik Analytical is real: Janoshik s.r.o. is an active Prague company, and we confirmed its online report check works. It isn't ISO 17025 accredited, and its standard test uses HPLC alone — strong for this market, with known limits.",
     "trust_tier": "verified_unaccredited",
-    "last_reviewed": "2026-11-03"
+    "last_reviewed": "2026-12-21"
   },
   {
     "slug": "freedom-diagnostics",

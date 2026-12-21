@@ -17,7 +17,7 @@ export async function generateMetadata({
 
   if (!data) return { title: "Lab Not Found" };
 
-  const title = `Is ${data.name} Legit? — Lab Verification`;
+  const title = `Is ${data.name} Legit? Lab Review & COA Check`;
   const desc = truncateDescription(data.bottom_line);
 
   return {
@@ -60,6 +60,142 @@ function linkify(text: string): React.ReactNode[] {
   );
 }
 
+type CertRow = {
+  peptide_name: string | null;
+  purity_result: number | null;
+  test_date: string | null;
+  difference_pct: number | null;
+  vendors: { name: string; slug: string } | null;
+};
+
+type CertStats = {
+  count: number;
+  vendorCount: number;
+  peptideCount: number;
+  topPeptides: [string, number][];
+  purityMedian: number | null;
+  purityMin: number | null;
+  pctAtLeast99: number | null;
+  firstDate: string | null;
+  lastDate: string | null;
+  // Only when at least 10 certificates report quantity vs. label claim.
+  quantityMedianOff: number | null;
+  quantityCount: number;
+};
+
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+// Summary of the certificates (lab_tests rows) Watchtower has collected from this lab.
+function certStats(rows: CertRow[]): CertStats | null {
+  if (rows.length === 0) return null;
+  const purity = rows.map((r) => r.purity_result).filter((x): x is number => x !== null);
+  const dates = rows.map((r) => r.test_date).filter((x): x is string => !!x).sort();
+  const qty = rows.map((r) => r.difference_pct).filter((x): x is number => x !== null).map(Math.abs);
+  const byPeptide = new Map<string, number>();
+  for (const r of rows) if (r.peptide_name) byPeptide.set(r.peptide_name, (byPeptide.get(r.peptide_name) ?? 0) + 1);
+  return {
+    count: rows.length,
+    vendorCount: new Set(rows.map((r) => r.vendors?.slug).filter(Boolean)).size,
+    peptideCount: byPeptide.size,
+    topPeptides: [...byPeptide].sort((a, b) => b[1] - a[1]).slice(0, 5),
+    purityMedian: purity.length ? median(purity) : null,
+    purityMin: purity.length ? Math.min(...purity) : null,
+    pctAtLeast99: purity.length ? Math.round((100 * purity.filter((x) => x >= 99).length) / purity.length) : null,
+    firstDate: dates[0] ?? null,
+    lastDate: dates[dates.length - 1] ?? null,
+    quantityMedianOff: qty.length >= 10 ? median(qty) : null,
+    quantityCount: qty.length,
+  };
+}
+
+const monthYear = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+function CertificateStats({ labName, stats }: { labName: string; stats: CertStats }) {
+  const tiles: [string, string][] = [
+    ["Certificates collected", stats.count.toLocaleString()],
+    ["Vendors", String(stats.vendorCount)],
+    ["Peptides tested", String(stats.peptideCount)],
+  ];
+  if (stats.purityMedian !== null) tiles.push(["Median purity reported", `${stats.purityMedian.toFixed(2)}%`]);
+  if (stats.purityMin !== null) tiles.push(["Lowest purity reported", `${stats.purityMin.toFixed(2)}%`]);
+  if (stats.pctAtLeast99 !== null) tiles.push(["At 99% purity or higher", `${stats.pctAtLeast99}%`]);
+  if (stats.quantityMedianOff !== null) tiles.push(["Median gap from label dose", `${stats.quantityMedianOff.toFixed(1)}%`]);
+  return (
+    <div className="mb-10">
+      <h2 className="text-sm font-semibold tracking-widest uppercase mb-3" style={{ color: "#5BA4C4" }}>
+        {labName} Certificates on Watchtower
+      </h2>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+        {tiles.map(([label, value]) => (
+          <div key={label} className="rounded-xl p-4" style={{ backgroundColor: "#F5F5F7" }}>
+            <p className="text-2xl font-bold" style={{ color: "#1D1D1F" }}>{value}</p>
+            <p className="text-xs mt-1" style={{ color: "#6E6E73" }}>{label}</p>
+          </div>
+        ))}
+      </div>
+      <p className="text-sm leading-relaxed mb-2" style={{ color: "#3A3A3C" }}>
+        {stats.topPeptides.length > 0 && <>Most tested: {stats.topPeptides.map(([p, n]) => `${p} (${n})`).join(", ")}. </>}
+        {stats.firstDate && stats.lastDate && <>Test dates {monthYear(stats.firstDate)} to {monthYear(stats.lastDate)}. </>}
+        {stats.quantityMedianOff !== null && <>Dose gap is from the {stats.quantityCount} certificates that report measured amount against the label claim.</>}
+      </p>
+      <p className="text-xs leading-relaxed" style={{ color: "#6E6E73" }}>
+        These are certificates vendors published and Watchtower collected, not a random sample. Vendors tend to publish passing
+        results, so high numbers here describe what {labName}&apos;s reports look like, not proof that every product it tested was good.
+      </p>
+    </div>
+  );
+}
+
+const TIER_MEANING: Record<Lab["trust_tier"], string> = {
+  accredited: "holds ISO/IEC 17025 accreditation that we confirmed in the accrediting body's own registry",
+  verified_unaccredited: "is a real, operating lab we confirmed independently, but it does not hold ISO/IEC 17025 accreditation",
+  unverified: "shows real testing activity, but we could not confirm who operates it or where",
+};
+
+const fullDate = (d: string) => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+// Questions people actually search for each lab (GSC: "is X legit", "X accredited",
+// "X certificate lookup", "X reviews"), answered only from fields already on the page.
+function labFaqs(lab: Lab, stats: CertStats | null, vendorCount: number): { q: string; a: string }[] {
+  const faqs = [
+    {
+      q: `Is ${lab.name} legit?`,
+      a: `Watchtower rates ${lab.name} "${TRUST_TIER_LABEL[lab.trust_tier].label}": it ${TIER_MEANING[lab.trust_tier]}. ${lab.bottom_line}`,
+    },
+    {
+      q: `Is ${lab.name} ISO 17025 accredited?`,
+      a: lab.accredited
+        ? `Yes. ${lab.name} is accredited by ${lab.accreditation_body ?? "an accreditation body"}${lab.accreditation_cert ? `, certificate ${lab.accreditation_cert}` : ""}${lab.accreditation_expiration ? `, valid through ${fullDate(lab.accreditation_expiration)}` : ""}.`
+        : `No. We found no ISO/IEC 17025 accreditation for ${lab.name}. Accreditation is an outside audit of a lab's methods and staff; without it, trust rests on the lab's track record and on checks like the ones on this page.`,
+    },
+    {
+      q: `How do I verify a ${lab.name} certificate (COA)?`,
+      a: lab.verification_portal_url
+        ? `Enter the report's verification code or ID at ${lab.verification_portal_url}. ${lab.portal_verified ? "We tested that lookup ourselves and it works." : "We could not test that lookup ourselves this cycle."} Check that the result shows the same vendor, peptide, batch number and test date as the PDF you were given. A code that doesn't resolve, or resolves to a different product, means the document is not genuine.`
+        : `${lab.name} has no public lookup that we know of. Ask the vendor for the original report and contact the lab directly with its report number.`,
+    },
+    {
+      q: `Who runs ${lab.name}, and where is it based?`,
+      a: [
+        lab.legal_entity_name ? `Registered company: ${lab.legal_entity_name.replace(/\.$/, "")}.` : "We could not find a registered company behind it.",
+        lab.registered_address ? `Registered address: ${lab.registered_address.replace(/\.$/, "")}.` : null,
+        lab.claimed_location ? `Location it gives: ${lab.claimed_location.replace(/\.$/, "")}${lab.address_mismatch ? " (this does not match the registered address)" : ""}.` : null,
+      ].filter(Boolean).join(" "),
+    },
+  ];
+  if (stats) {
+    faqs.push({
+      q: `Which peptide vendors use ${lab.name}?`,
+      a: `Watchtower has collected ${stats.count} ${lab.name} certificates from ${vendorCount} vendor${vendorCount === 1 ? "" : "s"} we track; they're listed above. The median purity reported was ${stats.purityMedian?.toFixed(2)}%.`,
+    });
+  }
+  return faqs;
+}
+
 export default async function LabDetailPage({
   params,
 }: {
@@ -74,19 +210,27 @@ export default async function LabDetailPage({
   const lab = data as Lab;
   const tier = TRUST_TIER_LABEL[lab.trust_tier];
 
-  const { data: vendorTests } = await supabase
-    .from("lab_tests")
-    .select("vendor_id, vendors(name, slug)")
-    .in("lab_name", labTestNames(lab.name));
+  const [{ data: vendorTests }, { data: otherLabs }] = await Promise.all([
+    supabase
+      .from("lab_tests")
+      .select("peptide_name, purity_result, test_date, difference_pct, vendors(name, slug)")
+      .in("lab_name", labTestNames(lab.name)),
+    // Cross-links to every other lab page: Google crawls the busy lab pages (Kovera)
+    // often, and these links are how it finds newer ones (Accumark, Axiom were never seen).
+    supabase.from("labs").select("slug, name").neq("slug", lab.slug).order("name"),
+  ]);
+  const tests = (vendorTests ?? []) as unknown as CertRow[];
 
   const vendorsUsingLab = Array.from(
     new Map(
-      (vendorTests ?? [])
-        .map((t) => t.vendors as unknown as { name: string; slug: string } | null)
+      tests
+        .map((t) => t.vendors)
         .filter((v): v is { name: string; slug: string } => !!v)
         .map((v) => [v.slug, v])
     ).values()
   );
+  const stats = certStats(tests);
+  const faqs = labFaqs(lab, stats, vendorsUsingLab.length);
 
   const labJsonLd = {
     "@context": "https://schema.org",
@@ -95,10 +239,16 @@ export default async function LabDetailPage({
     url: lab.website,
     description: lab.what_it_is,
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#FFFFFF", color: "#1D1D1F" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(labJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
       <Nav />
 
       <div className="pt-20">
@@ -182,8 +332,10 @@ export default async function LabDetailPage({
               </div>
             )}
 
+            {stats && <CertificateStats labName={lab.name} stats={stats} />}
+
             {vendorsUsingLab.length > 0 && (
-              <div className="mb-4">
+              <div className="mb-10">
                 <h2 className="text-sm font-semibold tracking-widest uppercase mb-3" style={{ color: "#5BA4C4" }}>
                   Vendors On Watchtower Using {lab.name}
                 </h2>
@@ -196,6 +348,40 @@ export default async function LabDetailPage({
                       style={{ backgroundColor: "#F5F5F7", color: "#1D1D1F" }}
                     >
                       {v.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="mb-10">
+              <h2 className="text-sm font-semibold tracking-widest uppercase mb-4" style={{ color: "#5BA4C4" }}>
+                Common Questions About {lab.name}
+              </h2>
+              <div className="space-y-5">
+                {faqs.map((f) => (
+                  <div key={f.q}>
+                    <h3 className="text-base font-semibold mb-1" style={{ color: "#1D1D1F" }}>{f.q}</h3>
+                    <p className="text-base leading-relaxed" style={{ color: "#3A3A3C" }}>{f.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {(otherLabs ?? []).length > 0 && (
+              <div className="mb-4">
+                <h2 className="text-sm font-semibold tracking-widest uppercase mb-3" style={{ color: "#5BA4C4" }}>
+                  Other Labs We&apos;ve Checked
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {(otherLabs ?? []).map((l) => (
+                    <Link
+                      key={l.slug}
+                      href={`/labs/${l.slug}`}
+                      className="text-sm px-3 py-1.5 rounded-full"
+                      style={{ backgroundColor: "#F5F5F7", color: "#1D1D1F" }}
+                    >
+                      Is {l.name} legit?
                     </Link>
                   ))}
                 </div>
